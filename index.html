@@ -286,12 +286,12 @@ nav .gwrap{display:block;overflow:visible;padding-top:10px;padding-bottom:0}.gse
 .gw .src{display:block;opacity:.7;margin-bottom:8px}
 .gw .btn.sm{padding:8px 14px!important;font-size:13px;display:inline-flex;align-items:center;width:auto;height:auto!important;min-height:34px;line-height:1.2;margin:2px 0 0;overflow:visible}
 .hdica{margin-top:12px;font-size:14px;border-left:4px solid #ffd45e}
-.tl{list-style:none;padding:0;margin:0;position:relative}
-.tl:before{content:"";position:absolute;left:86px;top:6px;bottom:6px;width:2px;background:linear-gradient(#ffd45e,rgba(255,212,94,.1))}
-.tl li{display:grid;grid-template-columns:76px 1fr;gap:22px;padding:0 0 16px;position:relative}
-.tl li:after{content:"";position:absolute;left:81px;top:5px;width:12px;height:12px;border-radius:50%;background:#ffd45e;box-shadow:0 0 0 4px rgba(255,212,94,.2)}
-.tl span{font-size:12.5px;font-weight:700;color:#ffd45e;text-align:right;padding-top:2px}
-.tl b{display:block}.tl p{margin:3px 0 0;font-size:14px;color:var(--mut);line-height:1.45}
+.htl{list-style:none;padding:0;margin:0;position:relative}
+.htl:before{content:"";position:absolute;left:86px;top:6px;bottom:6px;width:2px;background:linear-gradient(#ffd45e,rgba(255,212,94,.1))}
+.htl li{display:grid;grid-template-columns:76px 1fr;gap:22px;padding:0 0 16px;position:relative}
+.htl li:after{content:"";position:absolute;left:81px;top:5px;width:12px;height:12px;border-radius:50%;background:#ffd45e;box-shadow:0 0 0 4px rgba(255,212,94,.2)}
+.htl span{font-size:12.5px;font-weight:700;color:#ffd45e;text-align:right;padding-top:2px}
+.htl b{display:block}.htl p{margin:3px 0 0;font-size:14px;color:var(--mut);line-height:1.45}
 .hloja{margin-top:12px;border-left:4px solid #ffd45e;background:linear-gradient(135deg,rgba(255,212,94,.16),rgba(255,255,255,.03))}.hloja b{display:block;font-size:17px;margin:4px 0}.hloja p{margin:4px 0 6px;font-size:14px;line-height:1.45}.hloja small{color:var(--mut);font-size:12px}
 .cur{display:grid;gap:10px}@media(min-width:640px){.cur{grid-template-columns:1fr 1fr}}
 .cur b{color:#ffd45e}.cur p{margin:4px 0 0;font-size:14px;line-height:1.45}
@@ -307,6 +307,106 @@ nav #tabs{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));g
 .lh:first-child{margin-top:0}
 .lh:after{content:"";order:3;flex:1;height:1px;background:linear-gradient(90deg,rgba(255,212,94,.6),transparent)}
 .lh small{font-size:12px;font-weight:700;color:#1a1205;background:linear-gradient(180deg,#ffd45e,#f0a90f);border-radius:99px;padding:1px 8px;order:2}
+
+/* ===== v2: visual profissional ===== */
+:root{--bg:#141518;--s1:#1c1e22;--s2:#24272c;--line:#30333a;--line2:#454952;--tx:#edece8;--mut:#9ea2a9;--y:#f2b33d;--yink:#1a1406;--ok:#3daa7d;--bad:#e25555;--card:var(--s1);--card2:var(--s2)}
+body{background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable","Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-feature-settings:"tnum" 1,"ss01" 1}
+.bgfx{background:var(--bg)!important}.blob,.bgfx::after{display:none!important}
+.logo-bg{opacity:.045!important;filter:none!important;animation-duration:40s!important}
+.glass,.card,.box,.q,.gl,.cmp,.sheet,.opt,.filt button,nav button,.close,.contact,.lvl,.sop,select,.search,.gsearch,.gres,.sres,.sbar,.cmp-wrap,.edi,.cor{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+.card,.box,.q,.gl,.cmp,.cmp-wrap,.contact,.sres,.edi{background:var(--s1)!important;border:1px solid var(--line)!important}
+.sheet{background:var(--bg)!important;border:1px solid var(--line)!important}
+nav{background:rgba(20,21,24,.94)!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important}
+header{padding:28px 0 6px!important}
+header .wrap,.brandbar{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+header .wrap{padding-top:0!important;padding-bottom:0!important}
+.tag{background:none!important;color:var(--y)!important;font-size:14px!important;font-weight:600!important;letter-spacing:0!important;padding:0!important;border-radius:0!important;text-transform:none!important;box-shadow:none!important;border:0!important}
+header h1{font-size:clamp(30px,5.4vw,48px)!important;letter-spacing:-.025em!important;line-height:1.05!important;margin:8px 0 10px!important;font-weight:750!important;color:var(--tx)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+.sub{color:var(--mut)!important;font-size:16px!important;max-width:560px!important}
+h2,section>h2{font-size:26px!important;letter-spacing:-.015em!important;font-weight:720!important}
+.lead{color:var(--mut)!important;max-width:640px}
+/* abas e filtros */
+nav button,#tabs button{background:transparent!important;border:1px solid var(--line)!important;color:var(--mut)!important;border-radius:10px!important;font-weight:600!important}
+nav button:hover,#tabs button:hover{color:var(--tx)!important;border-color:var(--line2)!important}
+nav button.on,#tabs button.on{background:var(--y)!important;border-color:var(--y)!important;color:var(--yink)!important}
+.filt button{background:transparent!important;border:1px solid var(--line)!important;color:var(--mut)!important;border-radius:8px!important;font-weight:600!important}
+.filt button.on{background:var(--tx)!important;border-color:var(--tx)!important;color:var(--bg)!important}
+/* botões */
+.btn{background:var(--y)!important;color:var(--yink)!important;border:0!important;border-radius:10px!important;box-shadow:none!important;font-weight:700!important}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent!important;color:var(--tx)!important;border:1px solid var(--line2)!important}
+.btn:focus-visible,nav button:focus-visible,.filt button:focus-visible,.opt:focus-visible,.lvl:focus-visible,.card:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+/* cartões */
+.card{border-radius:14px!important;transition:border-color .15s!important}
+.card:hover{transform:none!important;border-color:var(--line2)!important}
+.card .art,.top .art{background:var(--s2)!important;border-radius:10px!important}
+.chip{background:var(--s2)!important;border:1px solid var(--line)!important;border-radius:6px!important;color:var(--tx)!important}
+.chip.y{background:rgba(242,179,61,.12)!important;border-color:rgba(242,179,61,.35)!important;color:var(--y)!important}
+.badge,.card .badge,.card .grp,.grp{background:var(--s2)!important;border:1px solid var(--line)!important;color:var(--tx)!important;border-radius:6px!important;box-shadow:none!important}
+.card .badge::before{background:var(--y)!important;box-shadow:none!important}
+.box{border-radius:14px!important}
+.box h4{text-transform:none!important;letter-spacing:0!important;color:var(--tx)!important;font-size:15px!important;font-weight:680!important}
+.say{border-left-color:var(--y)!important;font-style:normal!important}
+.warn{border-radius:10px!important}
+.lh{font-size:19px!important;letter-spacing:-.01em;margin-top:22px!important}
+.lh small{background:none!important;color:var(--mut)!important;border:1px solid var(--line);font-weight:600!important}
+.lh:after{background:var(--line)!important}
+/* glossário */
+.gl{border-radius:12px!important}
+.pl{color:var(--mut)!important}
+.b em,.gl .b em{color:var(--tx)!important;font-weight:650!important}
+/* quiz */
+.q{border-radius:16px!important;padding:22px!important}
+.qhead h3{font-size:22px;letter-spacing:-.01em;margin:0 0 6px}
+.qhead p{color:var(--mut);font-size:15px;margin:0 0 18px;max-width:560px}
+.ql{display:block;font-size:14px;font-weight:600;color:var(--tx);margin-bottom:16px}
+.ql .search{margin-top:6px}
+.lvls{display:grid!important;gap:10px!important;grid-template-columns:1fr}
+@media(min-width:760px){.lvls{grid-template-columns:repeat(3,1fr)}}
+.lvl{display:flex!important;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--s2)!important;border:1px solid var(--line)!important;border-left-width:1px!important;border-radius:12px!important;padding:16px!important;color:var(--tx)!important;position:relative;transition:border-color .15s}
+.lvl:hover{border-color:var(--line2)!important}
+.lvl:before{content:"";position:absolute;left:16px;right:16px;top:0;height:3px;border-radius:0 0 3px 3px}
+.lvl.l1:before{background:var(--ok)}.lvl.l2:before{background:var(--y)}.lvl.l3:before{background:var(--bad)}
+.lvl .lvn{font-size:13px;color:var(--mut);margin-top:4px}
+.lvl b{font-size:19px!important;margin:0!important}
+.lvl .lvd{font-size:14px;color:var(--mut);line-height:1.45}
+.lvl .lvm{font-size:13px;color:var(--mut)}
+.lvl .lvr{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);width:100%;font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:2px}
+.lvl .lvr strong{font-size:22px;color:var(--tx);font-weight:750;display:inline-block;margin-left:4px}
+.lvl .lvr em{font-style:normal}
+.lvl .lvd{flex:1}
+.qhb{margin-top:16px}
+.qhh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.lnk{background:none;border:0;color:var(--mut);font-size:13px;text-decoration:underline;cursor:pointer;padding:4px 0}
+.qhist li{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);list-style:none}
+.qhist li:last-child{border-bottom:0}
+.qhist li span{display:flex;flex-direction:column;font-size:14px}.qhist li small{color:var(--mut);font-size:12.5px}
+.qhist b{font-size:18px}
+.qrec{display:inline-block;margin-top:10px!important;padding:8px 12px;border-radius:8px;background:var(--s2);border:1px solid var(--line);font-size:14px;color:var(--tx)!important}
+.qrec.up{border-color:rgba(61,170,125,.5);background:rgba(61,170,125,.12)}
+.opt{background:var(--s2)!important;border:1px solid var(--line)!important;border-radius:10px!important}
+.opt:hover{border-color:var(--line2)!important}
+.opt.ok{background:rgba(61,170,125,.14)!important;border-color:var(--ok)!important}
+.opt.no{background:rgba(226,85,85,.14)!important;border-color:var(--bad)!important}
+.prog,.qa i{background:var(--s2)!important}.prog i{background:var(--y)!important}
+.qtimer i{background:var(--ok)!important}.qtimer i.low{background:var(--bad)!important}
+.qnota{--c:var(--y)}
+/* história */
+.hhero h3 span{color:var(--mut)!important;font-weight:500}
+.hnum div{background:var(--s2)!important;border:1px solid var(--line)}
+.hnum b{color:var(--tx)!important}
+.gwp{background:var(--s2)!important;border-radius:10px!important}
+.gwi{width:34px;height:34px;fill:none;stroke:var(--y);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gw em{background:none!important;color:var(--y)!important;padding:0!important;font-size:15px!important}
+.hloja{background:var(--s1)!important;border-left:3px solid var(--y)!important}
+.hdica{border-left:3px solid var(--y)!important}
+.htl:before{background:var(--line)!important}
+.htl li:after{background:var(--y)!important;box-shadow:0 0 0 4px var(--bg)!important}
+.htl span{color:var(--tx)!important}
+.cur b{color:var(--tx)!important}
+.contact{border-radius:14px!important}
+@media(prefers-reduced-motion:reduce){.logo-bg{animation:none!important}}
+.qhist{padding:0!important;margin:0}
 </style>
 </head>
 <body>
@@ -322,9 +422,9 @@ nav #tabs{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));g
 <div class="bgfx" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><svg class="logo-bg" viewBox="0 0 330 100"><use href="#iopiLogo"/></svg></div>
 <header><div class="wrap">
   <div class="brandbar"><svg viewBox="0 0 330 100" role="img" aria-label="IOPI Operations"><use href="#iopiLogo"/></svg></div>
-  <span class="tag">TREINAMENTO • LINHA REALME</span>
-  <h1>Linha <span>realme</span>: guia de atendimento</h1>
-  <p class="sub">Consulta rápida para a equipe: como oferecer, onde cada aparelho se destaca e as dúvidas técnicas mais comuns.</p>
+  <span class="tag">Treinamento interno da loja</span>
+  <h1>Guia de atendimento realme</h1>
+  <p class="sub">Como oferecer cada aparelho, onde ele se destaca e as respostas para as dúvidas técnicas do balcão.</p>
 </div></header>
 
 <nav><div class="wrap gwrap"><div class="gsearch" id="gs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gsq" type="search" placeholder="Buscar aparelho, cor, IP68, 5G, bateria…" autocomplete="off" aria-label="Busca geral"><kbd>/</kbd><div class="gres" id="gres" hidden></div></div></div><div class="wrap" id="tabs">
@@ -727,35 +827,48 @@ const CATS_Q=["Atendimento","Boleto","Cliente","Ficha","Termos","Edições"];
 let QS=[],qi=0,sc=0,wrong=[],ANSQ=[],N=10,T0=0,QNAME="";
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 let LVL=1;
-const LVLN={1:"Nível 1 · Básico",2:"Nível 2 · Intermediário",3:"Nível 3 · Avançado"};
+const LVLN={1:"Nível 1: Básico",2:"Nível 2: Intermediário",3:"Nível 3: Avançado"};
+const nk=()=>(QNAME||"").trim().toLowerCase()||"_";
+const fmt=n=>n.toFixed(1).replace(".",",");
+function fresh(pool,n){const seen=ls("iopiSeen")||{};
+  const L=shuf(pool).sort((a,b)=>(seen[a[1]]||0)-(seen[b[1]]||0)).slice(0,n);
+  const t=Date.now();L.forEach((q,i)=>seen[q[1]]=t+i);ls("iopiSeen",seen);return L}
+function genL1(n){const L=shuf(POOL());const out=[];
+  for(const p of L){if(out.length>=n)break;const t=Math.random();
+    if(t<.5){const ok=BOLETO_OK(p.id);out.push(["Boleto",`O ${p.nome} entra no boleto?`,["Sim, entra no boleto","Não, fica fora do boleto"],ok?0:1,ok?`Entra: no boleto valem a linha C, a linha Note e o P4 Lite.`:`Fica fora: no boleto só entram a linha C, a linha Note e o P4 Lite.`,1])}
+    else{out.push(["Ficha",`O ${p.nome} tem 5G?`,["Sim, é 5G","Não, é 4G"],p.s.g5?0:1,`O ${p.nome} é ${p.s.g5?"5G":"4G"}. Confira sempre na ficha antes de prometer 5G ao cliente.`,1])}}
+  return out}
+const recOf=lv=>((ls("iopiRec")||{})[nk()]||{})[lv];
 function start(lv){LVL=lv;N=lv===3?12:10;QNAME=($("#qname")&&$("#qname").value.trim())||QNAME;ls("iopiNome",QNAME);
   let pool=QB.filter(q=>q[5]===lv);
   let pick=[];
-  if(lv===1){pick=shuf(pool)}
-  if(lv===2){pick=[...shuf(pool),...gen(3)]}
-  if(lv===3){pick=[...shuf(pool.filter(q=>q[0]==="Processador")).slice(0,4),...shuf(pool.filter(q=>q[0]==="Técnico")).slice(0,3),...shuf(pool.filter(q=>q[0]==="História")).slice(0,2),...genChip(3)]}
+  if(lv===1){pick=[...fresh(pool,7),...genL1(3)]}
+  if(lv===2){pick=[...fresh(pool,7),...gen(3)]}
+  if(lv===3){pick=[...fresh(pool.filter(q=>q[0]==="Processador"),4),...fresh(pool.filter(q=>q[0]==="Técnico"),3),...fresh(pool.filter(q=>q[0]==="História"),2),...genChip(3)]}
   pick=shuf(pick).slice(0,N);
   QS=pick.map(q=>{const so=shuf(q[2].map((t,i)=>[t,i===q[3]]));return [q[0],q[1],so.map(x=>x[0]),so.findIndex(x=>x[1]),q[4]]});
   qi=0;sc=0;wrong=[];ANSQ=[];T0=Date.now();qr()}
 const nivel=n=>n>=9?["Especialista realme","Domina a linha e o atendimento."]:n>=7?["Pronto para atender","Bom conhecimento; revise os pontos abaixo."]:n>=5?["Em treinamento","Revise as áreas mais fracas antes de atender sozinho."]:["Precisa revisar","Releia os roteiros dos aparelhos e o glossário."];
 function qr(){
   if(!QS.length){const hist=ls("iopiHist")||[];QNAME=QNAME||ls("iopiNome")||"";
-    $("#qz").innerHTML=`<h3>Avaliação do vendedor</h3><p class="lead" style="margin-bottom:14px">Escolha o nível. O 3º é o mais difícil: processadores e detalhes técnicos, com tempo por pergunta.</p>
-    <label class="ql">Seu nome (aparece no resultado)<input id="qname" class="search" value="${(QNAME||"").replace(/"/g,"&quot;")}" placeholder="Ex.: Maria" autocomplete="off"></label>
-    <div class="lvls">
-      <button class="lvl l1" onclick="start(1)"><b>Nível 1 · Básico</b><span>Atendimento, regra do boleto, termos do dia a dia e o básico da história da realme. 10 perguntas.</span></button>
-      <button class="lvl l2" onclick="start(2)"><b>Nível 2 · Intermediário</b><span>Situações de cliente, ficha técnica, edições, comparações e recordes do Guinness. 10 perguntas.</span></button>
-      <button class="lvl l3" onclick="start(3)"><b>Nível 3 · Avançado</b><span>Processadores, GPU, RAM, armazenamento, detalhes técnicos e história da marca. 12 perguntas com 25 segundos cada.</span></button>
-    </div>
-    ${hist.length?`<div class="box" style="margin-top:16px"><h4>Últimas avaliações neste aparelho</h4><ul class="qhist">${hist.slice(0,5).map(h=>`<li><span>${h.nome||"Sem nome"} · ${h.nivel?"Nível "+h.nivel+" · ":""}${h.data}</span><b>${h.nota.toFixed(1).replace(".",",")}</b></li>`).join("")}</ul></div>`:""}`;return}
+    const mine=hist.filter(x=>(x.nome||"").trim().toLowerCase()===((QNAME||"").trim().toLowerCase()));
+    const LV=[[1,"Básico","Atendimento, regra do boleto, termos do dia a dia e o começo da história da realme.","10 perguntas"],[2,"Intermediário","Situações de cliente, ficha técnica, edições especiais e recordes do Guinness.","10 perguntas"],[3,"Avançado","Processadores, memória, armazenamento e detalhes técnicos da linha.","12 perguntas, 25 segundos cada"]];
+    $("#qz").innerHTML=`<div class="qhead"><h3>Avaliação do vendedor</h3><p>As perguntas mudam a cada rodada. Sua melhor nota em cada nível fica salva neste aparelho, para você tentar superar.</p></div>
+    <label class="ql">Seu nome<input id="qname" class="search" value="${(QNAME||"").replace(/"/g,"&quot;")}" placeholder="Digite para salvar seu recorde" autocomplete="off"></label>
+    <div class="lvls">${LV.map(([n,t,d,m])=>{const r=recOf(n);return `<button class="lvl l${n}" onclick="start(${n})"><span class="lvn">Nível ${n}</span><b>${t}</b><span class="lvd">${d}</span><span class="lvm">${m}</span><span class="lvr">${r?`Seu recorde <strong>${fmt(r.best)}</strong><em>${r.count} ${r.count>1?"tentativas":"tentativa"}, última ${fmt(r.last)}</em>`:`<em>Ainda sem nota neste nível</em>`}</span></button>`}).join("")}</div>
+    ${mine.length?`<div class="box qhb"><div class="qhh"><h4>Suas últimas avaliações</h4><button class="lnk" id="qclr">Apagar meu histórico</button></div><ul class="qhist">${mine.slice(0,6).map(x=>`<li><span>${x.nivel?LVLN[x.nivel]:"Avaliação"}<small>${x.data}</small></span><b>${fmt(x.nota)}</b></li>`).join("")}</ul></div>`:""}`;
+    const qn=$("#qname");qn.onchange=()=>{QNAME=qn.value.trim();ls("iopiNome",QNAME);QS=[];qr()};
+    const clr=$("#qclr");if(clr)clr.onclick=()=>{if(!confirm("Apagar suas notas e recordes deste aparelho?"))return;const k=nk();ls("iopiHist",(ls("iopiHist")||[]).filter(x=>((x.nome||"").trim().toLowerCase()||"_")!==k));const R=ls("iopiRec")||{};delete R[k];ls("iopiRec",R);qr()};return}
   if(qi>=QS.length){const nota=Math.round(sc/QS.length*100)/10;const [lv,dsc]=nivel(nota);const secs=Math.round((Date.now()-T0)/1000);
     const by={};QS.forEach((q,i)=>{by[q[0]]=by[q[0]]||[0,0];by[q[0]][1]++;if(ANSQ[i])by[q[0]][0]++});
     const areas=Object.entries(by).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]);
-    const hist=ls("iopiHist")||[];hist.unshift({nome:QNAME,nota,nivel:LVL,data:new Date().toLocaleDateString("pt-BR")});ls("iopiHist",hist.slice(0,10));
-    $("#qz").innerHTML=`<div class="qres"><small>${LVLN[LVL]} · ${QNAME?QNAME+" · ":""}${new Date().toLocaleDateString("pt-BR")}</small><div class="qnota" style="--p:${nota*10}"><b>${nota.toFixed(1).replace(".",",")}</b><span>de 10</span></div><h3>${lv}</h3><p>${dsc}</p><p class="qmini">${sc} de ${QS.length} acertos · ${Math.floor(secs/60)} min ${secs%60} s</p></div>
-    <div class="box"><h4>Desempenho por área</h4>${areas.map(([c,[a,t]])=>`<div class="qa"><span>${c}</span><i><em style="width:${a/t*100}%;background:${a/t>=.7?"linear-gradient(90deg,#3ecf7a,#7be3a5)":a/t>=.5?"linear-gradient(90deg,#f0a90f,#ffd45e)":"linear-gradient(90deg,#e5484d,#ff8a8d)"}"></em></i><b>${a}/${t}</b></div>`).join("")}${areas[0]&&areas[0][1][0]/areas[0][1][1]<.7?`<p class="hint" style="margin-top:8px">Área para revisar primeiro: <b style="color:var(--y)">${areas[0][0]}</b>.</p>`:""}</div>
+    const hist=ls("iopiHist")||[];hist.unshift({nome:QNAME,nota,nivel:LVL,data:new Date().toLocaleDateString("pt-BR")});ls("iopiHist",hist.slice(0,40));
+    const R=ls("iopiRec")||{};const me=R[nk()]=R[nk()]||{};const prev=me[LVL];me[LVL]={best:Math.max(nota,prev?prev.best:0),last:nota,count:(prev?prev.count:0)+1};ls("iopiRec",R);
+    const recMsg=!prev?`Primeira vez neste nível. Esta nota é o seu recorde.`:nota>prev.best?`Novo recorde! O anterior era ${fmt(prev.best)}.`:nota===prev.best?`Igualou o seu recorde de ${fmt(prev.best)}.`:`Seu recorde é ${fmt(prev.best)}. Faltaram ${fmt(prev.best-nota)} ponto${prev.best-nota>1?"s":""} para superar.`;
+    $("#qz").innerHTML=`<div class="qres"><small>${LVLN[LVL]}${QNAME?", "+QNAME:""}</small><div class="qnota" style="--p:${nota*10}"><b>${nota.toFixed(1).replace(".",",")}</b><span>de 10</span></div><h3>${lv}</h3><p>${dsc}</p><p class="qrec${prev&&nota>prev.best||!prev?" up":""}">${recMsg}</p><p class="qmini">${sc} de ${QS.length} acertos em ${Math.floor(secs/60)} min ${secs%60} s</p></div>
+    <div class="box"><h4>Desempenho por área</h4>${areas.map(([c,[a,t]])=>`<div class="qa"><span>${c}</span><i><em style="width:${a/t*100}%;background:${a/t>=.7?"var(--ok)":a/t>=.5?"var(--y)":"var(--bad)"}"></em></i><b>${a}/${t}</b></div>`).join("")}${areas[0]&&areas[0][1][0]/areas[0][1][1]<.7?`<p class="hint" style="margin-top:8px">Área para revisar primeiro: <b style="color:var(--y)">${areas[0][0]}</b>.</p>`:""}</div>
     ${wrong.length?`<div class="box"><h4>Para revisar (${wrong.length})</h4><ul>${wrong.map(w=>`<li><b>${w[1]}</b><br>Resposta certa: ${w[2]}<br><small style="color:var(--mut)">${w[3]}</small></li>`).join("")}</ul></div>`:`<div class="box"><h4>Nenhum erro</h4><p>Gabaritou a avaliação.</p></div>`}
-    <div class="modes"><button class="btn" onclick="start(${LVL})">Repetir este nível</button>${LVL<3?`<button class="btn" onclick="start(${LVL+1})">Ir para o nível ${LVL+1}</button>`:""}<button class="btn ghost" onclick="QS=[];qr()">Escolher nível</button></div>`;return}
+    <div class="modes"><button class="btn" onclick="start(${LVL})">Tentar superar</button>${LVL<3?`<button class="btn" onclick="start(${LVL+1})">Ir para o nível ${LVL+1}</button>`:""}<button class="btn ghost" onclick="QS=[];qr()">Escolher nível</button></div>`;return}
   const q=QS[qi];clearInterval(window.__qt);
   $("#qz").innerHTML=`${LVL===3?`<div class="qtimer"><i id="qtb"></i><span id="qts">25 s</span></div>`:""}<div class="prog"><i style="width:${qi/QS.length*100}%"></i></div><div class="qmeta"><span class="chip">${q[0]}</span><small>Pergunta ${qi+1} de ${QS.length}</small></div><h3>${q[1]}</h3>`+q[2].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")+`<div id="ex"></div>`;
   const answer=i=>{clearInterval(window.__qt);document.querySelectorAll("#qz .opt").forEach((x,j)=>{x.disabled=true;if(j===q[3])x.classList.add("ok");else if(j===i)x.classList.add("no")});
@@ -800,16 +913,16 @@ const CUR=[
  ["Edição rara","O 15 Pro Game of Thrones é uma edição limitada de apenas 5 mil unidades no mundo, com capa, temas, ícones e papéis de parede da série."]
 ];
 function hist(){
-  const fp=id=>{const p=P.find(x=>x.id===id);return p&&p.foto?`<img src="${p.foto}" alt="">`:`<i class="gwi">🏆</i>`};
+  const fp=id=>{const p=P.find(x=>x.id===id);return p&&p.foto?`<img src="${p.foto}" alt="">`:`<svg class="gwi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 01-8 0zM8 6H5v1a3 3 0 003 3M16 6h3v1a3 3 0 01-3 3M12 13v4M9 20h6M10 17h4"/></svg>`};
   $("#hs").innerHTML=`
   <div class="hhero box"><div><small>Desde 2018 · Shenzhen, China</small><h3>realme · <span>真我</span></h3><p>Nasceu de dentro da OPPO e virou a marca que chegou mais rápido a 100 milhões de celulares na história.</p></div>
    <div class="hnum"><div><b>37</b><span>meses para 100 mi</span></div><div><b>5ª</b><span>mais rápida a 200 mi</span></div><div><b>300 mi</b><span>usuários em 7 anos</span></div></div></div>
-  <div class="box hloja"><small>📍 Onde tudo começou no Brasil</small><b>1ª loja realme do Brasil: Plaza Shopping Carapicuíba</b><p>Inaugurada em 21 de dezembro de 2023, foi a primeira loja da realme no Brasil. Depois veio a 2ª, no Raposo Shopping, que é a primeira flagship do Brasil e foi inaugurada em 4 de maio de 2024, aniversário da marca. Boa história para contar ao cliente.</p><small class="src">Fonte: equipe IOPI (1ª loja) · canaltech.com.br (Raposo)</small></div>
+  <div class="box hloja"><small>Onde tudo começou no Brasil</small><b>1ª loja realme do Brasil: Plaza Shopping Carapicuíba</b><p>Inaugurada em 21 de dezembro de 2023, foi a primeira loja da realme no Brasil. Depois veio a 2ª, no Raposo Shopping, que é a primeira flagship do Brasil e foi inaugurada em 4 de maio de 2024, aniversário da marca. Boa história para contar ao cliente.</p><small class="src">Fonte: equipe IOPI (1ª loja) · canaltech.com.br (Raposo)</small></div>
   <h3 class="hh">Recordes no Guinness</h3>
-  <div class="gwg">${GW.map(g=>`<div class="gw box">${g.id?`<div class="gwp">${fp(g.id)}</div>`:`<div class="gwp"><i class="gwi">🏆</i></div>`}<div><small>${g.ano} · ${g.ap}</small><b>${g.t}</b><em>${g.n}</em><p>${g.d}</p><small class="src">Fonte: ${g.f}</small>${g.id?`<button class="btn ghost sm" onclick="openP('${g.id}')">Ver o ${g.ap.replace("realme ","")}</button>`:""}</div></div>`).join("")}</div>
+  <div class="gwg">${GW.map(g=>`<div class="gw box">${g.id?`<div class="gwp">${fp(g.id)}</div>`:`<div class="gwp"><svg class="gwi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 01-8 0zM8 6H5v1a3 3 0 003 3M16 6h3v1a3 3 0 01-3 3M12 13v4M9 20h6M10 17h4"/></svg></div>`}<div><small>${g.ano} · ${g.ap}</small><b>${g.t}</b><em>${g.n}</em><p>${g.d}</p><small class="src">Fonte: ${g.f}</small>${g.id?`<button class="btn ghost sm" onclick="openP('${g.id}')">Ver o ${g.ap.replace("realme ","")}</button>`:""}</div></div>`).join("")}</div>
   <div class="box hdica"><b>Como usar no atendimento:</b> “Esse é o GT 7, ele entrou no Guinness passando filme 24 horas sem parar.” Um recorde verdadeiro convence mais que qualquer número de ficha.</div>
   <h3 class="hh">Linha do tempo</h3>
-  <ol class="tl">${HL.map(h=>`<li><span>${h[0]}</span><div><b>${h[1]}</b><p>${h[2]}</p></div></li>`).join("")}</ol>
+  <ol class="htl">${HL.map(h=>`<li><span>${h[0]}</span><div><b>${h[1]}</b><p>${h[2]}</p></div></li>`).join("")}</ol>
   <h3 class="hh">Curiosidades</h3>
   <div class="cur">${CUR.map(c=>`<div class="box"><b>${c[0]}</b><p>${c[1]}</p></div>`).join("")}</div>`;
 }
