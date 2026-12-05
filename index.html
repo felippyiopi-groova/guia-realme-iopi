@@ -1730,7 +1730,7 @@ const fp=n=>Math.round(n).toLocaleString("pt-BR");
 /* regra de pontos por pergunta */
 const PT={base:100,vel:100,velIni:3,velFim:20,seq:25,seqMax:100,mult:{1:1,2:1.5,3:2}};
 function pontoQ(ok,seg,seq,lv){if(!ok)return{t:0,b:0,v:0,s:0};const v=Math.round(PT.vel*Math.max(0,Math.min(1,(PT.velFim-seg)/(PT.velFim-PT.velIni))));const s=Math.min(PT.seqMax,Math.max(0,seq-1)*PT.seq);const m=PT.mult[lv];return{t:Math.round((PT.base+v+s)*m),b:PT.base,v,s,m}}
-let QPTS=0,QSEQ=0,QT0=0,QBEST=0,QTEMPO=0;const AUTO_S=4;
+let QPTS=0,QSEQ=0,QT0=0,QBEST=0,QTEMPO=0;const tempoLeitura=(txt,ok)=>{const w=String(txt||"").replace(/<[^>]+>/g," ").trim().split(/\s+/).length;let t=w<=12?4:w<=20?5:w<=28?6:7;if(!ok)t=Math.min(7,t+1);return t};
 /* ranking: online (Supabase) */
 const RANK_API={url:"https://hczqfmviivwfokcgnnjf.supabase.co",key:"sb_publishable_MG_EvWmsjhSSJ2q0iepJQg_bocYpQYL"};
 let RANK_ON=null,RANK_ERR=false,RK_FILTRO="rede";
@@ -1811,9 +1811,9 @@ function qr(){
     const sb=$("#qsc");if(sb){countUpFrom(sb,QPTS-g.t,QPTS)}
     if(ok){const fl=document.createElement("span");fl.className="qfly";fl.textContent="+"+g.t;$("#qz .qscore").appendChild(fl);setTimeout(()=>fl.remove(),1100)}
     if(navigator.vibrate)navigator.vibrate(ok?25:[40,40,40]);
-    $("#ex").innerHTML=`<div class="qfb ${ok?"ok":"no"}"><div class="qfbh"><b>${ok?"Você acertou":i<0?"O tempo acabou":"Você errou"}</b><span class="qgan">${ok?`+${g.t} pts`:"0 pts"}</span></div>${ok?`<div class="qbrk"><span>Acerto ${g.b}</span><span>Velocidade +${g.v}</span>${g.s?`<span>Sequência +${g.s}</span>`:""}${g.m>1?`<span>Nível ×${String(g.m).replace(".",",")}</span>`:""}<span>${seg.toFixed(1).replace(".",",")} s</span></div>`:""}<p>${q[4]}</p></div><button class="btn qnx" id="nx" style="--auto:${AUTO_S}s"><span>${qi+1<QS.length?"Próxima":"Ver resultado"}</span><small id="nxs">${AUTO_S}</small></button>`;
+    const AS=tempoLeitura(q[4],ok);$("#ex").innerHTML=`<div class="qfb ${ok?"ok":"no"}"><div class="qfbh"><b>${ok?"Você acertou":i<0?"O tempo acabou":"Você errou"}</b><span class="qgan">${ok?`+${g.t} pts`:"0 pts"}</span></div>${ok?`<div class="qbrk"><span>Acerto ${g.b}</span><span>Velocidade +${g.v}</span>${g.s?`<span>Sequência +${g.s}</span>`:""}${g.m>1?`<span>Nível ×${String(g.m).replace(".",",")}</span>`:""}<span>${seg.toFixed(1).replace(".",",")} s</span></div>`:""}<p>${q[4]}</p></div><button class="btn qnx" id="nx" style="--auto:${AS}s"><span>${qi+1<QS.length?"Próxima":"Ver resultado"}</span><small id="nxs">${AS}</small></button>`;
     const go=()=>{clearInterval(window.__qa);if(!$("#nx"))return;qi++;qr();$("#qz").scrollIntoView({behavior:"smooth",block:"start"})};$("#nx").onclick=go;
-    let rest=AUTO_S;window.__qa=setInterval(()=>{const e=$("#nxs");if(!e){clearInterval(window.__qa);return}rest--;if(rest<=0)go();else e.textContent=rest},1000)};
+    let rest=AS;window.__qa=setInterval(()=>{const e=$("#nxs");if(!e){clearInterval(window.__qa);return}rest--;if(rest<=0)go();else e.textContent=rest},1000)};
   document.querySelectorAll("#qz .opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
   requestAnimationFrame(()=>{const pb=$("#qz .prog i");if(pb)pb.style.width=pb.dataset.w+"%"});
   QT0=performance.now();
