@@ -1300,7 +1300,10 @@ document.addEventListener("click",e=>{const b=e.target.closest(".lojasel button"
 /* recomendador: sondagem ao vivo */
 const BOLETO_OK=id=>/^c/.test(id)||/^note/.test(id)||id==="p4lite";
 const NUMERICA=["12","12pro","r14","14pro","14proplus","15pro","16","16pro","16x","gt7","gt8pro","p4power"];
-const TIER={homagic7lite:2,mipocox7:2,mirn145g:2,mirn14:2,mog47:2,ixhot60pro:2,gt8pro:3,gt7:3,"16pro":3,"15pro":3,"12pro":3,"14proplus":3,"16":2,r14:2,"14pro":2,"12":2,p4power:2,"16x":2};
+/* faixa por qualidade do aparelho (chip, tela, câmera, construção): 1 entrada, 2 intermediário, 3 premium */
+const TIER={gt8pro:3,gt7:3,"16pro":3,"15pro":3,"14proplus":3,"12pro":3,
+ p4power:2,r14:2,"14pro":2,"12":2,"16":2,"16x":2,mipocox7:2,mirn145g:2,mirn14:2,homagic7lite:2,ixhot60pro:2};
+const FAIXA_N={1:"entrada",2:"intermediário",3:"premium"};
 const CHIP={mipocox7:3,homagic7lite:2,mirn145g:2,mirn14:2,ixhot60pro:2,mog47:2,mir15c5g:2,hox6b5g:1.5,mir13c5g:1.5,gt8pro:5,gt7:5,"16pro":4,"15pro":4,p4power:4,"14proplus":3,"14pro":3,r14:3,"12pro":3,"16":2,"16x":2,"12":2,c73:2,c715g:2};
 const ZOOM=["16pro","12pro","14proplus","gt8pro","gt7"];
 const txtOf=p=>(p.ficha.map(f=>f[1]).join(" ")+" "+p.fortes.join(" ")+" "+p.tl).toLowerCase();
@@ -1310,7 +1313,7 @@ const SQ=[
  {k:"pag",t:"Como o cliente vai pagar?",multi:false,o:[["cartao","Cartão de crédito"],["pix","Pix ou dinheiro"],["boleto","Boleto"]]},
  {k:"pri",t:"O que ele mais quer?",multi:false,o:[["cam","Câmera e zoom"],["jogo","Jogos e desempenho"],["bat","Bateria que dura"],["res","Aguentar água e queda"],["tela","Tela bonita e leve"],["simples","Uso simples"]]},
  {k:"g5",t:"Precisa de 5G?",multi:false,o:[["sim","Sim, quer 5G"],["tanto","Tanto faz"]]},
- {k:"faixa",t:"Quanto quer investir?",multi:false,o:[["top","O melhor possível"],["meio","Intermediário"],["entrada","Algo de entrada"]]},
+ {k:"faixa",t:"Quanto quer investir?",multi:false,o:[["top","Premium"],["meio","Intermediário"],["entrada","Entrada"]]},
  {k:"uso",t:"Como usa o celular no dia a dia?",multi:false,o:[["redes","Redes sociais e vídeo"],["rua","Trabalho na rua"],["fotos","Fotos e posts"],["joga","Joga bastante"],["basico","WhatsApp, ligação e banco"]]},
  {k:"mem",t:"Guarda muita coisa (fotos, vídeos, apps)?",multi:false,o:[["256","Sim, quer 256 GB ou mais"],["tanto","Tanto faz"]]}
 ];
@@ -1318,6 +1321,7 @@ let ANS={};
 const on=(k,v)=>ANS[k]&&ANS[k].includes(v);
 function score(p){
   if(!MULTI()&&on("pag","boleto")&&!BOLETO_OK(p.id))return {out:"Não sai no boleto"};
+  {const tf=TIER[p.id]||1,qf=on("faixa","top")?3:on("faixa","meio")?2:on("faixa","entrada")?1:0;if(qf&&tf!==qf)return {out:"É da faixa "+FAIXA_N[tf]}}
   if(on("g5","sim")&&!p.s.g5)return {out:"Não tem 5G"};
   if(on("mem","256")&&maxRom(p)<256)return {out:"Não tem versão de 256 GB"};
   let sc=0;const why=[];const add=(n,w)=>{if(n>0){sc+=n;if(w&&!why.includes(w))why.push(w)}};
@@ -1328,9 +1332,9 @@ function score(p){
   if(on("pri","res"))add((has69(p)?3:/ip6[48]/.test(txtOf(p))?1:0)+(mil(p)?1:0),has69(p)?"IP69":mil(p)?"padrão militar":"");
   if(on("pri","tela"))add((oled(p)?2:0)+(p.s.hz>=144?1:0)+(p.s.peso&&p.s.peso<=190?1.5:0),oled(p)?"tela AMOLED/OLED":p.s.hz>=144?"tela de 144 Hz":"");
   if(on("pri","simples"))add(t===1?3:t===2?1:0,t===1?"simples e de entrada":"");
-  if(on("faixa","top"))add(t===3?3:t===2?1:-1,t===3?"topo da linha":"");
-  if(on("faixa","meio"))add(t===2?3:t===3?0.5:0.5,t===2?"intermediário":"");
-  if(on("faixa","entrada"))add(t===1?3:t===2?0:-2,t===1?"linha de entrada":"");
+  if(on("faixa","top"))why.push("premium");
+  if(on("faixa","meio"))why.push("intermediário");
+  if(on("faixa","entrada"))why.push("entrada");
   if(on("uso","redes"))add((p.s.bat>=6000?1.5:0.5)+(p.s.hz>=120?1:0),p.s.bat>=6000?"bateria para o dia todo":"");
   if(on("uso","rua"))add((has69(p)?2:0)+(mil(p)?1:0),has69(p)?"aguenta água e queda":"");
   if(on("uso","fotos"))add(ZOOM.includes(p.id)||(p.s.mp||0)>=100?2.5:/ois/.test(txtOf(p))?1.5:0.5,"");
@@ -1368,7 +1372,8 @@ function sondRender(){
   else{const f=top[0];
     o+=`<button class="sbest" onclick="openP('${f.p.id}')"><span class="sbimg">${phone(f.p,150)}</span><span class="sbtx"><small>Melhor opção</small><b>${f.p.nome}</b>${f.why.length?`<span class="sw">${f.why.slice(0,4).map(w=>`<span>${w}</span>`).join("")}</span>`:""}<em>Abrir roteiro</em></span></button>`;
     o+=top.slice(1).map((r,i)=>`<button class="salt" onclick="openP('${r.p.id}')"><span class="saimg">${phone(r.p,64)}</span><span><small>${i+2}ª opção</small><b>${r.p.nome}</b></span><i>›</i></button>`).join("");}
-  if(n&&porMarca.length)o+=`<div class="spm"><b>Melhor de cada marca</b>${porMarca.map(r=>`<button class="salt" onclick="openP('${r.p.id}')"><span class="saimg">${phone(r.p,48)}</span><span><small>${MARCA_DE(r.p)}</small><b>${r.p.nome}</b></span><i>›</i></button>`).join("")}</div>`;
+  if(MULTI()&&on("faixa","top")&&n)o+=`<div class="snote">Entre as outras marcas da loja não há aparelho premium. O mais completo delas fica no intermediário.</div>`;
+  if(n&&porMarca.length>1)o+=`<div class="spm"><b>Melhor de cada marca</b>${porMarca.map(r=>`<button class="salt" onclick="openP('${r.p.id}')"><span class="saimg">${phone(r.p,48)}</span><span><small>${MARCA_DE(r.p)}</small><b>${r.p.nome}</b></span><i>›</i></button>`).join("")}</div>`;
   if(on("pag","boleto"))o+=MULTI()?`<div class="snote">Confira com a loja quais marcas e modelos entram no boleto antes de fechar.</div>`:`<div class="snote">No boleto entram só a linha C, a linha Note e o P4 Lite.</div>`;
   if(n&&out.length)o+=`<details class="sout"><summary>${out.length} aparelho${out.length>1?"s ficam":" fica"} de fora</summary>${out.map(r=>`<div>${r.p.nome.replace("realme ","")}<small>${r.out}</small></div>`).join("")}</details>`;
   $("#sr").innerHTML=o;
