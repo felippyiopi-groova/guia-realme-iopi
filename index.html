@@ -790,6 +790,41 @@ button:active,[onclick]:active{transform:scale(.96)}
 .fl input:focus{outline:0;border-color:var(--y);box-shadow:0 0 0 3px rgba(242,179,61,.18)}
 .fl input:focus+span,.fl input:not(:placeholder-shown)+span{top:6px;font-size:11.5px;color:var(--y)}
 @media (prefers-reduced-motion:reduce){#qz *,#qz *:before,#qz *:after{animation:none!important;transition:none!important}.qtier .steps span.on:after{width:100%}}
+
+/* pontuação */
+.qtop{align-items:center}
+.qscore{position:relative;font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px}
+.qscore b{font-size:18px;color:var(--y);font-variant-numeric:tabular-nums}
+.qseq{font-style:normal;font-size:12px;font-weight:700;color:#ff9b3d;background:rgba(255,140,40,.12);padding:2px 8px;border-radius:99px;animation:qPop .4s ease}
+.qfly{position:absolute;right:0;top:-4px;font-weight:800;color:#3ecf7a;font-size:16px;pointer-events:none;animation:qFly 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes qFly{0%{opacity:0;transform:translateY(6px) scale(.8)}20%{opacity:1;transform:translateY(-6px) scale(1.1)}100%{opacity:0;transform:translateY(-34px)}}
+.qvel{display:flex;align-items:center;gap:10px;margin:8px 0 2px;font-size:12px;color:var(--mut)}
+.qvel i{display:block;height:5px;flex:0 0 auto;width:100%;max-width:45%;border-radius:99px;background:#3ecf7a;transition:width .2s linear,background .3s}
+.qvel i.low{background:#ff9b3d}
+.qvel span{white-space:nowrap}
+.qcat{display:block;margin-top:14px;color:var(--mut);font-size:12px}
+.qq{margin-top:4px!important}
+.qfbh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qgan{font-weight:800;font-size:16px}.qfb.ok .qgan{color:#3ecf7a}.qfb.no .qgan{color:#ff6b6f}
+.qbrk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.qbrk span{font-size:12px;padding:3px 8px;border-radius:99px;background:rgba(61,207,122,.1);color:#9fe8bf}
+.qpts{margin:14px 0 6px}.qpts b{display:block;font-size:56px;line-height:1;font-weight:800;color:var(--y);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.qpts span{color:var(--mut);font-size:13px}
+.qstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 6px}
+.qstats div{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:10px 6px}
+.qstats b{display:block;font-size:18px}.qstats span{font-size:12px;color:var(--mut)}
+.qdes{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-left:3px solid var(--y);border-radius:12px;padding:14px;margin:12px 0;background:var(--s1);animation:qIn .45s ease both}
+.qdes.lead{border-left-color:#ffd45e;background:linear-gradient(120deg,rgba(255,212,94,.12),transparent 60%),var(--s1)}
+.qdes.pulse{animation:qPop .6s ease 2}
+.qdi{font-size:22px;line-height:1}
+.qdes b{display:block;font-size:15px}.qdes p{color:var(--mut);font-size:13.5px;margin-top:3px}
+.lvl .rr{border-top:0!important;padding-top:4px!important;margin-top:0!important}
+.lvl .rr strong{font-size:15px!important;color:var(--y)!important}
+.lvl .rr em{font-style:normal;margin-left:4px}
+.qrk b small{font-size:11px;color:var(--mut);margin-left:3px;font-weight:500}
+.qregra{margin-top:10px;font-size:13px;color:var(--mut)}
+.qregra summary{cursor:pointer;color:var(--tx);font-weight:600}
+.qregra ul{margin:8px 0 0;padding-left:18px}.qregra li{margin:4px 0}
 </style>
 </head>
 <body>
@@ -860,7 +895,7 @@ button:active,[onclick]:active{transform:scale(.96)}
 
   <section id="quiz">
     <h2>Avaliação do vendedor</h2>
-    <p class="lead">Responda, veja na hora se acertou e suba no ranking: Start, Pro e Expert.</p>
+    <p class="lead">Acerto e velocidade viram pontos. Bata o recorde de quem está na frente.</p>
     <div class="lojasel" role="group" aria-label="Onde você trabalha"><span>Onde você trabalha?</span><button data-loja="realme">Loja realme</button><button data-loja="multi">Loja multimarcas</button><small class="lojainfo"></small></div>
     <div class="q" id="qz"></div>
   </section>
@@ -1649,75 +1684,106 @@ function start(lv){LVL=lv;N=lv===3?12:10;QNAME=($("#qname")&&$("#qname").value.t
   if(MULTI()){const extra=lv===1?genL1:lv===2?gen:genChip;let t=0;while(pick.length<N&&t++<5)pick=[...pick,...extra(N-pick.length)];}
   pick=shuf(pick).slice(0,N);
   QS=pick.map(q=>{const so=shuf(q[2].map((t,i)=>[t,i===q[3]]));return [q[0],q[1],so.map(x=>x[0]),so.findIndex(x=>x[1]),q[4]]});
-  qi=0;sc=0;wrong=[];ANSQ=[];T0=Date.now();qr()}
+  qi=0;sc=0;wrong=[];ANSQ=[];T0=Date.now();QPTS=0;QSEQ=0;QBEST=0;QTEMPO=0;qr()}
 const nivel=n=>n>=9?[MULTI()?"Especialista em celulares":"Especialista realme","Conhece bem os aparelhos e o atendimento."]:n>=7?["Pronto para atender","Você sabe bastante. Revise os pontos abaixo."]:n>=5?["Em treinamento","Revise as áreas mais fracas antes de atender sozinho."]:["Precisa revisar","Releia os roteiros dos aparelhos e o glossário."];
-/* ranking de especialista: Start, Pro e Expert */
+/* ranking de especialista: Start, Pro e Expert (pela nota) + pontuação (acerto + velocidade) */
 const RK=()=>MULTI()?["XPANSE Start","XPANSE Pro","XPANSE Expert"]:["realme Start","realme Pro","realme Expert"];
 const RKD=["Começando a conhecer os aparelhos.","Já atende com segurança.","Domina ficha, processador e atendimento."];
 const pts=me=>[1,2,3].reduce((a,l)=>a+(me&&me[l]?me[l].best:0),0);
 const tierOf=me=>{const p=pts(me),b3=me&&me[3]?me[3].best:0;return p>=24&&b3>=8?2:p>=12?1:0};
 const esc=t=>String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-/* ranking: online (Supabase) quando configurado, senão neste aparelho */
+const fp=n=>Math.round(n).toLocaleString("pt-BR");
+/* regra de pontos por pergunta */
+const PT={base:100,vel:100,velIni:3,velFim:20,seq:25,seqMax:100,mult:{1:1,2:1.5,3:2}};
+function pontoQ(ok,seg,seq,lv){if(!ok)return{t:0,b:0,v:0,s:0};const v=Math.round(PT.vel*Math.max(0,Math.min(1,(PT.velFim-seg)/(PT.velFim-PT.velIni))));const s=Math.min(PT.seqMax,Math.max(0,seq-1)*PT.seq);const m=PT.mult[lv];return{t:Math.round((PT.base+v+s)*m),b:PT.base,v,s,m}}
+let QPTS=0,QSEQ=0,QT0=0,QBEST=0,QTEMPO=0;
+/* ranking: online (Supabase) */
 const RANK_API={url:"https://hczqfmviivwfokcgnnjf.supabase.co",key:"sb_publishable_MG_EvWmsjhSSJ2q0iepJQg_bocYpQYL"};
 let RANK_ON=null,RANK_ERR=false,RK_FILTRO="rede";
 const devId=()=>{let d=ls("iopiDev");if(!d){d=(crypto.randomUUID?crypto.randomUUID():"d"+Date.now()+Math.random().toString(16).slice(2));ls("iopiDev",d)}return d};
+const ptsLv=me=>({1:(me&&me.p&&me.p[1])||0,2:(me&&me.p&&me.p[2])||0,3:(me&&me.p&&me.p[3])||0});
 function rankLocal(){const R=ls("iopiRec")||{},suf=MULTI()?"|multi":"";
   return Object.entries(R).filter(([k])=>k!=="_"&&k!=="_|multi"&&(suf?k.endsWith(suf):!k.endsWith("|multi")))
-   .map(([k,me])=>({me:k===nk(),nome:me.nome||k.replace("|multi",""),loja:me.loja||"",p:pts(me),t:tierOf(me)})).sort((a,b)=>b.p-a.p)}
-function ranking(){const L=RANK_ON?RANK_ON:rankLocal();return RK_FILTRO==="loja"?L.filter(r=>(r.loja||"").toLowerCase()===(QLOJA||"").toLowerCase()):L}
+   .map(([k,me])=>{const l=ptsLv(me);return{me:k===nk(),nome:me.nome||k.replace("|multi",""),loja:me.loja||"",lv:l,p:l[1]+l[2]+l[3],t:tierOf(me)}}).filter(r=>r.p>0).sort((a,b)=>b.p-a.p)}
+const rankBase=()=>RANK_ON?RANK_ON:rankLocal();
+function ranking(){const L=rankBase();return RK_FILTRO==="loja"?L.filter(r=>(r.loja||"").toLowerCase()===(QLOJA||"").toLowerCase()):L}
 const lojasConhecidas=()=>[...new Set([...(RANK_ON||[]),...rankLocal()].map(r=>r.loja).filter(Boolean))].slice(0,30);
 async function rpc(fn,body){const r=await fetch(RANK_API.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":RANK_API.key,"Authorization":"Bearer "+RANK_API.key,"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);const t=await r.text();return t?JSON.parse(t):null}
-async function rankSend(nivel,nota){if(!RANK_API)return;try{await rpc("iopi_quiz_submit",{p_id:devId(),p_modo:MULTI()?"multi":"realme",p_nome:QNAME,p_loja:QLOJA,p_nivel:nivel,p_nota:nota});RANK_ERR=false}catch(e){RANK_ERR=true;const f=ls("iopiFila")||[];f.push([nivel,nota]);ls("iopiFila",f.slice(-10))}}
+async function rankSend(nivel,nota,p){if(!RANK_API)return;try{await rpc("iopi_quiz_submit",{p_id:devId(),p_modo:MULTI()?"multi":"realme",p_nome:QNAME,p_loja:QLOJA,p_nivel:nivel,p_nota:nota,p_pontos:p});RANK_ERR=false}catch(e){RANK_ERR=true;const f=ls("iopiFila")||[];f.push([nivel,nota,p]);ls("iopiFila",f.slice(-10))}}
 async function loadRank(){if(!RANK_API){paintRank();return}
-  const fila=ls("iopiFila")||[];if(fila.length&&navigator.onLine){ls("iopiFila",[]);for(const[n,v]of fila)await rankSend(n,v)}
-  try{const d=await rpc("iopi_quiz_top",{p_modo:MULTI()?"multi":"realme"});RANK_ON=(d||[]).map(r=>{const me={1:{best:+r.n1},2:{best:+r.n2},3:{best:+r.n3}};return{me:r.nome===QNAME&&r.loja===QLOJA,nome:r.nome,loja:r.loja,p:+r.pontos,t:tierOf(me)}});RANK_ERR=false}catch(e){RANK_ERR=true}
+  const fila=ls("iopiFila")||[];if(fila.length&&navigator.onLine){ls("iopiFila",[]);for(const[n,v,p]of fila)await rankSend(n,v,p||0)}
+  try{const d=await rpc("iopi_quiz_top",{p_modo:MULTI()?"multi":"realme"});RANK_ON=(d||[]).filter(r=>+r.pontos>0).map(r=>{const me={1:{best:+r.n1},2:{best:+r.n2},3:{best:+r.n3}};return{me:r.nome===QNAME&&r.loja===QLOJA,nome:r.nome,loja:r.loja,lv:{1:+r.p1,2:+r.p2,3:+r.p3},p:+r.pontos,t:tierOf(me)}});RANK_ERR=false}catch(e){RANK_ERR=true}
   paintRank()}
-function paintRank(){const el=$("#qrank");if(el)el.innerHTML=rankHTML()}
+function paintRank(){const el=$("#qrank");if(el)el.innerHTML=rankHTML();const d=$("#qdesafio");if(d)d.innerHTML=desafioHTML();document.querySelectorAll("[data-recrede]").forEach(e=>e.innerHTML=recRede(+e.dataset.recrede))}
 function rankFiltro(f){RK_FILTRO=f;paintRank()}
+/* recorde da rede por nível */
+function recRede(lv){const L=rankBase();let best=null;L.forEach(r=>{if(r.lv&&r.lv[lv]&&(!best||r.lv[lv]>best.lv[lv]))best=r});return best?`Recorde da rede <strong>${fp(best.lv[lv])}</strong><em>${esc(best.nome)}</em>`:`<em>Ninguém marcou ainda. O recorde é seu.</em>`}
+/* desafio: quem passar */
+function desafioHTML(){const L=rankBase();if(!L.length)return "";const i=L.findIndex(r=>r.me);
+  if(i<0){const l=L[0];return `<div class="qdes"><span class="qdi">🏆</span><div><b>Líder da rede: ${esc(l.nome)}</b><p>${fp(l.p)} pts · ${esc(l.loja)}. Jogue um nível para entrar no ranking.</p></div></div>`}
+  const me=L[i];if(i===0){const s=L[1];return `<div class="qdes lead"><span class="qdi">👑</span><div><b>Você lidera a rede</b><p>${s?`${fp(me.p-s.p)} pts de vantagem sobre ${esc(s.nome)}. Ele(a) pode passar a qualquer momento.`:"Ninguém atrás de você ainda. Defenda o topo."}</p></div></div>`}
+  const a=L[i-1],gap=a.p-me.p+1;
+  const melhorLv=[1,2,3].sort((x,y)=>(me.lv[x]||0)-(me.lv[y]||0))[0];
+  return `<div class="qdes"><span class="qdi">🎯</span><div><b>Você está em ${i+1}º. Faltam ${fp(gap)} pts para passar ${esc(a.nome)}</b><p>Seu nível mais fraco em pontos é o ${melhorLv}. Melhorar ele é o caminho mais rápido.${i>1?` O líder é ${esc(L[0].nome)}, com ${fp(L[0].p)} pts.`:""}</p></div></div>`}
 function rankHTML(){const L=ranking().slice(0,30),T=RK();
-  const status=!RANK_API?"Ranking deste aparelho":RANK_ERR?"Sem conexão. Mostrando o último ranking salvo.":RANK_ON?"Ao vivo · toda a rede":"Carregando…";
-  const corpo=RANK_API&&!RANK_ON&&!RANK_ERR?`<ol>${[1,2,3].map(()=>`<li class="sk"><span class="pos"></span><span class="nm"><i></i><i></i></span><b></b></li>`).join("")}</ol>`
-   :!L.length?`<div class="qempty"><b>Ninguém no ranking ainda</b><p>${RK_FILTRO==="loja"?"Seja o primeiro da sua loja.":"Faça um nível e abra o ranking da rede."}</p></div>`
-   :`<ol>${L.map((r,i)=>`<li class="${r.me?"me":""}" style="--i:${i}"><span class="pos">${i<3?["1º","2º","3º"][i]:i+1}</span><span class="nm">${esc(r.nome)}<small><span class="tg t${r.t}">${T[r.t]}</span>${r.loja?` · ${esc(r.loja)}`:""}</small></span><b>${fmt(r.p)}</b></li>`).join("")}</ol>`;
-  return `<div class="qrk"><div class="qrkh"><h4>Ranking dos vendedores</h4><small class="${RANK_API&&RANK_ON&&!RANK_ERR?"live":""}">${status}</small></div>
-  <div class="qseg" role="tablist"><button class="${RK_FILTRO==="rede"?"on":""}" onclick="rankFiltro('rede')">Toda a rede</button><button class="${RK_FILTRO==="loja"?"on":""}" onclick="rankFiltro('loja')">Minha loja</button></div>${corpo}<p class="qrkf">Pontos = soma da melhor nota em cada nível (máx. 30)</p></div>`}
-function countUp(el,v){if(!el)return;if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=fmt(v);return}const ring=el.closest(".qnota");const t0=performance.now(),D=900;const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(v*e*10)/10);if(ring)ring.style.setProperty("--p",v*10*e);if(k<1)requestAnimationFrame(f)};el.textContent="0,0";requestAnimationFrame(f)}
+  const status=RANK_ERR?"Sem conexão. Mostrando o último ranking salvo.":RANK_ON?"Ao vivo · toda a rede":"Carregando…";
+  const corpo=!RANK_ON&&!RANK_ERR?`<ol>${[1,2,3].map(()=>`<li class="sk"><span class="pos"></span><span class="nm"><i></i><i></i></span><b></b></li>`).join("")}</ol>`
+   :!L.length?`<div class="qempty"><b>Ninguém no ranking ainda</b><p>${RK_FILTRO==="loja"?"Seja o primeiro da sua loja.":"Jogue um nível e abra o ranking da rede."}</p></div>`
+   :`<ol>${L.map((r,i)=>`<li class="${r.me?"me":""}" style="--i:${i}"><span class="pos">${i<3?["1º","2º","3º"][i]:i+1+"º"}</span><span class="nm">${esc(r.nome)}<small><span class="tg t${r.t}">${T[r.t]}</span>${r.loja?` · ${esc(r.loja)}`:""}</small></span><b>${fp(r.p)}<small>pts</small></b></li>`).join("")}</ol>`;
+  return `<div class="qrk"><div class="qrkh"><h4>Ranking dos vendedores</h4><small class="${RANK_ON&&!RANK_ERR?"live":""}">${status}</small></div>
+  <div class="qseg" role="tablist"><button class="${RK_FILTRO==="rede"?"on":""}" onclick="rankFiltro('rede')">Toda a rede</button><button class="${RK_FILTRO==="loja"?"on":""}" onclick="rankFiltro('loja')">Minha loja</button></div>${corpo}
+  <details class="qregra"><summary>Como os pontos são contados</summary><ul><li><b>Acerto:</b> 100 pts.</li><li><b>Velocidade:</b> até +100. Respondeu em até 3 s ganha tudo; o bônus cai até zerar em 20 s.</li><li><b>Sequência:</b> +25 por acerto seguido a partir do 2º, até +100. Errou, zera.</li><li><b>Nível:</b> Básico ×1, Intermediário ×1,5, Avançado ×2.</li><li>Errou: 0 pts. No ranking vale a soma do seu melhor jogo em cada nível.</li></ul></details></div>`}
+function countUp(el,v,dec){if(!el)return;const F=dec?fmt:fp;if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=F(v);return}const ring=el.closest(".qnota");const t0=performance.now(),D=1100;const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=F(dec?Math.round(v*e*10)/10:v*e);if(ring&&ring.dataset.p)ring.style.setProperty("--p",ring.dataset.p*e);if(k<1)requestAnimationFrame(f)};el.textContent=F(0);requestAnimationFrame(f)}
 function confete(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const box=document.createElement("div");box.className="cft";const C=["var(--y)","#3ecf7a","#fff","#ffd45e"];for(let i=0;i<34;i++){const s=document.createElement("i");s.style.cssText=`left:${50+(Math.random()-.5)*30}%;background:${C[i%4]};--dx:${(Math.random()-.5)*360}px;--dy:${-160-Math.random()*220}px;--r:${Math.random()*720}deg;animation-delay:${Math.random()*.15}s`;box.appendChild(s)}const q=$("#qz .qres");(q||$("#qz")).appendChild(box);setTimeout(()=>box.remove(),1800)}
-function tierHTML(me){const T=RK(),t=tierOf(me),p=pts(me);const prox=t===0?`Faltam ${fmt(Math.max(0,12-p))} pontos para ${T[1]}.`:t===1?(p<24?`Faltam ${fmt(24-p)} pontos para ${T[2]}.`:`Tire 8 ou mais no nível 3 para virar ${T[2]}.`):"Você chegou ao topo. Mantenha suas notas.";
+function tierHTML(me){const T=RK(),t=tierOf(me),p=pts(me);const prox=t===0?`Some ${fmt(Math.max(0,12-p))} de nota para ${T[1]}.`:t===1?(p<24?`Some ${fmt(24-p)} de nota para ${T[2]}.`:`Tire 8 ou mais no nível 3 para virar ${T[2]}.`):"Você chegou ao topo.";
   return `<div class="qtier t${t}"><div class="steps">${T.map((n,i)=>`<span class="${i<=t?"on":""}">${n}</span>`).join("")}</div><b>${T[t]}</b><p>${RKD[t]} ${prox}</p></div>`}
 function qr(){
-  clearInterval(window.__qt);
+  clearInterval(window.__qt);clearInterval(window.__qv);
   if(!QS.length){QNAME=QNAME||ls("iopiNome")||"";
     QLOJA=QLOJA||ls("iopiLojaNome")||"";
     if(!QNAME||!QLOJA){$("#qz").innerHTML=`<div class="qstart rv"><h3>Antes de começar</h3><p>Seu nome e sua loja aparecem no ranking da rede.</p><form id="qnf"><label class="fl"><input id="qname" placeholder=" " autocomplete="off" maxlength="30" required value="${esc(QNAME)}"><span>Seu nome</span></label><label class="fl"><input id="qloja" list="qlojas" placeholder=" " autocomplete="off" maxlength="40" required value="${esc(QLOJA)}"><span>Sua loja (ex.: Plaza Carapicuíba)</span></label><datalist id="qlojas">${lojasConhecidas().map(l=>`<option value="${esc(l)}">`).join("")}</datalist><button class="btn">Continuar</button></form></div>`;
       $("#qnf").onsubmit=e=>{e.preventDefault();const v=$("#qname").value.trim(),l=$("#qloja").value.trim();if(!v||!l)return;QNAME=v;QLOJA=l;ls("iopiNome",v);ls("iopiLojaNome",l);qr()};return}
-    const R=ls("iopiRec")||{},me=R[nk()]||{};
-    const LV=[[1,"Básico","Atendimento, termos e o básico dos aparelhos.","10 perguntas"],[2,"Intermediário","Situações de cliente e ficha técnica.","10 perguntas"],[3,"Avançado","Processador, memória e detalhes técnicos.","12 perguntas · 25 s cada"]];
+    const R=ls("iopiRec")||{},me=R[nk()]||{},mp=ptsLv(me);
+    const LV=[[1,"Básico","Atendimento, termos e o básico dos aparelhos.","10 perguntas · ×1"],[2,"Intermediário","Situações de cliente e ficha técnica.","10 perguntas · ×1,5"],[3,"Avançado","Processador, memória e detalhes técnicos.","12 perguntas · 25 s · ×2"]];
     $("#qz").innerHTML=`<div class="qwho rv"><span>Olá, <b>${esc(QNAME)}</b><small>${esc(QLOJA)}</small></span><button class="lnk" id="qtroca">Trocar nome ou loja</button></div>
+    <div id="qdesafio">${desafioHTML()}</div>
+    <div class="lvls">${LV.map(([n,t,d,m])=>`<button class="lvl l${n}" onclick="start(${n})"><span class="lvn">Nível ${n} · ${m}</span><b>${t}</b><span class="lvd">${d}</span><span class="lvr">${mp[n]?`Seu recorde <strong>${fp(mp[n])}</strong>`:`<em>Você ainda não jogou</em>`}</span><span class="lvr rr" data-recrede="${n}">${recRede(n)}</span></button>`).join("")}</div>
     ${tierHTML(me)}
-    <div class="lvls">${LV.map(([n,t,d,m])=>{const r=me[n];return `<button class="lvl l${n}" onclick="start(${n})"><span class="lvn">Nível ${n} · ${m}</span><b>${t}</b><span class="lvd">${d}</span><span class="lvr">${r?`Melhor nota <strong>${fmt(r.best)}</strong>`:`<em>Ainda sem nota</em>`}</span></button>`}).join("")}</div>
     <div id="qrank">${rankHTML()}</div>`;
     $("#qtroca").onclick=()=>{const n=QNAME,l=QLOJA;QNAME="";QLOJA="";qr();$("#qname").value=n;$("#qloja").value=l};loadRank();return}
   if(qi>=QS.length){const nota=Math.round(sc/QS.length*100)/10;
     const R=ls("iopiRec")||{};const me=R[nk()]=R[nk()]||{};const antes=tierOf(me);const prev=me[LVL];
+    me.p=me.p||{};const pPrev=me.p[LVL]||0;me.p[LVL]=Math.max(pPrev,QPTS);
+    const posAntes=rankBase().findIndex(r=>r.me);
     me.nome=QNAME;me.loja=QLOJA;me[LVL]={best:Math.max(nota,prev?prev.best:0),last:nota,count:(prev?prev.count:0)+1};ls("iopiRec",R);
-    const hist=ls("iopiHist")||[];hist.unshift({nome:QNAME,nota,nivel:LVL,data:new Date().toLocaleDateString("pt-BR")});ls("iopiHist",hist.slice(0,40));
-    const depois=tierOf(me);const T=RK();
-    const msg=depois>antes?`Você subiu para <b>${T[depois]}</b>.`:!prev?"Primeira nota neste nível.":nota>prev.best?`Novo recorde neste nível. O anterior era ${fmt(prev.best)}.`:`Seu recorde neste nível é ${fmt(prev.best)}.`;
-    $("#qz").innerHTML=`<div class="qres"><small>${LVLN[LVL]} · ${esc(QNAME)}</small><div class="qnota" style="--p:${nota*10}"><b>${fmt(nota)}</b><span>de 10</span></div><p class="qmini">${sc} de ${QS.length} acertos</p><p class="qrec${depois>antes?" up":""}">${msg}</p></div>
-    ${tierHTML(me)}
+    const depois=tierOf(me);const T=RK();const recPessoal=QPTS>pPrev;const tm=QTEMPO/QS.length;
+    const msg=depois>antes?`Você subiu para <b>${T[depois]}</b>.`:!pPrev?"Primeiro jogo neste nível. Agora é bater esse número.":recPessoal?`Novo recorde pessoal. Antes eram ${fp(pPrev)} pts.`:`Seu recorde neste nível é ${fp(pPrev)} pts. Faltaram ${fp(pPrev-QPTS)}.`;
+    $("#qz").innerHTML=`<div class="qres"><small>${LVLN[LVL]} · ${esc(QNAME)}</small><div class="qpts"><b>0</b><span>pontos</span></div>
+    <div class="qstats"><div><b>${sc}/${QS.length}</b><span>acertos</span></div><div><b>${tm.toFixed(1).replace(".",",")} s</b><span>tempo médio</span></div><div><b>×${QBEST}</b><span>maior sequência</span></div></div>
+    <p class="qrec${recPessoal||depois>antes?" up":""}">${msg}</p></div>
+    <div id="qdesafio">${desafioHTML()}</div>
+    <div class="modes"><button class="btn" onclick="start(${LVL})">Jogar de novo</button>${LVL<3?`<button class="btn ghost" onclick="start(${LVL+1})">Nível ${LVL+1} (×${String(PT.mult[LVL+1]).replace(".",",")})</button>`:""}<button class="btn ghost" onclick="QS=[];qr()">Início</button></div>
     <div id="qrank">${rankHTML()}</div>
-    <div class="modes"><button class="btn" onclick="start(${LVL})">Jogar de novo</button>${LVL<3?`<button class="btn ghost" onclick="start(${LVL+1})">Nível ${LVL+1}</button>`:""}<button class="btn ghost" onclick="QS=[];qr()">Início</button></div>`;
-    countUp($("#qz .qnota b"),nota);if(depois>antes||nota>=9)confete();rankSend(LVL,nota).then(loadRank);return}
+    ${tierHTML(me)}`;
+    countUp($("#qz .qpts b"),QPTS);if(depois>antes||recPessoal&&pPrev)confete();
+    rankSend(LVL,nota,QPTS).then(loadRank).then(()=>{const L=rankBase(),i=L.findIndex(r=>r.me);if(i===0&&posAntes!==0){confete();const d=$("#qdesafio .qdes");if(d)d.classList.add("pulse")}});return}
   const q=QS[qi];
-  $("#qz").innerHTML=`<div class="qtop"><small>${qi+1} / ${QS.length}</small><small>${q[0]}</small></div><div class="prog"><i style="width:${Math.max(0,qi-1)/QS.length*100}%" data-w="${qi/QS.length*100}"></i></div>${LVL===3?`<div class="qtimer"><i id="qtb"></i><span id="qts">25 s</span></div>`:""}<h3 class="qq">${q[1]}</h3>`+q[2].map((o,i)=>`<button class="opt" data-i="${i}" style="--i:${i}"><span class="ol">${"ABCD"[i]}</span><span>${o}</span></button>`).join("")+`<div id="ex"></div>`;
-  const answer=i=>{clearInterval(window.__qt);document.querySelectorAll("#qz .opt").forEach((x,j)=>{x.disabled=true;if(j===q[3])x.classList.add("ok");else if(j===i)x.classList.add("no");else x.classList.add("off")});
-    const ok=i===q[3];ANSQ[qi]=ok;if(ok)sc++;else wrong.push([q[0],q[1],q[2][q[3]],q[4]]);
-    if(navigator.vibrate)navigator.vibrate(ok?25:[40,40,40]);$("#ex").innerHTML=`<div class="qfb ${ok?"ok":"no"}"><b>${ok?"Você acertou":i<0?"O tempo acabou":"Você errou"}</b><p>${q[4]}</p></div><button class="btn" id="nx">${qi+1<QS.length?"Próxima":"Ver resultado"}</button>`;$("#nx").onclick=()=>{qi++;qr();$("#qz").scrollIntoView({behavior:"smooth",block:"start"})}};
+  $("#qz").innerHTML=`<div class="qtop"><small>${qi+1} / ${QS.length}</small><span class="qscore"><b id="qsc">${fp(QPTS)}</b> pts${QSEQ>=2?`<em class="qseq">🔥 ${QSEQ} seguidas</em>`:""}</span></div><div class="prog"><i style="width:${Math.max(0,qi-1)/QS.length*100}%" data-w="${qi/QS.length*100}"></i></div>${LVL===3?`<div class="qtimer"><i id="qtb"></i><span id="qts">25 s</span></div>`:`<div class="qvel"><i id="qvb"></i><span id="qvs">Bônus de velocidade</span></div>`}<small class="qcat">${q[0]}</small><h3 class="qq">${q[1]}</h3>`+q[2].map((o,i)=>`<button class="opt" data-i="${i}" style="--i:${i}"><span class="ol">${"ABCD"[i]}</span><span>${o}</span></button>`).join("")+`<div id="ex"></div>`;
+  const answer=i=>{clearInterval(window.__qt);clearInterval(window.__qv);const seg=(performance.now()-QT0)/1000;QTEMPO+=Math.min(seg,30);
+    document.querySelectorAll("#qz .opt").forEach((x,j)=>{x.disabled=true;if(j===q[3])x.classList.add("ok");else if(j===i)x.classList.add("no");else x.classList.add("off")});
+    const ok=i===q[3];ANSQ[qi]=ok;if(ok){sc++;QSEQ++;QBEST=Math.max(QBEST,QSEQ)}else{QSEQ=0;wrong.push([q[0],q[1],q[2][q[3]],q[4]])}
+    const g=pontoQ(ok,seg,QSEQ,LVL);QPTS+=g.t;
+    const sb=$("#qsc");if(sb){countUpFrom(sb,QPTS-g.t,QPTS)}
+    if(ok){const fl=document.createElement("span");fl.className="qfly";fl.textContent="+"+g.t;$("#qz .qscore").appendChild(fl);setTimeout(()=>fl.remove(),1100)}
+    if(navigator.vibrate)navigator.vibrate(ok?25:[40,40,40]);
+    $("#ex").innerHTML=`<div class="qfb ${ok?"ok":"no"}"><div class="qfbh"><b>${ok?"Você acertou":i<0?"O tempo acabou":"Você errou"}</b><span class="qgan">${ok?`+${g.t} pts`:"0 pts"}</span></div>${ok?`<div class="qbrk"><span>Acerto ${g.b}</span><span>Velocidade +${g.v}</span>${g.s?`<span>Sequência +${g.s}</span>`:""}${g.m>1?`<span>Nível ×${String(g.m).replace(".",",")}</span>`:""}<span>${seg.toFixed(1).replace(".",",")} s</span></div>`:""}<p>${q[4]}</p></div><button class="btn" id="nx">${qi+1<QS.length?"Próxima":"Ver resultado"}</button>`;$("#nx").onclick=()=>{qi++;qr();$("#qz").scrollIntoView({behavior:"smooth",block:"start"})}};
   document.querySelectorAll("#qz .opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
   requestAnimationFrame(()=>{const pb=$("#qz .prog i");if(pb)pb.style.width=pb.dataset.w+"%"});
+  QT0=performance.now();
+  if(LVL!==3){const Tv=()=>{const bar=$("#qvb"),s=$("#qvs");if(!bar)return clearInterval(window.__qv);const seg=(performance.now()-QT0)/1000;const k=Math.max(0,Math.min(1,(PT.velFim-seg)/(PT.velFim-PT.velIni)));bar.style.width=(k*100)+"%";bar.classList.toggle("low",k<.35);s.textContent=k>0?`Bônus de velocidade +${Math.round(PT.vel*k)}`:"Sem bônus de velocidade";if(k<=0)clearInterval(window.__qv)};Tv();window.__qv=setInterval(Tv,200)}
   if(LVL===3){let t=25;const Tk=()=>{const s=$("#qts"),bar=$("#qtb");if(!s)return clearInterval(window.__qt);s.textContent=t+" s";bar.style.width=(t/25*100)+"%";bar.classList.toggle("low",t<=8);if(t--<=0){clearInterval(window.__qt);answer(-1)}};Tk();window.__qt=setInterval(Tk,1000)}
 }
+function countUpFrom(el,a,b){const t0=performance.now(),D=500;const f=t=>{const k=Math.min(1,(t-t0)/D);el.textContent=fp(a+(b-a)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 qr();
 /* história da realme */
 const HL=[
