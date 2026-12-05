@@ -690,6 +690,19 @@ button:active,[onclick]:active{transform:scale(.96)}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(242,179,61,.4);border-radius:8px}::-webkit-scrollbar-track{background:transparent}
 .noscr{padding:40px 20px;text-align:center;color:var(--tx)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#prog{display:none}}
+
+/* XPANSE: aba exclusiva com cor própria */
+:root{--xp:#34d1b4;--xpink:#04201b}
+#hbar button.xp{display:inline-flex;align-items:center;gap:7px;border-color:var(--xp)!important;color:var(--xp)!important;background:rgba(52,209,180,.10)!important}
+#hbar button.xp svg{width:15px;height:15px;fill:currentColor}
+#hbar button.xp .xtag{font-size:10.5px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:99px;background:var(--xp);color:var(--xpink)}
+#hbar button.xp.on{background:var(--xp)!important;color:var(--xpink)!important;border-color:var(--xp)!important}
+#hbar button.xp.on .xtag{background:var(--xpink);color:var(--xp)}
+.hp[data-h="xpanse"] .hhero{border-color:rgba(52,209,180,.55)!important;background:linear-gradient(160deg,rgba(52,209,180,.12),transparent 60%),var(--s1)!important}
+.hp[data-h="xpanse"] .hnum b{color:var(--xp)!important}
+.hp[data-h="xpanse"] .hhero small{color:var(--xp)}
+.hp[data-h="xpanse"] .htl span{color:var(--xp)!important}
+.hp[data-h="xpanse"] .hdica{border-color:rgba(52,209,180,.45)!important}
 </style>
 </head>
 <body>
@@ -862,7 +875,7 @@ button:active,[onclick]:active{transform:scale(.96)}
   <section id="historia">
     <h2>História das marcas</h2>
     <p class="lead">Como cada marca começou, com recordes e curiosidades que rendem conversa com o cliente.</p>
-    <div class="filt cpbar" id="hbar"><button class="on" data-h="realme" onclick="hmGo('realme')">realme</button><button data-h="xpanse" onclick="hmGo('xpanse')">XPANSE e Panda Place</button><button data-h="xiaomi" onclick="hmGo('xiaomi')">Xiaomi, Redmi e POCO</button><button data-h="motorola" onclick="hmGo('motorola')">Motorola</button><button data-h="infinix" onclick="hmGo('infinix')">Infinix</button><button data-h="honor" onclick="hmGo('honor')">HONOR</button></div>
+    <div class="filt cpbar" id="hbar"><button class="on" data-h="realme" onclick="hmGo('realme')">realme</button><button class="xp" data-h="xpanse" onclick="hmGo('xpanse')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>XPANSE e Panda Place<span class="xtag">Exclusivo</span></button><button data-h="xiaomi" onclick="hmGo('xiaomi')">Xiaomi, Redmi e POCO</button><button data-h="motorola" onclick="hmGo('motorola')">Motorola</button><button data-h="infinix" onclick="hmGo('infinix')">Infinix</button><button data-h="honor" onclick="hmGo('honor')">HONOR</button></div>
     <div class="hp on" data-h="realme"><div id="hs"></div></div>
     <div class="hp" data-h="xpanse"></div><div class="hp" data-h="xiaomi"></div><div class="hp" data-h="motorola"></div><div class="hp" data-h="infinix"></div><div class="hp" data-h="honor"></div>
   </section>
