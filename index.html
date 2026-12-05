@@ -902,6 +902,52 @@ button:active,[onclick]:active{transform:scale(.96)}
 .qrk .qregra li{display:list-item!important;grid-template-columns:none!important;padding:5px 0!important;border-top:0!important;background:none!important;box-shadow:none!important;animation:none!important;font-size:13.5px;line-height:1.5;color:var(--mut)}
 .qrk .qregra li b{display:inline!important;font-size:13.5px!important;color:var(--tx);font-weight:700}
 .qrk .qregra summary{padding:6px 0;line-height:1.4}
+
+/* ===== celular: topo compacto + menu lateral ===== */
+.mbtn,.mhead,.mov{display:none}
+@media(max-width:760px){
+ header{padding:max(12px,env(safe-area-inset-top)) 0 0!important}
+ header .wrap{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+ header .brandbar{margin:0!important}header .brandbar svg{height:28px!important}
+ header .tag,header .sub{display:none!important}
+ header h1{font-size:17px!important;line-height:1.2!important;margin:0!important;letter-spacing:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
+ nav{margin-top:8px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#141518!important;transform:none!important;filter:none!important}
+ body.menu-on nav{z-index:301!important}
+ nav .gwrap{display:flex!important;align-items:center;gap:8px;padding-top:8px!important;padding-bottom:8px!important}
+ nav .gsearch{flex:1;height:40px!important;max-width:none}
+ nav .gsearch kbd{display:none}
+ .mbtn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:42px;height:40px;border-radius:12px;background:var(--s2);border:1px solid var(--line);color:var(--tx);cursor:pointer;position:relative}
+ .mbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+ .mbtn:active{transform:scale(.95)}
+ /* gaveta */
+ nav #tabs{position:fixed!important;top:0;bottom:0;left:0;z-index:300;width:min(82vw,310px);max-width:none!important;margin:0!important;display:flex!important;flex-direction:column!important;gap:6px!important;padding:max(16px,env(safe-area-inset-top)) 14px 20px!important;background:#141518!important;border-right:1px solid var(--line);box-shadow:20px 0 60px rgba(0,0,0,.5);transform:translateX(-105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);overflow-y:auto!important;visibility:hidden}
+ body.menu-on nav #tabs{transform:none;visibility:visible}
+ nav #tabs .mhead{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 12px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+ nav #tabs .mhead svg{height:34px;width:auto}
+ .mx{background:none;border:0;color:var(--mut);font-size:28px;line-height:1;padding:4px 8px;cursor:pointer}
+ nav #tabs button[data-t]{flex-direction:row!important;justify-content:flex-start!important;gap:12px!important;width:100%;padding:13px 14px!important;font-size:16px!important;border-radius:12px!important;grid-column:auto!important;white-space:nowrap}
+ nav #tabs button[data-t] svg{width:20px!important;height:20px!important}
+ nav #tabs button[data-t] .ts{display:none!important}nav #tabs button[data-t] .tl{display:inline!important}
+ .mov{display:block;position:fixed;inset:0;z-index:299;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+ body.menu-on .mov{opacity:1;pointer-events:auto}
+ body.menu-on{overflow:hidden}
+ /* seções mais enxutas */
+ section{padding-top:14px!important}
+ h2{font-size:21px!important;margin:0 0 2px!important}
+ .lead{font-size:13.5px!important;margin-bottom:10px!important;line-height:1.4}
+ /* filtros numa linha que rola de lado */
+ #filt,#filtm,#gcat{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -16px 8px!important;padding:0 16px 2px!important;gap:6px!important;mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent)}
+ #filt::-webkit-scrollbar,#filtm::-webkit-scrollbar,#gcat::-webkit-scrollbar{display:none}
+ #filt button,#filtm button,#gcat button{flex:none;white-space:nowrap;padding:7px 12px!important;font-size:13px!important}
+ #filtm .fml{flex:none;align-self:center;font-size:12.5px}
+ @media (prefers-reduced-motion:reduce){nav #tabs,.mov{transition:none}}
+}
+
+@media(max-width:760px){
+ nav .mbtn svg{width:22px!important;height:22px!important;min-width:22px}
+ nav #tabs .mhead svg{height:36px!important;width:120px!important;flex:none}
+ nav #tabs .mhead .mx{width:40px!important;height:40px!important;padding:0!important;border:0!important;background:var(--s2)!important;border-radius:10px!important;font-size:24px!important;display:grid!important;place-items:center;color:var(--mut)!important;box-shadow:none!important}
+}
 </style>
 </head>
 <body>
@@ -923,7 +969,7 @@ button:active,[onclick]:active{transform:scale(.96)}
   <p class="sub">Como oferecer cada aparelho, no que cada um é bom e o que responder quando o cliente pergunta da ficha técnica.</p>
 </div></header>
 
-<nav><div class="wrap gwrap"><div class="gsearch" id="gs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gsq" type="search" placeholder="Buscar aparelho, cor, IP68, 5G, bateria…" autocomplete="off" aria-label="Busca geral"><kbd>/</kbd><div class="gres" id="gres" hidden></div></div></div><div class="wrap" id="tabs">
+<nav><div class="wrap gwrap"><button class="mbtn" id="mbtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="tabs"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="gsearch" id="gs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gsq" type="search" placeholder="Buscar aparelho, cor, IP68, 5G, bateria…" autocomplete="off" aria-label="Busca geral"><kbd>/</kbd><div class="gres" id="gres" hidden></div></div></div><div class="wrap" id="tabs"><div class="mhead"><svg viewBox="0 0 330 100" aria-hidden="true"><use href="#iopiLogo"/></svg><button class="mx" id="mx" aria-label="Fechar menu">×</button></div>
   <button class="on" data-t="aparelhos"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span class="tl">Aparelhos</span><span class="ts">Modelos</span></button>
   <button data-t="comparar"><svg viewBox="0 0 24 24"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg><span class="tl">Comparar</span><span class="ts">Comparar</span></button>
   <button data-t="indicar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span class="tl">Qual indicar?</span><span class="ts">Indicar</span></button>
@@ -931,7 +977,7 @@ button:active,[onclick]:active{transform:scale(.96)}
   <button data-t="quiz"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><span class="tl">Quiz</span><span class="ts">Quiz</span></button>
   <button data-t="historia"><svg viewBox="0 0 24 24"><path d="M8 4h9v13.5a2.5 2.5 0 01-2.5 2.5H7a2 2 0 01-2-2v-1h10"/><path d="M8 4a2 2 0 00-2 2v10M11 8h3M11 11h3"/></svg><span class="tl">História</span><span class="ts">História</span></button>
   <button data-t="sorteio"><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M2.5 9h19M12 9v11M12 9c-2.5 0-5-1-5-3a2 2 0 014 0c0 1.5 1 3 1 3zM12 9c2.5 0 5-1 5-3a2 2 0 00-4 0c0 1.5-1 3-1 3z"/></svg><span class="tl">Campanhas</span><span class="ts">Campanhas</span></button>
-</div></nav>
+</div></nav><div class="mov" id="mov"></div>
 
 <main class="wrap">
   <section id="aparelhos" class="on">
@@ -2078,6 +2124,20 @@ async function certAbrir(){const c=await certDesenhar();const url=c.toDataURL("i
   if(ios)setTimeout(banner,8000);
   addEventListener("appinstalled",()=>{const b=$("#instb");if(b)b.remove()});
   window.instalarApp=()=>{if(evt)evt.prompt();else if(ios)iosPasso();else{const ov=document.createElement("div");ov.className="certov";ov.innerHTML=`<div class="instios"><h3>Instalar no Android</h3><p>No Chrome, toque no menu <b>⋮</b> e depois em <b>“Instalar app”</b> ou <b>“Adicionar à tela inicial”</b>.</p><button class="btn">Entendi</button></div>`;document.body.appendChild(ov);ov.onclick=e=>{if(e.target===ov||e.target.tagName==="BUTTON")ov.remove()}}};
+})();
+
+
+/* menu lateral no celular */
+(()=>{const mq=matchMedia("(max-width:760px)"),b=$("#mbtn");let y0=0;
+  const set=on=>{document.body.classList.toggle("menu-on",on);b.setAttribute("aria-expanded",on);if(on){y0=scrollY;const a=$("#tabs button.on");if(a)a.focus({preventScroll:true})}};
+  b.onclick=()=>set(!document.body.classList.contains("menu-on"));
+  $("#mov").onclick=()=>set(false);$("#mx").onclick=()=>set(false);
+  $("#tabs").addEventListener("click",e=>{if(e.target.closest("button[data-t]"))set(false)});
+  addEventListener("scroll",()=>{if(document.body.classList.contains("menu-on")&&Math.abs(scrollY-y0)>24)set(false)},{passive:true});
+  addEventListener("keydown",e=>{if(e.key==="Escape")set(false)});
+  mq.addEventListener("change",()=>set(false));
+  /* mostra o nome da aba atual no botão do menu */
+  const lbl=()=>{const a=$("#tabs button.on .tl");b.dataset.cur=a?a.textContent:""};lbl();$("#tabs").addEventListener("click",()=>setTimeout(lbl));
 })();
 
 qr();
