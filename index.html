@@ -676,6 +676,7 @@ section>h2:before{content:"";width:5px;height:24px;border-radius:3px;background:
 .fmarca{margin-top:-4px}.fml{font-size:13px;color:var(--mut);align-self:center;margin-right:2px}
 .art:has(.ph) .zoomi{display:none}
 .lojasel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 18px}.lojasel span{font-size:14px;color:var(--mut);margin-right:2px}.lojasel button{background:var(--s1);color:var(--tx);border:1px solid var(--line);padding:9px 14px;border-radius:99px;font:600 14px inherit;font-family:inherit;cursor:pointer}.lojasel button.on{background:var(--y);color:var(--yink);border-color:var(--y)}.lojainfo{color:var(--mut);font-size:12.5px;width:100%}
+.spm{margin-top:14px}.spm>b{display:block;font-size:13px;color:var(--mut);margin:0 0 6px}
 /* polimento leve */
 #prog{position:fixed;top:0;left:0;right:0;height:3px;background:var(--y);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
 nav{transition:box-shadow .25s,background .25s}
@@ -1290,6 +1291,10 @@ cmp();
 let LOJA=(()=>{try{return localStorage.getItem("iopiLoja")||"realme"}catch(e){return "realme"}})();
 const MULTI=()=>LOJA==="multi";
 const DA_LOJA=p=>MULTI()||!p.marca;
+const MARCA_DE=p=>p.marca||"realme";
+/* intercala marcas: em loja multimarcas evita lista só de realme */
+const MIX=L=>{if(!MULTI())return L;const g={};L.forEach(p=>(g[MARCA_DE(p)]=g[MARCA_DE(p)]||[]).push(p));const ks=Object.keys(g).sort(()=>Math.random()-.5);const out=[];let i=0;while(out.length<L.length){const k=ks[i++%ks.length];if(g[k].length)out.push(g[k].shift())}return out};
+const PICK3=L=>{if(!MULTI())return L.slice(0,3);const out=[],used=new Set();for(const p of L){const m=MARCA_DE(p.p||p);if(!used.has(m)){out.push(p);used.add(m)}if(out.length===3)break}return out.length===3?out:L.slice(0,3)};
 function lojaUI(){document.querySelectorAll(".lojasel button").forEach(b=>b.classList.toggle("on",b.dataset.loja===LOJA));document.querySelectorAll(".lojainfo").forEach(e=>e.textContent=MULTI()?"Mostra todas as marcas.":"Mostra só aparelhos realme.")}
 document.addEventListener("click",e=>{const b=e.target.closest(".lojasel button");if(!b)return;LOJA=b.dataset.loja;try{localStorage.setItem("iopiLoja",LOJA)}catch(_){}lojaUI();if(typeof sondRender==="function")sondRender();try{if(!(QS.length&&qi<QS.length)){QS=[];qr()}}catch(_){}});
 /* recomendador: sondagem ao vivo */
@@ -1356,13 +1361,14 @@ function sondRender(){
   document.querySelectorAll("#sq .schip,#sq .stab").forEach(c=>c.onclick=()=>{STEP=+c.dataset.s;sondRender()});
   const n=Object.keys(ANS).length;
   const R=P.filter(p=>!NAOLOJA(p)&&p.id!=="c73"&&p.tag!=="Tablet"&&DA_LOJA(p)).map(p=>({p,...score(p)}));const ok=R.filter(r=>!r.out).sort((a,b)=>b.sc-a.sc);const out=R.filter(r=>r.out);
-  const top=ok.slice(0,3);
+  const top=MULTI()?PICK3(ok):ok.slice(0,3);const porMarca=MULTI()?MARCAS.map(m=>ok.find(r=>MARCA_DE(r.p)===m)).filter(Boolean):[];
   let o=`<div class="srh"><b>Indicação</b><small>${n} de ${tot} respostas</small></div>`;
   if(!n)o+=`<p class="sempty">Responda a primeira pergunta e a indicação aparece aqui.</p>`;
   else if(!top.length)o+=`<p class="sempty">Nenhum aparelho atende a tudo. Toque numa resposta para mudar.</p>`;
   else{const f=top[0];
     o+=`<button class="sbest" onclick="openP('${f.p.id}')"><span class="sbimg">${phone(f.p,150)}</span><span class="sbtx"><small>Melhor opção</small><b>${f.p.nome}</b>${f.why.length?`<span class="sw">${f.why.slice(0,4).map(w=>`<span>${w}</span>`).join("")}</span>`:""}<em>Abrir roteiro</em></span></button>`;
     o+=top.slice(1).map((r,i)=>`<button class="salt" onclick="openP('${r.p.id}')"><span class="saimg">${phone(r.p,64)}</span><span><small>${i+2}ª opção</small><b>${r.p.nome}</b></span><i>›</i></button>`).join("");}
+  if(n&&porMarca.length)o+=`<div class="spm"><b>Melhor de cada marca</b>${porMarca.map(r=>`<button class="salt" onclick="openP('${r.p.id}')"><span class="saimg">${phone(r.p,48)}</span><span><small>${MARCA_DE(r.p)}</small><b>${r.p.nome}</b></span><i>›</i></button>`).join("")}</div>`;
   if(on("pag","boleto"))o+=MULTI()?`<div class="snote">Confira com a loja quais marcas e modelos entram no boleto antes de fechar.</div>`:`<div class="snote">No boleto entram só a linha C, a linha Note e o P4 Lite.</div>`;
   if(n&&out.length)o+=`<details class="sout"><summary>${out.length} aparelho${out.length>1?"s ficam":" fica"} de fora</summary>${out.map(r=>`<div>${r.p.nome.replace("realme ","")}<small>${r.out}</small></div>`).join("")}</details>`;
   $("#sr").innerHTML=o;
@@ -1495,13 +1501,13 @@ const nm=p=>p.nome;
 const POOL=()=>P.filter(p=>!FORA.includes(p.id)&&p.tag!=="Tablet"&&DA_LOJA(p));
 function gen(n){const out=[];
   const kinds=[["bat","maior bateria",v=>v.toLocaleString("pt-BR")+" mAh"],["w","carga mais rápida",v=>v+" W"],["hz","tela mais fluida (mais Hz)",v=>v+" Hz"],["mp","câmera principal com mais MP",v=>v+" MP"]];
-  let g=0;while(out.length<n&&g++<300){const [k,lab,f]=kinds[out.length%kinds.length];const C=shuf(POOL().filter(p=>p.s[k]!=null)).slice(0,3);const vals=C.map(p=>p.s[k]);if(new Set(vals).size<3)continue;const best=C[vals.indexOf(Math.max(...vals))];
+  let g=0;while(out.length<n&&g++<300){const [k,lab,f]=kinds[out.length%kinds.length];const C=PICK3(MIX(shuf(POOL().filter(p=>p.s[k]!=null))));const vals=C.map(p=>p.s[k]);if(new Set(vals).size<3)continue;const best=C[vals.indexOf(Math.max(...vals))];
     out.push(["Ficha",`Entre estes três, qual tem a ${lab}?`,C.map(nm),C.indexOf(best),C.map(p=>`${nm(p)}: ${f(p.s[k])}`).join(" · ")])}
-  const g5=shuf(POOL().filter(p=>p.s.g5)).slice(0,1),g4=shuf(POOL().filter(p=>!p.s.g5)).slice(0,3);if(g5.length&&out.length<n+1){const C=shuf([...g5,...g4]);out.push(["Ficha","Qual destes tem 5G?",C.map(nm),C.indexOf(g5[0]),`Só o ${nm(g5[0])} tem 5G; os outros são 4G.`])}
+  const g5=MIX(shuf(POOL().filter(p=>p.s.g5))).slice(0,1),g4=MIX(shuf(POOL().filter(p=>!p.s.g5))).slice(0,3);if(g5.length&&out.length<n+1){const C=shuf([...g5,...g4]);out.push(["Ficha","Qual destes tem 5G?",C.map(nm),C.indexOf(g5[0]),`Só o ${nm(g5[0])} tem 5G; os outros são 4G.`])}
   return out}
 const chipOf=p=>{const r=p.ficha.find(f=>/^(chip|processador)/i.test(f[0]));return r?r[1].replace(/\s*\((4G|5G)\)/,"").replace(/^(MediaTek|Qualcomm)\s+/,"").split(/[,;(]/)[0].trim():null};
 function genChip(n){const out=[];const L=POOL().filter(p=>chipOf(p));let g=0;
-  while(out.length<n&&g++<200){const p=L[Math.floor(Math.random()*L.length)];const c=chipOf(p);const others=shuf([...new Set(L.map(chipOf).filter(x=>x&&x!==c))]).slice(0,3);if(others.length<3)continue;const opts=shuf([c,...others]);if(out.some(o=>o[1].includes(p.nome)))continue;
+  while(out.length<n&&g++<200){const SRC=MULTI()&&Math.random()<.7?L.filter(x=>x.marca):L;const p=SRC[Math.floor(Math.random()*SRC.length)];const c=chipOf(p);const others=shuf([...new Set(L.map(chipOf).filter(x=>x&&x!==c))]).slice(0,3);if(others.length<3)continue;const opts=shuf([c,...others]);if(out.some(o=>o[1].includes(p.nome)))continue;
     out.push(["Processador",`Qual é o processador do ${p.nome}?`,opts,opts.indexOf(c),`O ${p.nome} usa ${c}.`,3])}
   return out}
 const CATS_Q=["Atendimento","Boleto","Cliente","Ficha","Termos","Edições"];
@@ -1514,18 +1520,19 @@ const fmt=n=>n.toFixed(1).replace(".",",");
 function fresh(pool,n){const seen=ls("iopiSeen")||{};
   const L=shuf(pool).sort((a,b)=>(seen[a[1]]||0)-(seen[b[1]]||0)).slice(0,n);
   const t=Date.now();L.forEach((q,i)=>seen[q[1]]=t+i);ls("iopiSeen",seen);return L}
-function genL1(n){const L=shuf(POOL());const out=[];
+function genL1(n){const L=MIX(shuf(POOL()));const out=[];
   for(const p of L){if(out.length>=n)break;const t=Math.random();
     if(t<.5&&!MULTI()){const ok=BOLETO_OK(p.id);out.push(["Boleto",`O ${p.nome} entra no boleto?`,["Sim, entra no boleto","Não, fica fora do boleto"],ok?0:1,ok?`Entra: no boleto valem a linha C, a linha Note e o P4 Lite.`:`Fica fora: no boleto só entram a linha C, a linha Note e o P4 Lite.`,1])}
     else{out.push(["Ficha",`O ${p.nome} tem 5G?`,["Sim, é 5G","Não, é 4G"],p.s.g5?0:1,`O ${p.nome} é ${p.s.g5?"5G":"4G"}. Confira sempre na ficha antes de prometer 5G ao cliente.`,1])}}
   return out}
 const recOf=lv=>((ls("iopiRec")||{})[nk()]||{})[lv];
 function start(lv){LVL=lv;N=lv===3?12:10;QNAME=($("#qname")&&$("#qname").value.trim())||QNAME;ls("iopiNome",QNAME);
-  const SO_REALME=["Boleto","Real Friday","História"];let pool=QB.filter(q=>q[5]===lv&&(MULTI()?!SO_REALME.includes(q[0])&&q[6]!=="r":q[6]!=="m"));
+  const SO_REALME=["Boleto","Real Friday","História"];const REALME_ESP=q=>/realme|\b(C\d{2,3}[xi]?|Note ?\d{2}|GT ?\d|1[2-6] ?(Pro|5G|x)|P4)\b/i.test(q[1]+" "+q[2].join(" ")+" "+q[4]);let pool=QB.filter(q=>q[5]===lv&&(MULTI()?!SO_REALME.includes(q[0])&&!REALME_ESP(q)&&q[6]!=="r":q[6]!=="m"));
   let pick=[];
   if(lv===1){pick=[...fresh(pool,7),...genL1(3)]}
   if(lv===2){pick=[...fresh(pool,7),...gen(3)]}
   if(lv===3){pick=[...fresh(pool.filter(q=>q[0]==="Processador"),4),...fresh(pool.filter(q=>q[0]==="Técnico"),3),...(MULTI()?fresh(pool.filter(q=>q[0]==="Técnico"||q[0]==="Processador"),2):fresh(pool.filter(q=>q[0]==="História"),2)),...genChip(3)]}
+  if(MULTI()){const extra=lv===1?genL1:lv===2?gen:genChip;let t=0;while(pick.length<N&&t++<5)pick=[...pick,...extra(N-pick.length)];}
   pick=shuf(pick).slice(0,N);
   QS=pick.map(q=>{const so=shuf(q[2].map((t,i)=>[t,i===q[3]]));return [q[0],q[1],so.map(x=>x[0]),so.findIndex(x=>x[1]),q[4]]});
   qi=0;sc=0;wrong=[];ANSQ=[];T0=Date.now();qr()}
