@@ -737,6 +737,59 @@ button:active,[onclick]:active{transform:scale(.96)}
 #qz .lvls{margin:0}
 #qz .modes{margin-top:16px;justify-content:center}
 @media(max-width:640px){#qz .lvls{grid-template-columns:1fr!important}}
+
+/* quiz: efeitos */
+@keyframes qIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes qPop{0%{transform:scale(1)}40%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes qShake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes qCft{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy)*-1.4)) rotate(var(--r))}}
+@keyframes qSk{0%{background-position:-200px 0}100%{background-position:200px 0}}
+@keyframes qLive{0%,100%{opacity:1}50%{opacity:.35}}
+#qz .rv,#qz .qtier,#qz .qrk,#qz .lvl,#qz .qres,#qz .qq{animation:qIn .45s cubic-bezier(.2,.8,.2,1) both}
+#qz .lvl:nth-child(2){animation-delay:.06s}#qz .lvl:nth-child(3){animation-delay:.12s}
+#qz .opt{display:flex!important;align-items:center;gap:12px;animation:qIn .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*55ms);transition:transform .18s cubic-bezier(.3,1.6,.5,1),border-color .15s,background .15s,opacity .2s}
+#qz .opt .ol{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--bg);color:var(--mut);border:1px solid var(--line);transition:.15s}
+#qz .opt:not(:disabled):hover{border-color:var(--y)!important}
+#qz .opt:not(:disabled):hover .ol{border-color:var(--y);color:var(--y)}
+#qz .opt:not(:disabled):active{transform:scale(.98)}
+#qz .opt.ok{animation:qPop .4s ease both}#qz .opt.ok .ol{background:#3ecf7a;border-color:#3ecf7a;color:#04150c}
+#qz .opt.no{animation:qShake .4s ease both}#qz .opt.no .ol{background:#e5484d;border-color:#e5484d;color:#fff}
+#qz .qfb{animation:qIn .3s ease both}
+#qz .prog i{transition:width .6s cubic-bezier(.3,1.3,.5,1)!important}
+.lvl{transition:transform .2s cubic-bezier(.3,1.5,.5,1),border-color .15s!important}
+.lvl:hover{transform:translateY(-2px)}.lvl:active{transform:scale(.98)}
+.qwho small{display:block;font-size:12.5px;color:var(--mut)}
+.qtier .steps span{position:relative;border-top:0!important}
+.qtier .steps span:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:3px;background:var(--line)}
+.qtier .steps span:after{content:"";position:absolute;left:0;top:0;height:3px;border-radius:3px;width:0;background:var(--y);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.qtier .steps span.on:after{animation:qFill .7s cubic-bezier(.2,.8,.2,1) forwards}
+.qtier .steps span.on:nth-child(2):after{animation-delay:.15s}.qtier .steps span.on:nth-child(3):after{animation-delay:.3s}
+@keyframes qFill{to{width:100%}}
+.qtier.t2{box-shadow:0 0 0 1px var(--y),0 10px 40px -12px rgba(242,179,61,.45)}
+.qseg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;margin:4px 0 8px}
+.qseg button{background:none;border:0;color:var(--mut);font:600 13px inherit;font-family:inherit;padding:7px 12px;border-radius:7px;cursor:pointer;transition:.2s}
+.qseg button.on{background:var(--s2);color:var(--tx)}
+.qrk li{animation:qIn .35s ease both;animation-delay:calc(min(var(--i,0),12)*40ms)}
+.qrk li.me{box-shadow:inset 3px 0 0 var(--y)}
+.qrk li:nth-child(1) .pos{color:#ffd45e}.qrk li:nth-child(2) .pos{color:#cfd3da}.qrk li:nth-child(3) .pos{color:#d9a06b}
+.qrk .nm small{font-weight:500;color:var(--mut);font-size:12px}
+.qrkh small.live{color:#3ecf7a}.qrkh small.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ecf7a;margin-right:6px;animation:qLive 1.6s infinite}
+.qrkf{font-size:12px;color:var(--mut);margin-top:8px}
+.qrk li.sk .pos,.qrk li.sk i,.qrk li.sk b{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--s2),#30333a,var(--s2));background-size:400px 100%;animation:qSk 1.2s infinite linear}
+.qrk li.sk i{width:60%;margin:3px 0}.qrk li.sk i+i{width:35%}.qrk li.sk b{width:36px}
+.qempty{text-align:center;padding:18px 8px;color:var(--mut)}.qempty b{color:var(--tx);display:block;margin-bottom:4px}
+.qres{position:relative}
+.qnota{transition:none}
+.cft{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.cft i{position:absolute;top:45%;width:8px;height:12px;border-radius:2px;animation:qCft 1.4s cubic-bezier(.15,.7,.3,1) both}
+.qrec.up{border-color:var(--y)!important;color:var(--y)!important}
+#qnf{display:flex;flex-direction:column;gap:10px;max-width:420px;margin:0 auto}
+.fl{position:relative;display:block;text-align:left}
+.fl input{width:100%;background:var(--s1);border:1px solid var(--line);border-radius:12px;color:var(--tx);font:16px inherit;font-family:inherit;padding:22px 14px 8px;transition:border-color .15s,box-shadow .15s}
+.fl span{position:absolute;left:14px;top:15px;color:var(--mut);font-size:15px;pointer-events:none;transition:all .18s cubic-bezier(.2,.8,.2,1)}
+.fl input:focus{outline:0;border-color:var(--y);box-shadow:0 0 0 3px rgba(242,179,61,.18)}
+.fl input:focus+span,.fl input:not(:placeholder-shown)+span{top:6px;font-size:11.5px;color:var(--y)}
+@media (prefers-reduced-motion:reduce){#qz *,#qz *:before,#qz *:after{animation:none!important;transition:none!important}.qtier .steps span.on:after{width:100%}}
 </style>
 </head>
 <body>
@@ -1572,7 +1625,7 @@ function genChip(n){const out=[];const L=POOL().filter(p=>chipOf(p));let g=0;
     out.push(["Processador",`Qual é o processador do ${p.nome}?`,opts,opts.indexOf(c),`O ${p.nome} usa ${c}.`,3])}
   return out}
 const CATS_Q=["Atendimento","Boleto","Cliente","Ficha","Termos","Edições"];
-let QS=[],qi=0,sc=0,wrong=[],ANSQ=[],N=10,T0=0,QNAME="";
+let QS=[],qi=0,sc=0,wrong=[],ANSQ=[],N=10,T0=0,QNAME="",QLOJA="";
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 let LVL=1;
 const LVLN={1:"Nível 1: Básico",2:"Nível 2: Intermediário",3:"Nível 3: Avançado"};
@@ -1604,41 +1657,65 @@ const RKD=["Começando a conhecer os aparelhos.","Já atende com segurança.","D
 const pts=me=>[1,2,3].reduce((a,l)=>a+(me&&me[l]?me[l].best:0),0);
 const tierOf=me=>{const p=pts(me),b3=me&&me[3]?me[3].best:0;return p>=24&&b3>=8?2:p>=12?1:0};
 const esc=t=>String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function ranking(){const R=ls("iopiRec")||{},suf=MULTI()?"|multi":"";
+/* ranking: online (Supabase) quando configurado, senão neste aparelho */
+const RANK_API=null; /* {url:"https://xxxx.supabase.co",key:"sb_publishable_..."} */
+let RANK_ON=null,RANK_ERR=false,RK_FILTRO="rede";
+const devId=()=>{let d=ls("iopiDev");if(!d){d=(crypto.randomUUID?crypto.randomUUID():"d"+Date.now()+Math.random().toString(16).slice(2));ls("iopiDev",d)}return d};
+function rankLocal(){const R=ls("iopiRec")||{},suf=MULTI()?"|multi":"";
   return Object.entries(R).filter(([k])=>k!=="_"&&k!=="_|multi"&&(suf?k.endsWith(suf):!k.endsWith("|multi")))
-   .map(([k,me])=>({k,nome:me.nome||k.replace("|multi",""),p:pts(me),t:tierOf(me)})).sort((a,b)=>b.p-a.p).slice(0,20)}
-function rankHTML(destaque){const L=ranking(),T=RK();if(!L.length)return "";
-  return `<div class="qrk"><div class="qrkh"><h4>Ranking dos vendedores</h4><small>Soma da melhor nota em cada nível (máx. 30)</small></div><ol>${L.map((r,i)=>`<li class="${r.k===destaque?"me":""}"><span class="pos">${i+1}</span><span class="nm">${esc(r.nome)}<small class="tg t${r.t}">${T[r.t]}</small></span><b>${fmt(r.p)}</b></li>`).join("")}</ol></div>`}
+   .map(([k,me])=>({me:k===nk(),nome:me.nome||k.replace("|multi",""),loja:me.loja||"",p:pts(me),t:tierOf(me)})).sort((a,b)=>b.p-a.p)}
+function ranking(){const L=RANK_ON?RANK_ON:rankLocal();return RK_FILTRO==="loja"?L.filter(r=>(r.loja||"").toLowerCase()===(QLOJA||"").toLowerCase()):L}
+const lojasConhecidas=()=>[...new Set([...(RANK_ON||[]),...rankLocal()].map(r=>r.loja).filter(Boolean))].slice(0,30);
+async function rpc(fn,body){const r=await fetch(RANK_API.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":RANK_API.key,"Authorization":"Bearer "+RANK_API.key,"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);const t=await r.text();return t?JSON.parse(t):null}
+async function rankSend(nivel,nota){if(!RANK_API)return;try{await rpc("iopi_quiz_submit",{p_id:devId(),p_modo:MULTI()?"multi":"realme",p_nome:QNAME,p_loja:QLOJA,p_nivel:nivel,p_nota:nota});RANK_ERR=false}catch(e){RANK_ERR=true;const f=ls("iopiFila")||[];f.push([nivel,nota]);ls("iopiFila",f.slice(-10))}}
+async function loadRank(){if(!RANK_API){paintRank();return}
+  const fila=ls("iopiFila")||[];if(fila.length&&navigator.onLine){ls("iopiFila",[]);for(const[n,v]of fila)await rankSend(n,v)}
+  try{const d=await rpc("iopi_quiz_top",{p_modo:MULTI()?"multi":"realme"});RANK_ON=(d||[]).map(r=>{const me={1:{best:+r.n1},2:{best:+r.n2},3:{best:+r.n3}};return{me:r.nome===QNAME&&r.loja===QLOJA,nome:r.nome,loja:r.loja,p:+r.pontos,t:tierOf(me)}});RANK_ERR=false}catch(e){RANK_ERR=true}
+  paintRank()}
+function paintRank(){const el=$("#qrank");if(el)el.innerHTML=rankHTML()}
+function rankFiltro(f){RK_FILTRO=f;paintRank()}
+function rankHTML(){const L=ranking().slice(0,30),T=RK();
+  const status=!RANK_API?"Ranking deste aparelho":RANK_ERR?"Sem conexão. Mostrando o último ranking salvo.":RANK_ON?"Ao vivo · toda a rede":"Carregando…";
+  const corpo=RANK_API&&!RANK_ON&&!RANK_ERR?`<ol>${[1,2,3].map(()=>`<li class="sk"><span class="pos"></span><span class="nm"><i></i><i></i></span><b></b></li>`).join("")}</ol>`
+   :!L.length?`<div class="qempty"><b>Ninguém no ranking ainda</b><p>${RK_FILTRO==="loja"?"Seja o primeiro da sua loja.":"Faça um nível e abra o ranking da rede."}</p></div>`
+   :`<ol>${L.map((r,i)=>`<li class="${r.me?"me":""}" style="--i:${i}"><span class="pos">${i<3?["1º","2º","3º"][i]:i+1}</span><span class="nm">${esc(r.nome)}<small><span class="tg t${r.t}">${T[r.t]}</span>${r.loja?` · ${esc(r.loja)}`:""}</small></span><b>${fmt(r.p)}</b></li>`).join("")}</ol>`;
+  return `<div class="qrk"><div class="qrkh"><h4>Ranking dos vendedores</h4><small class="${RANK_API&&RANK_ON&&!RANK_ERR?"live":""}">${status}</small></div>
+  <div class="qseg" role="tablist"><button class="${RK_FILTRO==="rede"?"on":""}" onclick="rankFiltro('rede')">Toda a rede</button><button class="${RK_FILTRO==="loja"?"on":""}" onclick="rankFiltro('loja')">Minha loja</button></div>${corpo}<p class="qrkf">Pontos = soma da melhor nota em cada nível (máx. 30)</p></div>`}
+function countUp(el,v){if(!el)return;if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=fmt(v);return}const ring=el.closest(".qnota");const t0=performance.now(),D=900;const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(v*e*10)/10);if(ring)ring.style.setProperty("--p",v*10*e);if(k<1)requestAnimationFrame(f)};el.textContent="0,0";requestAnimationFrame(f)}
+function confete(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const box=document.createElement("div");box.className="cft";const C=["var(--y)","#3ecf7a","#fff","#ffd45e"];for(let i=0;i<34;i++){const s=document.createElement("i");s.style.cssText=`left:${50+(Math.random()-.5)*30}%;background:${C[i%4]};--dx:${(Math.random()-.5)*360}px;--dy:${-160-Math.random()*220}px;--r:${Math.random()*720}deg;animation-delay:${Math.random()*.15}s`;box.appendChild(s)}const q=$("#qz .qres");(q||$("#qz")).appendChild(box);setTimeout(()=>box.remove(),1800)}
 function tierHTML(me){const T=RK(),t=tierOf(me),p=pts(me);const prox=t===0?`Faltam ${fmt(Math.max(0,12-p))} pontos para ${T[1]}.`:t===1?(p<24?`Faltam ${fmt(24-p)} pontos para ${T[2]}.`:`Tire 8 ou mais no nível 3 para virar ${T[2]}.`):"Você chegou ao topo. Mantenha suas notas.";
   return `<div class="qtier t${t}"><div class="steps">${T.map((n,i)=>`<span class="${i<=t?"on":""}">${n}</span>`).join("")}</div><b>${T[t]}</b><p>${RKD[t]} ${prox}</p></div>`}
 function qr(){
   clearInterval(window.__qt);
   if(!QS.length){QNAME=QNAME||ls("iopiNome")||"";
-    if(!QNAME){$("#qz").innerHTML=`<div class="qstart"><h3>Antes de começar</h3><p>Digite seu nome. Ele aparece no ranking dos vendedores.</p><form id="qnf"><input id="qname" class="search" placeholder="Seu nome" autocomplete="off" maxlength="30" required><button class="btn">Continuar</button></form></div>`;
-      $("#qnf").onsubmit=e=>{e.preventDefault();const v=$("#qname").value.trim();if(!v)return;QNAME=v;ls("iopiNome",v);qr()};return}
+    QLOJA=QLOJA||ls("iopiLojaNome")||"";
+    if(!QNAME||!QLOJA){$("#qz").innerHTML=`<div class="qstart rv"><h3>Antes de começar</h3><p>Seu nome e sua loja aparecem no ranking da rede.</p><form id="qnf"><label class="fl"><input id="qname" placeholder=" " autocomplete="off" maxlength="30" required value="${esc(QNAME)}"><span>Seu nome</span></label><label class="fl"><input id="qloja" list="qlojas" placeholder=" " autocomplete="off" maxlength="40" required value="${esc(QLOJA)}"><span>Sua loja (ex.: Plaza Carapicuíba)</span></label><datalist id="qlojas">${lojasConhecidas().map(l=>`<option value="${esc(l)}">`).join("")}</datalist><button class="btn">Continuar</button></form></div>`;
+      $("#qnf").onsubmit=e=>{e.preventDefault();const v=$("#qname").value.trim(),l=$("#qloja").value.trim();if(!v||!l)return;QNAME=v;QLOJA=l;ls("iopiNome",v);ls("iopiLojaNome",l);qr()};return}
     const R=ls("iopiRec")||{},me=R[nk()]||{};
     const LV=[[1,"Básico","Atendimento, termos e o básico dos aparelhos.","10 perguntas"],[2,"Intermediário","Situações de cliente e ficha técnica.","10 perguntas"],[3,"Avançado","Processador, memória e detalhes técnicos.","12 perguntas · 25 s cada"]];
-    $("#qz").innerHTML=`<div class="qwho"><span>Olá, <b>${esc(QNAME)}</b></span><button class="lnk" id="qtroca">Trocar nome</button></div>
+    $("#qz").innerHTML=`<div class="qwho rv"><span>Olá, <b>${esc(QNAME)}</b><small>${esc(QLOJA)}</small></span><button class="lnk" id="qtroca">Trocar nome ou loja</button></div>
     ${tierHTML(me)}
     <div class="lvls">${LV.map(([n,t,d,m])=>{const r=me[n];return `<button class="lvl l${n}" onclick="start(${n})"><span class="lvn">Nível ${n} · ${m}</span><b>${t}</b><span class="lvd">${d}</span><span class="lvr">${r?`Melhor nota <strong>${fmt(r.best)}</strong>`:`<em>Ainda sem nota</em>`}</span></button>`}).join("")}</div>
-    ${rankHTML(nk())}`;
-    $("#qtroca").onclick=()=>{QNAME="";ls("iopiNome","");qr()};return}
+    <div id="qrank">${rankHTML()}</div>`;
+    $("#qtroca").onclick=()=>{const n=QNAME,l=QLOJA;QNAME="";QLOJA="";qr();$("#qname").value=n;$("#qloja").value=l};loadRank();return}
   if(qi>=QS.length){const nota=Math.round(sc/QS.length*100)/10;
     const R=ls("iopiRec")||{};const me=R[nk()]=R[nk()]||{};const antes=tierOf(me);const prev=me[LVL];
-    me.nome=QNAME;me[LVL]={best:Math.max(nota,prev?prev.best:0),last:nota,count:(prev?prev.count:0)+1};ls("iopiRec",R);
+    me.nome=QNAME;me.loja=QLOJA;me[LVL]={best:Math.max(nota,prev?prev.best:0),last:nota,count:(prev?prev.count:0)+1};ls("iopiRec",R);
     const hist=ls("iopiHist")||[];hist.unshift({nome:QNAME,nota,nivel:LVL,data:new Date().toLocaleDateString("pt-BR")});ls("iopiHist",hist.slice(0,40));
     const depois=tierOf(me);const T=RK();
     const msg=depois>antes?`Você subiu para <b>${T[depois]}</b>.`:!prev?"Primeira nota neste nível.":nota>prev.best?`Novo recorde neste nível. O anterior era ${fmt(prev.best)}.`:`Seu recorde neste nível é ${fmt(prev.best)}.`;
     $("#qz").innerHTML=`<div class="qres"><small>${LVLN[LVL]} · ${esc(QNAME)}</small><div class="qnota" style="--p:${nota*10}"><b>${fmt(nota)}</b><span>de 10</span></div><p class="qmini">${sc} de ${QS.length} acertos</p><p class="qrec${depois>antes?" up":""}">${msg}</p></div>
     ${tierHTML(me)}
-    ${rankHTML(nk())}
-    <div class="modes"><button class="btn" onclick="start(${LVL})">Jogar de novo</button>${LVL<3?`<button class="btn ghost" onclick="start(${LVL+1})">Nível ${LVL+1}</button>`:""}<button class="btn ghost" onclick="QS=[];qr()">Início</button></div>`;return}
+    <div id="qrank">${rankHTML()}</div>
+    <div class="modes"><button class="btn" onclick="start(${LVL})">Jogar de novo</button>${LVL<3?`<button class="btn ghost" onclick="start(${LVL+1})">Nível ${LVL+1}</button>`:""}<button class="btn ghost" onclick="QS=[];qr()">Início</button></div>`;
+    countUp($("#qz .qnota b"),nota);if(depois>antes||nota>=9)confete();rankSend(LVL,nota).then(loadRank);return}
   const q=QS[qi];
-  $("#qz").innerHTML=`<div class="qtop"><small>${qi+1} / ${QS.length}</small><small>${q[0]}</small></div><div class="prog"><i style="width:${qi/QS.length*100}%"></i></div>${LVL===3?`<div class="qtimer"><i id="qtb"></i><span id="qts">25 s</span></div>`:""}<h3 class="qq">${q[1]}</h3>`+q[2].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")+`<div id="ex"></div>`;
+  $("#qz").innerHTML=`<div class="qtop"><small>${qi+1} / ${QS.length}</small><small>${q[0]}</small></div><div class="prog"><i style="width:${Math.max(0,qi-1)/QS.length*100}%" data-w="${qi/QS.length*100}"></i></div>${LVL===3?`<div class="qtimer"><i id="qtb"></i><span id="qts">25 s</span></div>`:""}<h3 class="qq">${q[1]}</h3>`+q[2].map((o,i)=>`<button class="opt" data-i="${i}" style="--i:${i}"><span class="ol">${"ABCD"[i]}</span><span>${o}</span></button>`).join("")+`<div id="ex"></div>`;
   const answer=i=>{clearInterval(window.__qt);document.querySelectorAll("#qz .opt").forEach((x,j)=>{x.disabled=true;if(j===q[3])x.classList.add("ok");else if(j===i)x.classList.add("no");else x.classList.add("off")});
     const ok=i===q[3];ANSQ[qi]=ok;if(ok)sc++;else wrong.push([q[0],q[1],q[2][q[3]],q[4]]);
-    $("#ex").innerHTML=`<div class="qfb ${ok?"ok":"no"}"><b>${ok?"Você acertou":i<0?"O tempo acabou":"Você errou"}</b><p>${q[4]}</p></div><button class="btn" id="nx">${qi+1<QS.length?"Próxima":"Ver resultado"}</button>`;$("#nx").onclick=()=>{qi++;qr();$("#qz").scrollIntoView({behavior:"smooth",block:"start"})}};
+    if(navigator.vibrate)navigator.vibrate(ok?25:[40,40,40]);$("#ex").innerHTML=`<div class="qfb ${ok?"ok":"no"}"><b>${ok?"Você acertou":i<0?"O tempo acabou":"Você errou"}</b><p>${q[4]}</p></div><button class="btn" id="nx">${qi+1<QS.length?"Próxima":"Ver resultado"}</button>`;$("#nx").onclick=()=>{qi++;qr();$("#qz").scrollIntoView({behavior:"smooth",block:"start"})}};
   document.querySelectorAll("#qz .opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+  requestAnimationFrame(()=>{const pb=$("#qz .prog i");if(pb)pb.style.width=pb.dataset.w+"%"});
   if(LVL===3){let t=25;const Tk=()=>{const s=$("#qts"),bar=$("#qtb");if(!s)return clearInterval(window.__qt);s.textContent=t+" s";bar.style.width=(t/25*100)+"%";bar.classList.toggle("low",t<=8);if(t--<=0){clearInterval(window.__qt);answer(-1)}};Tk();window.__qt=setInterval(Tk,1000)}
 }
 qr();
