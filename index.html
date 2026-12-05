@@ -861,7 +861,7 @@ button:active,[onclick]:active{transform:scale(.96)}
   <section id="historia">
     <h2>História das marcas</h2>
     <p class="lead">Como cada marca começou, com recordes e curiosidades que rendem conversa com o cliente.</p>
-    <div class="filt cpbar" id="hbar"><button class="on" data-h="realme" onclick="hmGo('realme')">realme</button><button data-h="xpanse" onclick="hmGo('xpanse')">XPANSE</button><button data-h="xiaomi" onclick="hmGo('xiaomi')">Xiaomi, Redmi e POCO</button><button data-h="motorola" onclick="hmGo('motorola')">Motorola</button><button data-h="infinix" onclick="hmGo('infinix')">Infinix</button><button data-h="honor" onclick="hmGo('honor')">HONOR</button></div>
+    <div class="filt cpbar" id="hbar"><button class="on" data-h="realme" onclick="hmGo('realme')">realme</button><button data-h="xpanse" onclick="hmGo('xpanse')">XPANSE e Panda Place</button><button data-h="xiaomi" onclick="hmGo('xiaomi')">Xiaomi, Redmi e POCO</button><button data-h="motorola" onclick="hmGo('motorola')">Motorola</button><button data-h="infinix" onclick="hmGo('infinix')">Infinix</button><button data-h="honor" onclick="hmGo('honor')">HONOR</button></div>
     <div class="hp on" data-h="realme"><div id="hs"></div></div>
     <div class="hp" data-h="xpanse"></div><div class="hp" data-h="xiaomi"></div><div class="hp" data-h="motorola"></div><div class="hp" data-h="infinix"></div><div class="hp" data-h="honor"></div>
   </section>
@@ -1630,19 +1630,18 @@ function hist(){
 hist();
 /* histórias das outras marcas e da XPANSE */
 const HM={
-xpanse:{titulo:"XPANSE · Grupo Panda",sub:"Franqueadora oficial da realme no Brasil",intro:"A XPANSE é a empresa brasileira do Grupo Panda que abre e administra as lojas oficiais da realme e vende as franquias da marca no país.",
- num:[["20","lojas oficiais planejadas em SP"],["400+","pessoas na fila da 1ª flagship"],["2011","nasce o Grupo Panda"]],
- tl:[["2011","Nasce o Grupo Panda","O grupo começou em Santo André (SP), levando internet para bairros onde as grandes operadoras ainda não chegavam."],
-  ["2024","Parceria com a realme","A XPANSE fecha acordo com a realme para abrir 20 lojas oficiais em shoppings do estado de São Paulo."],
+xpanse:{titulo:"XPANSE",sub:"Franqueadora oficial da realme no Brasil",intro:"A XPANSE é a empresa brasileira que abre e administra as lojas oficiais da realme e vende as franquias da marca no país. A Panda Place faz parte da XPANSE.",
+ num:[["20","lojas oficiais planejadas em SP"],["400+","pessoas na fila da 1ª flagship"],["2024","começa a parceria com a realme"]],
+ tl:[["2024","Parceria com a realme","A XPANSE fecha acordo com a realme para abrir 20 lojas oficiais em shoppings do estado de São Paulo."],
   ["mai 2024","Primeira flagship: Raposo Shopping","A primeira loja oficial sob gestão da XPANSE abre no Raposo Shopping, com fila de mais de 400 pessoas no dia da inauguração."],
   ["2025","Franquias realme","A XPANSE passa a oferecer franquias da realme, em quiosque ou loja, para quem quer abrir uma unidade oficial."],
   ["hoje","Loja física + digital","A estratégia que a empresa chama de “figital” junta loja física e venda online, com treinamento da equipe para atender bem."]],
  cur:[["Franqueadora oficial","Quem quer abrir uma loja realme oficial no Brasil fala com a XPANSE."],
   ["Quiosque ou loja","A franquia pode ser um quiosque em shopping ou galeria, ou uma loja de rua ou de shopping."],
-  ["Raiz em conexão","O Grupo Panda começou como provedor de internet. Levar tecnologia para mais gente sempre foi o negócio."],
+  ["Panda Place","A Panda Place é uma das empresas que fazem parte da XPANSE."],
   ["Para o cliente","Loja oficial quer dizer produto original, nota fiscal e garantia da marca no Brasil."]],
  dica:"“Aqui é loja oficial da realme. O aparelho é original, com nota e garantia no Brasil.” Isso tira a dúvida de quem compara com site de importado.",
- src:"xpanse.com.br · dcomercio.com.br · pandanetwork.com.br"},
+ src:"xpanse.com.br · dcomercio.com.br · equipe IOPI"},
 xiaomi:{titulo:"Xiaomi · Redmi · POCO",sub:"Desde 2010 · Pequim, China",intro:"A Xiaomi é a empresa. Redmi e POCO são marcas dela: a Redmi cuida dos aparelhos de bom preço e a POCO, dos que priorizam desempenho.",
  num:[["2010","fundação"],["3","marcas de celular"],["2019","volta ao Brasil"]],
  tl:[["abr 2010","Nasce a Xiaomi","Lei Jun funda a Xiaomi em Pequim. O primeiro produto foi um sistema para Android, a MIUI, antes mesmo de ter celular."],
@@ -1731,7 +1730,7 @@ const IDX=P.map(p=>{const f=[["Nome",p.nome],["Destaque",p.tag+" · "+p.tl],["Pa
   if(COL[p.id])f.push(["Cores",COL[p.id].map(c=>c[0]).join(" · ")]);
   if(ED[p.id])ED[p.id].forEach(e=>{f.push(["Edição especial",e.nome]);e.itens.forEach(i=>f.push(["Edição especial",i]))});
   return {p,f:f.map(([k,v])=>[k,v,nz(v)]),all:nz(f.map(x=>x[1]).join(" ")+" "+p.id)}});
-const SEC=[["Campanhas (Real Friday, Desafio 12:12, Cartinha)","sorteio","campanha campanhas natal real friday sorteio moto yamaha premio numero da sorte cupom nota cpf brinde promocao cronometro desafio 12:12 playstation tv geladeira cartinha realnoel papai noel bau crianca argumento venda"],["História das marcas","historia","historia guinness recorde curiosidade fundacao primeira loja carapicuiba plaza raposo sky li oppo 2018 aniversario xpanse panda franquia xiaomi redmi poco motorola infinix honor huawei transsion positivo lenovo"],["Comparar aparelhos","comparar","comparar comparacao lado a lado"],["Qual indicar?","indicar","indicar recomendar sugestao cliente"],["Glossário","glossario","glossario termos significado"],["Quiz de treino","quiz","quiz teste treino perguntas"]];
+const SEC=[["Campanhas (Real Friday, Desafio 12:12, Cartinha)","sorteio","campanha campanhas natal real friday sorteio moto yamaha premio numero da sorte cupom nota cpf brinde promocao cronometro desafio 12:12 playstation tv geladeira cartinha realnoel papai noel bau crianca argumento venda"],["História das marcas","historia","historia guinness recorde curiosidade fundacao primeira loja carapicuiba plaza raposo sky li oppo 2018 aniversario xpanse panda place franquia xiaomi redmi poco motorola infinix honor huawei transsion positivo lenovo"],["Comparar aparelhos","comparar","comparar comparacao lado a lado"],["Qual indicar?","indicar","indicar recomendar sugestao cliente"],["Glossário","glossario","glossario termos significado"],["Quiz de treino","quiz","quiz teste treino perguntas"]];
 const hl=(t,qs)=>{let h=esc(t);qs.forEach(q=>{if(q.length<2)return;const i=nz(t).indexOf(q);if(i>=0){const raw=esc(t.substr(i,q.length));h=h.replace(raw,`<mark>${raw}</mark>`)}});return h};
 const box=$("#gres"),inp=$("#gsq");let sel=-1;
 function go(i){const a=box.querySelectorAll("a")[i];if(a)a.click()}
