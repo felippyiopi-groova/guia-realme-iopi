@@ -1294,15 +1294,21 @@ const DA_LOJA=p=>MULTI()||!p.marca;
 const MARCA_DE=p=>p.marca||"realme";
 /* intercala marcas: em loja multimarcas evita lista só de realme */
 const MIX=L=>{if(!MULTI())return L;const g={};L.forEach(p=>(g[MARCA_DE(p)]=g[MARCA_DE(p)]||[]).push(p));const ks=Object.keys(g).sort(()=>Math.random()-.5);const out=[];let i=0;while(out.length<L.length){const k=ks[i++%ks.length];if(g[k].length)out.push(g[k].shift())}return out};
-const PICK3=L=>{if(!MULTI())return L.slice(0,3);const out=[],used=new Set();for(const p of L){const m=MARCA_DE(p.p||p);if(!used.has(m)){out.push(p);used.add(m)}if(out.length===3)break}return out.length===3?out:L.slice(0,3)};
+const PICK3=L=>{if(!MULTI())return L.slice(0,3);const out=[],used=new Set();for(const p of L){const m=MARCA_DE(p.p||p);if(!used.has(m)){out.push(p);used.add(m)}if(out.length===3)break}for(const p of L){if(out.length>=3)break;if(!out.includes(p))out.push(p)}return out};
 function lojaUI(){document.querySelectorAll(".lojasel button").forEach(b=>b.classList.toggle("on",b.dataset.loja===LOJA));document.querySelectorAll(".lojainfo").forEach(e=>e.textContent=MULTI()?"Mostra todas as marcas.":"Mostra só aparelhos realme.")}
 document.addEventListener("click",e=>{const b=e.target.closest(".lojasel button");if(!b)return;LOJA=b.dataset.loja;try{localStorage.setItem("iopiLoja",LOJA)}catch(_){}lojaUI();if(typeof sondRender==="function")sondRender();try{if(!(QS.length&&qi<QS.length)){QS=[];qr()}}catch(_){}});
 /* recomendador: sondagem ao vivo */
 const BOLETO_OK=id=>/^c/.test(id)||/^note/.test(id)||id==="p4lite";
 const NUMERICA=["12","12pro","r14","14pro","14proplus","15pro","16","16pro","16x","gt7","gt8pro","p4power"];
 /* faixa por qualidade do aparelho (chip, tela, câmera, construção): 1 entrada, 2 intermediário, 3 premium */
-const TIER={gt8pro:3,gt7:3,"16pro":3,"15pro":3,"14proplus":3,"12pro":3,
- c85:2,c73:2,c715g:2,c71:2,c100i:2,c734g:2,c75x:2,c75:2,c100x:2,p4power:2,r14:2,"14pro":2,"12":2,"16":2,"16x":2,mipocox7:2,mirn145g:2,mirn14:2,homagic7lite:2,ixhot60pro:2};
+const TIER={
+ /* premium: igual, próximo ou acima do realme 12 5G (tela Full HD+/AMOLED, 5G ou câmera de 108 MP+) */
+ gt8pro:3,gt7:3,"16pro":3,"15pro":3,"14proplus":3,"12pro":3,"12":3,r14:3,"14pro":3,p4power:3,"16":3,"16x":3,
+ mipocox7:3,mirn145g:3,mirn14:3,homagic7lite:3,ixhot60pro:3,mog47:3,
+ /* intermediário: parecido com a linha C da realme (tela HD+ de 120 Hz, chip de entrada, 50 MP, carga 33–45 W) */
+ c85:2,c73:2,c715g:2,c71:2,c100i:2,c734g:2,c75x:2,c75:2,c100x:2,p4lite:2,
+ mipococ85:2,mir15c5g:2,mir14c:2,mir13c5g:2,mipococ71:2,mira5:2,mog17:2,mog06:2,ixhot60i:2,ixsmart20:2,hox6b5g:2
+ /* entrada: parecido com a linha Note da realme (tela HD+ de 90 Hz, chip básico, câmera simples) — todos os demais */};
 const FAIXA_N={1:"entrada",2:"intermediário",3:"premium"};
 const CHIP={mipocox7:3,homagic7lite:2,mirn145g:2,mirn14:2,ixhot60pro:2,mog47:2,mir15c5g:2,hox6b5g:1.5,mir13c5g:1.5,gt8pro:5,gt7:5,"16pro":4,"15pro":4,p4power:4,"14proplus":3,"14pro":3,r14:3,"12pro":3,"16":2,"16x":2,"12":2,c73:2,c715g:2};
 const ZOOM=["16pro","12pro","14proplus","gt8pro","gt7"];
@@ -1372,7 +1378,6 @@ function sondRender(){
   else{const f=top[0];
     o+=`<button class="sbest" onclick="openP('${f.p.id}')"><span class="sbimg">${phone(f.p,150)}</span><span class="sbtx"><small>Melhor opção</small><b>${f.p.nome}</b>${f.why.length?`<span class="sw">${f.why.slice(0,4).map(w=>`<span>${w}</span>`).join("")}</span>`:""}<em>Abrir roteiro</em></span></button>`;
     o+=top.slice(1).map((r,i)=>`<button class="salt" onclick="openP('${r.p.id}')"><span class="saimg">${phone(r.p,64)}</span><span><small>${i+2}ª opção</small><b>${r.p.nome}</b></span><i>›</i></button>`).join("");}
-  if(MULTI()&&on("faixa","top")&&n)o+=`<div class="snote">Entre as outras marcas da loja não há aparelho premium. O mais completo delas fica no intermediário.</div>`;
   if(n&&porMarca.length>1)o+=`<div class="spm"><b>Melhor de cada marca</b>${porMarca.map(r=>`<button class="salt" onclick="openP('${r.p.id}')"><span class="saimg">${phone(r.p,48)}</span><span><small>${MARCA_DE(r.p)}</small><b>${r.p.nome}</b></span><i>›</i></button>`).join("")}</div>`;
   if(on("pag","boleto"))o+=MULTI()?`<div class="snote">Confira com a loja quais marcas e modelos entram no boleto antes de fechar.</div>`:`<div class="snote">No boleto entram só a linha C, a linha Note e o P4 Lite.</div>`;
   if(n&&out.length)o+=`<details class="sout"><summary>${out.length} aparelho${out.length>1?"s ficam":" fica"} de fora</summary>${out.map(r=>`<div>${r.p.nome.replace("realme ","")}<small>${r.out}</small></div>`).join("")}</details>`;
