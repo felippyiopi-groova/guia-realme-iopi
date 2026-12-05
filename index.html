@@ -1816,7 +1816,7 @@ const rankBase=()=>RANK_ON?RANK_ON:rankLocal();
 function ranking(){const L=rankBase();return RK_FILTRO==="loja"?L.filter(r=>(r.loja||"").toLowerCase()===(QLOJA||"").toLowerCase()):L}
 const lojasConhecidas=()=>[...new Set([...(LOJAS_ON||[]),...(RANK_ON||[]).map(r=>r.loja),...rankLocal().map(r=>r.loja)].filter(Boolean))].slice(0,60);
 async function rpc(fn,body){const r=await fetch(RANK_API.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":RANK_API.key,"Authorization":"Bearer "+RANK_API.key,"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);const t=await r.text();return t?JSON.parse(t):null}
-async function rankSend(nivel,nota,p,ac){if(!RANK_API)return;try{const r=await rpc("iopi_quiz_submit",{p_id:devId(),p_modo:MULTI()?"multi":"realme",p_nome:QNAME,p_loja:QLOJA,p_codigo:ls("iopiLojaCod")||"",p_nivel:nivel,p_nota:nota,p_pontos:p,p_acertos:ac||0});RANK_ERR=false;RANK_CODERR=r==="codigo"}catch(e){RANK_ERR=true;const f=ls("iopiFila")||[];f.push([nivel,nota,p,ac||0]);ls("iopiFila",f.slice(-10))}}
+async function rankSend(nivel,nota,p,ac){if(!RANK_API)return;try{const r=await rpc("iopi_quiz_submit",{p_id:devId(),p_modo:MULTI()?"multi":"realme",p_nome:QNAME,p_loja:QLOJA,p_nivel:nivel,p_nota:nota,p_pontos:p,p_acertos:ac||0});RANK_ERR=false;RANK_CODERR=r&&r!=="ok"?r:false}catch(e){RANK_ERR=true;const f=ls("iopiFila")||[];f.push([nivel,nota,p,ac||0]);ls("iopiFila",f.slice(-10))}}
 async function loadRank(){if(!RANK_API){paintRank();return}
   const fila=ls("iopiFila")||[];if(fila.length&&navigator.onLine){ls("iopiFila",[]);for(const[n,v,p,a]of fila)await rankSend(n,v,p||0,a||0)}
   if(CAMPEAO===undefined){try{const a=await rpc("iopi_quiz_top",{p_modo:MULTI()?"multi":"realme",p_mes:"anterior"});CAMPEAO=a&&a[0]?a[0]:null}catch(_){}}
@@ -1852,25 +1852,26 @@ function tierHTML(me){const T=RK(),t=tierOf(me),p=pts(me);const prox=t===0?`Some
 function qr(){
   clearInterval(window.__qt);clearInterval(window.__qv);clearInterval(window.__qa);
   if(!QS.length){if(!QEDIT){QNAME=QNAME||ls("iopiNome")||"";QLOJA=QLOJA||ls("iopiLojaNome")||""}
-    if(QEDIT||!QNAME||!QLOJA||(RANK_API&&!ls("iopiLojaCod"))){$("#qz").innerHTML=`<div class="qstart rv"><h3>${QEDIT?"Seus dados":"Antes de começar"}</h3><p>Seu nome e sua loja aparecem no ranking da rede.</p><form id="qnf" novalidate><label class="fl"><input id="qname" placeholder=" " autocomplete="off" maxlength="30" required value="${esc(QNAME)}"><span>Seu nome</span></label><label class="fl"><input id="qloja" list="qlojas" placeholder=" " autocomplete="off" maxlength="40" required value="${esc(QLOJA)}"><span>Sua loja (ex.: Plaza Carapicuíba)</span></label><datalist id="qlojas">${lojasConhecidas().map(l=>`<option value="${esc(l)}">`).join("")}</datalist><label class="fl"><input id="qcod" placeholder=" " inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required value="${esc(ls("iopiLojaCod")||"")}"><span>Código da loja (4 números)</span></label><p class="qhint" id="qhint"></p><p class="qerr" id="qerr" hidden></p><button class="btn" id="qnok">Continuar</button></form></div>`;
-      const dica=()=>{const l=$("#qloja").value.trim(),ex=lojaExiste(l);$("#qhint").textContent=!l?"Se a sua loja ainda não está no ranking, o código que você digitar vira o código dela. Passe para a equipe.":ex?`A ${l} já está no ranking. Peça o código para o gerente ou para quem já joga.`:"Loja nova: crie um código de 4 números e passe para a sua equipe."};
-      $("#qloja").oninput=dica;dica();
-      $("#qnf").onsubmit=async e=>{e.preventDefault();const v=$("#qname").value.trim(),l=$("#qloja").value.trim(),cd=$("#qcod").value.trim(),er=$("#qerr");er.hidden=true;
-        if(!v||!l){er.textContent="Preencha nome e loja.";er.hidden=false;return}
-        if(!/^\d{4}$/.test(cd)){er.textContent="O código precisa ter 4 números.";er.hidden=false;return}
+    if(QEDIT||!QNAME||!QLOJA){$("#qz").innerHTML=`<div class="qstart rv"><h3>${QEDIT?"Seus dados":"Antes de começar"}</h3><p>Seu nome e sua loja aparecem no ranking da rede.</p><form id="qnf" novalidate><label class="fl"><input id="qname" placeholder=" " autocomplete="off" maxlength="30" required value="${esc(QNAME)}"><span>Seu nome</span></label><label class="fl"><input id="qloja" list="qlojas" placeholder=" " autocomplete="off" maxlength="40" required value="${esc(QLOJA)}"><span>Sua loja (ex.: Plaza Carapicuíba)</span></label><datalist id="qlojas">${lojasConhecidas().map(l=>`<option value="${esc(l)}">`).join("")}</datalist><p class="qhint">Use seu nome de verdade. Se já tiver alguém com o mesmo nome na rede, coloque o sobrenome.</p><p class="qerr" id="qerr" hidden></p><button class="btn" id="qnok">Continuar</button></form></div>`;
+      $("#qnf").onsubmit=async e=>{e.preventDefault();const v=$("#qname").value.trim().replace(/\s+/g," "),l=$("#qloja").value.trim().replace(/\s+/g," "),er=$("#qerr");er.hidden=true;
+        const erro=t=>{er.textContent=t;er.hidden=false;$("#qname").focus()};
+        if(!v||!l)return erro("Preencha nome e loja.");
+        if(!/^[A-Za-zÀ-ÿ' .-]{2,30}$/.test(v))return erro("Use só letras no nome.");
         const bt=$("#qnok");bt.disabled=true;bt.textContent="Conferindo…";let st="offline";
-        try{st=await rpc("iopi_quiz_loja_check",{p_loja:l,p_codigo:cd})}catch(_){}
+        try{st=await rpc("iopi_nome_check",{p_id:devId(),p_nome:v})}catch(_){}
         bt.disabled=false;bt.textContent="Continuar";
-        if(st==="errado"){er.textContent="Código errado para essa loja. Confira com o gerente.";er.hidden=false;$("#qcod").select();return}
-        if(st==="invalido"){er.textContent="Confira o nome da loja e o código.";er.hidden=false;return}
-        QNAME=v;QLOJA=l;QEDIT=false;QNOVA=st==="nova"?cd:"";RANK_CODERR=false;ls("iopiNome",v);ls("iopiLojaNome",l);ls("iopiLojaCod",cd);qr()};
-      if(QEDIT&&ls("iopiNome")&&ls("iopiLojaCod")){const c=document.createElement("button");c.type="button";c.className="lnk qcanc";c.textContent="Cancelar";c.onclick=()=>{QEDIT=false;QNAME=ls("iopiNome")||"";QLOJA=ls("iopiLojaNome")||"";qr()};$("#qnf").appendChild(c)}
+        const pn=v.split(" ")[0];
+        if(st==="proibido")return erro("Esse nome não é permitido. Use o seu nome de verdade.");
+        if(st==="formato")return erro("Use só letras no nome.");
+        if(st==="sobrenome")return erro(`Já tem um ${pn} no ranking. Coloque seu sobrenome (ex.: ${pn} Silva).`);
+        if(st==="existe")return erro(`Já tem alguém com o nome ${v}. Coloque outro sobrenome ou a inicial (ex.: ${v} R.).`);
+        QNAME=v.replace(/(^|\s)(\S)/g,(m,a,c)=>a+c.toUpperCase());QLOJA=l;QEDIT=false;RANK_CODERR=false;ls("iopiNome",QNAME);ls("iopiLojaNome",l);qr()};
+      if(QEDIT&&ls("iopiNome")){const c=document.createElement("button");c.type="button";c.className="lnk qcanc";c.textContent="Cancelar";c.onclick=()=>{QEDIT=false;QNAME=ls("iopiNome")||"";QLOJA=ls("iopiLojaNome")||"";qr()};$("#qnf").appendChild(c)}
       lojasCarregar();$("#qname").focus();return}
     const R=ls("iopiRec")||{},me=R[nk()]||{},mp=ptsLv(me);
     const LV=[[1,"Básico","Atendimento, termos e o básico dos aparelhos.","10 perguntas · ×1"],[2,"Intermediário","Situações de cliente e ficha técnica.","10 perguntas · ×1,5"],[3,"Avançado","Processador, memória e detalhes técnicos.","12 perguntas · 25 s · ×2"]];
     $("#qz").innerHTML=`<div class="qwho rv"><span>Olá, <b>${esc(QNAME)}</b><small>${esc(QLOJA)}</small></span><button class="lnk" id="qtroca">Trocar nome ou loja</button></div>
-    ${QNOVA?`<div class="qdes lead"><span class="qdi">🔑</span><div><b>Loja criada no ranking. Código: ${QNOVA}</b><p>Passe esse código para a sua equipe. Sem ele, ninguém entra no ranking da ${esc(QLOJA)}.</p></div></div>`:""}
-    ${RANK_CODERR?`<div class="qdes erro"><span class="qdi">⚠️</span><div><b>Sua nota não entrou no ranking</b><p>O código da loja não confere. Toque em “Trocar nome ou loja” e digite o código certo.</p></div></div>`:""}
+    ${RANK_CODERR?`<div class="qdes erro"><span class="qdi">⚠️</span><div><b>Sua nota não entrou no ranking</b><p>${RANK_CODERR==="proibido"?"Esse nome não é permitido.":"Já tem outro vendedor com esse nome."} Toque em “Trocar nome ou loja” e coloque seu sobrenome.</p></div></div>`:""}
     <div id="qdesafio">${desafioHTML()}</div>
     ${errCount()?`<p class="qrevn">${errCount()} pergunta${errCount()>1?"s":""} que você errou ${errCount()>1?"vão":"vai"} voltar nas próximas rodadas até você acertar.</p>`:""}
     <div class="lvls">${LV.map(([n,t,d,m])=>`<button class="lvl l${n}" onclick="start(${n})"><span class="lvn">Nível ${n} · ${m}</span><b>${t}</b><span class="lvd">${d}</span><span class="lvr">${mp[n]?`Seu recorde <strong>${fp(mp[n])}</strong>`:`<em>Você ainda não jogou</em>`}</span><span class="lvr rr" data-recrede="${n}">${recRede(n)}</span></button>`).join("")}</div>
