@@ -677,6 +677,7 @@ section>h2:before{content:"";width:5px;height:24px;border-radius:3px;background:
 .art:has(.ph) .zoomi{display:none}
 .lojasel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 18px}.lojasel span{font-size:14px;color:var(--mut);margin-right:2px}.lojasel button{background:var(--s1);color:var(--tx);border:1px solid var(--line);padding:9px 14px;border-radius:99px;font:600 14px inherit;font-family:inherit;cursor:pointer}.lojasel button.on{background:var(--y);color:var(--yink);border-color:var(--y)}.lojainfo{color:var(--mut);font-size:12.5px;width:100%}
 .spm{margin-top:14px}.spm>b{display:block;font-size:13px;color:var(--mut);margin:0 0 6px}
+.hp{display:none}.hp.on{display:block;animation:cpin .25s ease}
 /* polimento leve */
 #prog{position:fixed;top:0;left:0;right:0;height:3px;background:var(--y);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
 nav{transition:box-shadow .25s,background .25s}
@@ -858,9 +859,11 @@ button:active,[onclick]:active{transform:scale(.96)}
     </div>
   </section>
   <section id="historia">
-    <h2>História da realme</h2>
-    <p class="lead">Como a realme começou, e os recordes e curiosidades que rendem conversa com o cliente.</p>
-    <div id="hs"></div>
+    <h2>História das marcas</h2>
+    <p class="lead">Como cada marca começou, com recordes e curiosidades que rendem conversa com o cliente.</p>
+    <div class="filt cpbar" id="hbar"><button class="on" data-h="realme" onclick="hmGo('realme')">realme</button><button data-h="xpanse" onclick="hmGo('xpanse')">XPANSE</button><button data-h="xiaomi" onclick="hmGo('xiaomi')">Xiaomi, Redmi e POCO</button><button data-h="motorola" onclick="hmGo('motorola')">Motorola</button><button data-h="infinix" onclick="hmGo('infinix')">Infinix</button><button data-h="honor" onclick="hmGo('honor')">HONOR</button></div>
+    <div class="hp on" data-h="realme"><div id="hs"></div></div>
+    <div class="hp" data-h="xpanse"></div><div class="hp" data-h="xiaomi"></div><div class="hp" data-h="motorola"></div><div class="hp" data-h="infinix"></div><div class="hp" data-h="honor"></div>
   </section>
 </main>
 
@@ -1625,6 +1628,88 @@ function hist(){
   <div class="cur">${CUR.map(c=>`<div class="box"><b>${c[0]}</b><p>${c[1]}</p></div>`).join("")}</div>`;
 }
 hist();
+/* histórias das outras marcas e da XPANSE */
+const HM={
+xpanse:{titulo:"XPANSE · Grupo Panda",sub:"Franqueadora oficial da realme no Brasil",intro:"A XPANSE é a empresa brasileira do Grupo Panda que abre e administra as lojas oficiais da realme e vende as franquias da marca no país.",
+ num:[["20","lojas oficiais planejadas em SP"],["400+","pessoas na fila da 1ª flagship"],["2011","nasce o Grupo Panda"]],
+ tl:[["2011","Nasce o Grupo Panda","O grupo começou em Santo André (SP), levando internet para bairros onde as grandes operadoras ainda não chegavam."],
+  ["2024","Parceria com a realme","A XPANSE fecha acordo com a realme para abrir 20 lojas oficiais em shoppings do estado de São Paulo."],
+  ["mai 2024","Primeira flagship: Raposo Shopping","A primeira loja oficial sob gestão da XPANSE abre no Raposo Shopping, com fila de mais de 400 pessoas no dia da inauguração."],
+  ["2025","Franquias realme","A XPANSE passa a oferecer franquias da realme, em quiosque ou loja, para quem quer abrir uma unidade oficial."],
+  ["hoje","Loja física + digital","A estratégia que a empresa chama de “figital” junta loja física e venda online, com treinamento da equipe para atender bem."]],
+ cur:[["Franqueadora oficial","Quem quer abrir uma loja realme oficial no Brasil fala com a XPANSE."],
+  ["Quiosque ou loja","A franquia pode ser um quiosque em shopping ou galeria, ou uma loja de rua ou de shopping."],
+  ["Raiz em conexão","O Grupo Panda começou como provedor de internet. Levar tecnologia para mais gente sempre foi o negócio."],
+  ["Para o cliente","Loja oficial quer dizer produto original, nota fiscal e garantia da marca no Brasil."]],
+ dica:"“Aqui é loja oficial da realme. O aparelho é original, com nota e garantia no Brasil.” Isso tira a dúvida de quem compara com site de importado.",
+ src:"xpanse.com.br · dcomercio.com.br · pandanetwork.com.br"},
+xiaomi:{titulo:"Xiaomi · Redmi · POCO",sub:"Desde 2010 · Pequim, China",intro:"A Xiaomi é a empresa. Redmi e POCO são marcas dela: a Redmi cuida dos aparelhos de bom preço e a POCO, dos que priorizam desempenho.",
+ num:[["2010","fundação"],["3","marcas de celular"],["2019","volta ao Brasil"]],
+ tl:[["abr 2010","Nasce a Xiaomi","Lei Jun funda a Xiaomi em Pequim. O primeiro produto foi um sistema para Android, a MIUI, antes mesmo de ter celular."],
+  ["ago 2011","Primeiro celular: Mi 1","Com preço baixo para a ficha que tinha, vendeu muito e firmou a fama de custo-benefício."],
+  ["2013","Nasce a Redmi","A linha Redmi surge para levar a Xiaomi a quem tem orçamento menor."],
+  ["2015","Primeira tentativa no Brasil","A Xiaomi chega ao país pela primeira vez, mas sai pouco tempo depois."],
+  ["2018","Nasce a POCO","O Pocophone F1 chega com chip de topo de linha por preço de intermediário."],
+  ["2019","Redmi vira marca própria e a Xiaomi volta ao Brasil","A Redmi ganha marca separada. No Brasil, a Xiaomi volta com a distribuidora DL e abre a primeira loja oficial, no Shopping Ibirapuera (SP)."],
+  ["2020","POCO vira marca própria","A POCO passa a lançar sua linha separada, com foco em desempenho."]],
+ cur:[["Três nomes, uma empresa","Xiaomi, Redmi e POCO saem da mesma empresa. A diferença é o público de cada linha."],
+  ["Note é da Redmi","Redmi Note é a linha intermediária da Redmi, a mais vendida da marca."],
+  ["POCO = desempenho","A ideia da POCO sempre foi entregar chip forte pagando menos."],
+  ["DL Eletrônicos","No Brasil, quem distribui a Xiaomi é a DL, a mesma empresa que trouxe a HONOR."]],
+ dica:"Quando o cliente pedir “um Xiaomi”, pergunte se ele quer o mais barato (Redmi), o mais completo (Redmi Note) ou o mais rápido (POCO).",
+ src:"canaltech.com.br · olhardigital.com.br · mobiletime.com.br"},
+motorola:{titulo:"Motorola",sub:"Desde 1928 · Chicago, EUA",intro:"A marca que fez a primeira ligação de celular da história. Hoje pertence à chinesa Lenovo e tem fábrica no Brasil.",
+ num:[["1928","fundação"],["1973","1ª ligação de celular"],["2014","comprada pela Lenovo"]],
+ tl:[["1928","Nasce como Galvin","Os irmãos Galvin fundam a empresa em Chicago. O nome Motorola veio dos rádios para carro."],
+  ["1973","Primeira ligação de celular","Martin Cooper, engenheiro da Motorola, faz a primeira ligação de um telefone celular de mão."],
+  ["1983","DynaTAC, o “tijolão”","Chega às lojas o primeiro celular comercial do mundo."],
+  ["2004","Razr V3","O celular de flip fino vira febre no mundo e no Brasil."],
+  ["2013","Moto G","Celular bom e acessível que vira campeão de vendas no Brasil."],
+  ["2014","Parte da Lenovo","Depois de passar pelo Google, a Motorola Mobility é comprada pela Lenovo."]],
+ cur:[["Fábrica no Brasil","Muitos Moto são fabricados em Jaguariúna, no interior de São Paulo."],
+  ["Moto G no Brasil","O Brasil é um dos maiores mercados da Motorola no mundo."],
+  ["Android limpo","A Motorola é conhecida por deixar o Android com poucos apps extras."],
+  ["Cores Pantone","Os Moto recentes usam cores escolhidas com a Pantone, a empresa das paletas de cor."]],
+ dica:"Para o cliente fiel à Motorola, compare ponto a ponto (bateria, tela, carga) em vez de falar mal da marca.",
+ src:"história oficial da Motorola · tecnoblog.net"},
+infinix:{titulo:"Infinix",sub:"Desde 2013 · Hong Kong",intro:"Marca do grupo Transsion, o mesmo da TECNO e da itel, que lidera vendas de celular na África. No Brasil, chegou pelas mãos da Positivo.",
+ num:[["2013","fundação"],["2021","chega ao Brasil"],["2 anos","de garantia no lançamento"]],
+ tl:[["2013","Nasce a Infinix","É fundada em Hong Kong e lança a linha Hot. O primeiro grande mercado foi a Nigéria."],
+  ["2014","Linha Zero","Chega a linha Zero, voltada para câmera e desempenho."],
+  ["out 2021","Chegada ao Brasil","A Positivo Tecnologia traz a marca ao país com o Note 10 Pro, fabricado aqui e com 2 anos de garantia."],
+  ["2022","Mais modelos no Brasil","Hot 11, Hot 11S e Zero 5G chegam ao mercado brasileiro."],
+  ["2025","Hot 60","A série Hot 60 traz celulares finos, como o Hot 60 Pro+, que entrou no Guinness como o celular de tela curva mais fino do mundo."]],
+ cur:[["Grupo Transsion","Infinix, TECNO e itel são do mesmo grupo, forte em mercados emergentes."],
+  ["Feito no Brasil","Os Infinix vendidos aqui são fabricados pela Positivo."],
+  ["Free Fire","A Infinix já lançou no Brasil uma edição especial Free Fire do Hot 11S."],
+  ["Controle remoto","Vários Infinix têm infravermelho e controlam TV e ar-condicionado."]],
+ dica:"Muita gente ainda não conhece a Infinix. Comece pelo que o cliente usa e mostre a ficha antes de falar a marca.",
+ src:"tecnoblog.net · hardware.com.br · canaltech.com.br"},
+honor:{titulo:"HONOR",sub:"Desde 2013 · Shenzhen, China",intro:"Nasceu como marca jovem da Huawei e virou empresa independente em 2020. Chegou ao Brasil em 2025.",
+ num:[["2013","fundação"],["2020","independente da Huawei"],["2025","chega ao Brasil"]],
+ tl:[["2013","Nasce dentro da Huawei","A HONOR surge como marca da Huawei para o público jovem."],
+  ["nov 2020","Empresa independente","A Huawei vende a HONOR, que passa a ser uma empresa separada e volta a usar os serviços do Google."],
+  ["fev 2024","Anuncia o Brasil","Na MWC, em Barcelona, o presidente da HONOR confirma que a marca vai vender no Brasil."],
+  ["30 jan 2025","Chegada oficial","A HONOR lança X5b Plus, X7c e Magic6 Lite no Brasil, com distribuição da DL, a mesma da Xiaomi."],
+  ["2025","Magic V3 e Magic7 Lite","Chegam o dobrável Magic V3, apresentado como o mais fino do mundo, e o Magic7 Lite."]],
+ cur:[["Linha X e Magic","A linha X é a de bom preço. A Magic é a mais completa da marca."],
+  ["Resistência a queda","A HONOR investe em testes de queda e destaca isso nos aparelhos."],
+  ["Mesma distribuidora","A DL distribui HONOR e Xiaomi no Brasil."],
+  ["Não é Huawei","Desde 2020 a HONOR é outra empresa, com apps do Google normalmente."]],
+ dica:"Se o cliente perguntar se HONOR é Huawei: “Era. Desde 2020 é uma empresa separada e o celular vem com os apps do Google.”",
+ src:"tecnoblog.net · olhardigital.com.br · canaltech.com.br"}
+};
+function histMarca(k){const h=HM[k];return `
+  <div class="hhero box"><div><small>${h.sub}</small><h3>${h.titulo}</h3><p>${h.intro}</p></div>
+   <div class="hnum">${h.num.map(n=>`<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join("")}</div></div>
+  <div class="box hdica"><b>Como usar no atendimento:</b> ${h.dica}</div>
+  <h3 class="hh">Linha do tempo</h3>
+  <ol class="htl">${h.tl.map(t=>`<li><span>${t[0]}</span><div><b>${t[1]}</b><p>${t[2]}</p></div></li>`).join("")}</ol>
+  <h3 class="hh">Curiosidades</h3>
+  <div class="cur">${h.cur.map(c=>`<div class="box"><b>${c[0]}</b><p>${c[1]}</p></div>`).join("")}</div>
+  <p class="src" style="margin-top:12px">Fontes: ${h.src}</p>`}
+function hmGo(k){document.querySelectorAll("#hbar button").forEach(b=>b.classList.toggle("on",b.dataset.h===k));document.querySelectorAll("#historia .hp").forEach(d=>d.classList.toggle("on",d.dataset.h===k));const d=document.querySelector(`#historia .hp[data-h="${k}"]`);if(d&&!d.dataset.ok&&HM[k]){d.innerHTML=histMarca(k);d.dataset.ok=1}}
+
 
 
 /* real friday: status de hoje */
@@ -1646,7 +1731,7 @@ const IDX=P.map(p=>{const f=[["Nome",p.nome],["Destaque",p.tag+" · "+p.tl],["Pa
   if(COL[p.id])f.push(["Cores",COL[p.id].map(c=>c[0]).join(" · ")]);
   if(ED[p.id])ED[p.id].forEach(e=>{f.push(["Edição especial",e.nome]);e.itens.forEach(i=>f.push(["Edição especial",i]))});
   return {p,f:f.map(([k,v])=>[k,v,nz(v)]),all:nz(f.map(x=>x[1]).join(" ")+" "+p.id)}});
-const SEC=[["Campanhas (Real Friday, Desafio 12:12, Cartinha)","sorteio","campanha campanhas natal real friday sorteio moto yamaha premio numero da sorte cupom nota cpf brinde promocao cronometro desafio 12:12 playstation tv geladeira cartinha realnoel papai noel bau crianca argumento venda"],["História da realme","historia","historia guinness recorde curiosidade fundacao primeira loja carapicuiba plaza raposo sky li oppo 2018 aniversario"],["Comparar aparelhos","comparar","comparar comparacao lado a lado"],["Qual indicar?","indicar","indicar recomendar sugestao cliente"],["Glossário","glossario","glossario termos significado"],["Quiz de treino","quiz","quiz teste treino perguntas"]];
+const SEC=[["Campanhas (Real Friday, Desafio 12:12, Cartinha)","sorteio","campanha campanhas natal real friday sorteio moto yamaha premio numero da sorte cupom nota cpf brinde promocao cronometro desafio 12:12 playstation tv geladeira cartinha realnoel papai noel bau crianca argumento venda"],["História das marcas","historia","historia guinness recorde curiosidade fundacao primeira loja carapicuiba plaza raposo sky li oppo 2018 aniversario xpanse panda franquia xiaomi redmi poco motorola infinix honor huawei transsion positivo lenovo"],["Comparar aparelhos","comparar","comparar comparacao lado a lado"],["Qual indicar?","indicar","indicar recomendar sugestao cliente"],["Glossário","glossario","glossario termos significado"],["Quiz de treino","quiz","quiz teste treino perguntas"]];
 const hl=(t,qs)=>{let h=esc(t);qs.forEach(q=>{if(q.length<2)return;const i=nz(t).indexOf(q);if(i>=0){const raw=esc(t.substr(i,q.length));h=h.replace(raw,`<mark>${raw}</mark>`)}});return h};
 const box=$("#gres"),inp=$("#gsq");let sel=-1;
 function go(i){const a=box.querySelectorAll("a")[i];if(a)a.click()}
