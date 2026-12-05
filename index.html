@@ -822,6 +822,7 @@ button:active,[onclick]:active{transform:scale(.96)}
 .lvl .rr strong{font-size:15px!important;color:var(--y)!important}
 .lvl .rr em{font-style:normal;margin-left:4px}
 .qrk b small{font-size:11px;color:var(--mut);margin-left:3px;font-weight:500}
+.qcanc{align-self:center;margin-top:2px}
 .qregra{margin-top:10px;font-size:13px;color:var(--mut)}
 .qregra summary{cursor:pointer;color:var(--tx);font-weight:600}
 .qregra ul{margin:8px 0 0;padding-left:18px}.qregra li{margin:4px 0}
@@ -1434,7 +1435,7 @@ const MARCA_DE=p=>p.marca||"realme";
 /* intercala marcas: em loja multimarcas evita lista só de realme */
 const MIX=L=>{if(!MULTI())return L;const g={};L.forEach(p=>(g[MARCA_DE(p)]=g[MARCA_DE(p)]||[]).push(p));const ks=Object.keys(g).sort(()=>Math.random()-.5);const out=[];let i=0;while(out.length<L.length){const k=ks[i++%ks.length];if(g[k].length)out.push(g[k].shift())}return out};
 const PICK3=L=>{if(!MULTI())return L.slice(0,3);const out=[],used=new Set();for(const p of L){const m=MARCA_DE(p.p||p);if(!used.has(m)){out.push(p);used.add(m)}if(out.length===3)break}for(const p of L){if(out.length>=3)break;if(!out.includes(p))out.push(p)}return out};
-function lojaUI(){document.querySelectorAll(".lojasel button").forEach(b=>b.classList.toggle("on",b.dataset.loja===LOJA));document.querySelectorAll(".lojainfo").forEach(e=>e.textContent=MULTI()?"Mostra todas as marcas.":"Mostra só aparelhos realme.")}
+function lojaUI(){document.querySelectorAll(".lojasel button").forEach(b=>b.classList.toggle("on",b.dataset.loja===LOJA));document.querySelectorAll(".lojainfo").forEach(e=>e.textContent=e.closest("#quiz")?(MULTI()?"Perguntas sobre todas as marcas, a realme e a XPANSE.":"Perguntas só sobre a realme e a XPANSE."):(MULTI()?"Mostra todas as marcas.":"Mostra só aparelhos realme."))}
 document.addEventListener("click",e=>{const b=e.target.closest(".lojasel button");if(!b)return;LOJA=b.dataset.loja;try{localStorage.setItem("iopiLoja",LOJA)}catch(_){}lojaUI();if(typeof sondRender==="function")sondRender();try{if(!(QS.length&&qi<QS.length)){QS=[];qr()}}catch(_){}});
 /* recomendador: sondagem ao vivo */
 const BOLETO_OK=id=>/^c/.test(id)||/^note/.test(id)||id==="p4lite";
@@ -1575,6 +1576,31 @@ glRender();
 
 /* quiz: avaliação do vendedor */
 const QB=[
+["XPANSE", "O que a XPANSE é para a realme no Brasil?", ["A franqueadora oficial que abre e administra lojas realme", "A fábrica da realme no Brasil", "Uma operadora de celular", "Um aplicativo de pagamento"], 0, "A XPANSE abre e administra as lojas oficiais da realme e vende as franquias da marca no país.", 1],
+["XPANSE", "A Panda Place faz parte de qual empresa?", ["XPANSE", "Xiaomi", "Positivo", "DL Eletrônicos"], 0, "A Panda Place também é da XPANSE.", 1],
+["XPANSE", "O que a Panda Place vende?", ["Celulares e outros produtos", "Só capinhas", "Só aparelhos realme", "Só eletrodomésticos"], 0, "A Panda Place vende celulares, entre outros produtos.", 1],
+["XPANSE", "Qual foi a primeira flagship da XPANSE?", ["Raposo Shopping", "Plaza Shopping Carapicuíba", "Shopping Ibirapuera", "Vitrine Iguatemi"], 0, "A 1ª loja foi no Plaza Carapicuíba; a 2ª, no Raposo Shopping, foi a 1ª flagship.", 2],
+["XPANSE", "Quantas pessoas fizeram fila na inauguração da 1ª flagship, no Raposo?", ["Mais de 400", "Cerca de 50", "Mais de 5 mil", "Nenhuma, abriu sem evento"], 0, "Mais de 400 pessoas fizeram fila no dia 4 de maio de 2024.", 2],
+["XPANSE", "Qual frase resume a vantagem de comprar numa loja oficial?", ["Produto original, com nota fiscal e garantia da marca no Brasil", "É sempre o preço mais baixo da internet", "Dá para trocar o aparelho por qualquer outro", "Vem com chip de operadora grátis"], 0, "Loja oficial quer dizer produto original, nota e garantia no Brasil. Isso tira a dúvida de quem compara com site de importado.", 2],
+["XPANSE", "Quantas lojas oficiais a XPANSE e a realme planejaram abrir em SP em 2024?", ["20", "5", "100", "2"], 0, "A meta anunciada foi de 20 lojas oficiais em shoppings do estado de São Paulo.", 2],
+["XPANSE", "Como a XPANSE chama a estratégia que junta loja física e venda online?", ["Figital", "Omnicanal", "Fast retail", "Hub digital"], 0, "A empresa chama de “figital”: físico + digital.", 3],
+["XPANSE", "Em que formatos a franquia realme da XPANSE pode ser aberta?", ["Quiosque ou loja", "Só loja de rua", "Só venda online", "Só quiosque"], 0, "A franquia pode ser um quiosque em shopping ou galeria, ou uma loja de rua ou de shopping.", 3],
+["História", "Redmi e POCO são marcas de qual empresa?", ["Xiaomi", "Motorola", "HONOR", "Transsion"], 0, "Xiaomi é a empresa. Redmi cuida dos aparelhos de bom preço; POCO, dos que priorizam desempenho.", 1, "m"],
+["História", "A HONOR ainda faz parte da Huawei?", ["Não, é independente desde 2020", "Sim, é a mesma empresa", "Sim, mas só na China", "Não, foi comprada pela Xiaomi"], 0, "A Huawei vendeu a HONOR em 2020. Desde então ela é outra empresa e os celulares vêm com os apps do Google.", 1, "m"],
+["História", "Quem fez a primeira ligação de celular da história, em 1973?", ["Martin Cooper, da Motorola", "Steve Jobs, da Apple", "Lei Jun, da Xiaomi", "Sky Li, da realme"], 0, "Martin Cooper, engenheiro da Motorola, fez a primeira ligação de um celular de mão.", 1, "m"],
+["História", "Quem fabrica os Infinix vendidos no Brasil?", ["Positivo", "Foxconn", "Lenovo", "Samsung"], 0, "A Positivo trouxe a Infinix ao Brasil em 2021 e fabrica os aparelhos aqui.", 1, "m"],
+["História", "Hoje a Motorola pertence a qual empresa?", ["Lenovo", "Google", "Samsung", "Xiaomi"], 0, "A Lenovo comprou a Motorola Mobility em 2014, depois que ela passou pelo Google.", 2, "m"],
+["História", "A Infinix faz parte de qual grupo?", ["Transsion, o mesmo da TECNO e da itel", "OPPO, o mesmo da realme", "Lenovo, o mesmo da Motorola", "Huawei, o mesmo da HONOR"], 0, "Infinix, TECNO e itel são do grupo Transsion, forte em mercados emergentes.", 2, "m"],
+["História", "Qual empresa distribui HONOR e Xiaomi no Brasil?", ["DL Eletrônicos", "Positivo", "Lenovo", "Multilaser"], 0, "A DL distribui as duas marcas no país.", 2, "m"],
+["História", "Qual Motorola é o celular de flip mais vendido da história?", ["Razr V3", "Moto G", "DynaTAC 8000X", "Edge 50"], 0, "O Razr V3 passou de 130 milhões de unidades em quatro anos.", 2, "m"],
+["História", "Em que ano a HONOR chegou oficialmente ao Brasil?", ["2025", "2019", "2021", "2013"], 0, "A HONOR lançou seus primeiros modelos no Brasil em 30 de janeiro de 2025.", 2, "m"],
+["História", "Qual linha da Redmi é a intermediária e a mais vendida da marca?", ["Redmi Note", "Redmi A", "POCO F", "Xiaomi Mi"], 0, "Redmi Note é a linha intermediária da Redmi.", 2, "m"],
+["História", "Qual recorde do Guinness a Xiaomi bateu em 2015?", ["2,11 milhões de celulares vendidos online em 24 horas", "Celular mais fino do mundo", "Maior bateria de celular", "Primeiro celular dobrável"], 0, "Foi na venda de aniversário de 5 anos da marca, auditada antes do Guinness confirmar.", 3, "m"],
+["História", "Qual recorde do Guinness o HONOR Magic V5 bateu?", ["Levantou 104 kg pendurado pela dobradiça", "Caiu de 20 metros sem quebrar", "Ficou 7 dias ligado sem carregar", "Tirou foto a 10 km de altura"], 0, "Uma geladeira de 84 kg mais 20 kg de anilhas ficaram presos na dobradiça, em Dubai, em 2025.", 3, "m"],
+["História", "Qual recorde do Guinness o Infinix Hot 60 Pro+ tem?", ["Celular com tela curva 3D mais fino do mundo", "Celular mais vendido da Ásia", "Maior tela de celular", "Carregamento mais rápido do mundo"], 0, "Tem 5,95 mm no ponto mais fino.", 3, "m"],
+["História", "Qual foi o primeiro celular vendido ao público, em 1983?", ["Motorola DynaTAC 8000X", "Nokia 3310", "Motorola Razr V3", "iPhone"], 0, "Pesava 785 g e ganhou o apelido de “tijolão”.", 3, "m"],
+["História", "Em que ano nasceu a POCO, com o Pocophone F1?", ["2018", "2010", "2014", "2021"], 0, "O F1 chegou em 2018 com chip de topo de linha por preço de intermediário.", 3, "m"],
+["História", "De que altura o HONOR Magic8 Lite caiu no recorde do Guinness de 2025?", ["6,13 metros", "1,5 metro", "15 metros", "50 centímetros"], 0, "O celular caiu de mais de 6 metros e continuou inteiro.", 3, "m"],
 ["Real Friday","Qual é o prêmio principal do sorteio Real Friday?",["Um iPhone","Uma moto Yamaha Factor 0 km","Um carro 0 km","R$ 10 mil em dinheiro"],1,"O prêmio principal é uma moto Yamaha Factor 2026 0 km. Também tem 5 realme 16 Pro+ e 10 realme C73 4G.",1],
 ["Real Friday","O que o cliente precisa pedir na hora de pagar para participar do Real Friday?",["Nada","O CPF na nota fiscal","O e-mail na nota","Um cupom de desconto"],1,"Sem o CPF na nota, o cliente não consegue cadastrar a compra.",1],
 ["Real Friday","Comprando na nossa loja oficial durante a Black Friday (23 a 29/11), quantos números da sorte o cliente ganha por celular?",["1","2","4","10"],2,"Loja oficial dobra (2) e o período acelerador soma +2: total de 4 por celular.",2],
@@ -1640,7 +1666,7 @@ const QB=[
 ["Atendimento","O cliente quer pagar por aproximação com o celular. O que você confere antes?",["Se a tela é AMOLED","Se o aparelho tem NFC","Se tem 5G","Se tem 256 GB"],1,"Pagamento por aproximação depende do NFC. Sem NFC, não funciona.",1],
 ["Termos","A caixa diz \"8 GB (4 GB + 4 GB virtual)\". Quanto de RAM de verdade o celular tem?",["8 GB","4 GB","12 GB","2 GB"],1,"A RAM virtual usa parte do armazenamento como reforço. A RAM física, que conta de verdade, é 4 GB.",1],
 ["Termos","Um carregador de 10 W e outro de 45 W, na mesma bateria:",["Carregam no mesmo tempo","O de 45 W carrega bem mais rápido","O de 10 W é mais rápido","O de 45 W estraga a bateria"],1,"Quanto mais watts, mais rápido enche. O celular só puxa o que aguenta, então o carregador forte não estraga.",1],
-["Atendimento","Dois modelos têm quase o mesmo nome, como Redmi Note 14 e Redmi Note 14 5G. O que fazer?",["Dizer que são iguais","Conferir a versão na caixa antes de prometer qualquer recurso","Vender o mais barato","Perguntar para o cliente"],1,"Nome parecido não quer dizer ficha igual. Chip, câmera e carga mudam de uma versão para outra.",1],
+["Atendimento","Dois modelos têm quase o mesmo nome, como realme C73 4G e realme C73 5G. O que fazer?",["Dizer que são iguais","Conferir a versão na caixa antes de prometer qualquer recurso","Vender o mais barato","Perguntar para o cliente"],1,"Nome parecido não quer dizer ficha igual. Chip, câmera e carga mudam de uma versão para outra.",1],
 ["Termos","O número em Hz na ficha da tela mostra:",["O brilho","Quantas vezes por segundo a imagem se atualiza","O tamanho","A resolução"],1,"120 Hz atualiza a imagem 120 vezes por segundo. Rolar a tela fica mais suave que em 60 Hz.",1],
 ["Cliente","O cliente está entre duas marcas pelo mesmo preço. Qual é o melhor primeiro passo?",["Falar mal da outra marca","Perguntar como ele usa o celular no dia a dia","Mostrar o que tem mais megapixels","Mandar ele pesquisar na internet"],1,"Com o uso do cliente em mente, você compara bateria, câmera e tela do jeito que importa para ele.",2,"m"],
 ["Cliente","Cliente pergunta se a marca A é melhor que a marca B. Como responder?",["Dizer que uma marca é sempre melhor","Comparar os dois aparelhos que ele está olhando, ponto a ponto","Dizer que tanto faz","Mostrar só o preço"],1,"Toda marca tem modelo bom e modelo simples. Compare os aparelhos, não as marcas.",2,"m"]
@@ -1660,7 +1686,7 @@ function genChip(n){const out=[];const L=POOL().filter(p=>chipOf(p));let g=0;
     out.push(["Processador",`Qual é o processador do ${p.nome}?`,opts,opts.indexOf(c),`O ${p.nome} usa ${c}.`,3])}
   return out}
 const CATS_Q=["Atendimento","Boleto","Cliente","Ficha","Termos","Edições"];
-let QS=[],qi=0,sc=0,wrong=[],ANSQ=[],N=10,T0=0,QNAME="",QLOJA="";
+let QS=[],qi=0,sc=0,wrong=[],ANSQ=[],N=10,T0=0,QNAME="",QLOJA="",QEDIT=false;
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 let LVL=1;
 const LVLN={1:"Nível 1: Básico",2:"Nível 2: Intermediário",3:"Nível 3: Avançado"};
@@ -1676,11 +1702,12 @@ function genL1(n){const L=MIX(shuf(POOL()));const out=[];
   return out}
 const recOf=lv=>((ls("iopiRec")||{})[nk()]||{})[lv];
 function start(lv){LVL=lv;N=lv===3?12:10;QNAME=($("#qname")&&$("#qname").value.trim())||QNAME;ls("iopiNome",QNAME);
-  const SO_REALME=["Boleto","Real Friday","História"];const REALME_ESP=q=>/realme|\b(C\d{2,3}[xi]?|Note ?\d{2}|GT ?\d|1[2-6] ?(Pro|5G|x)|P4)\b/i.test(q[1]+" "+q[2].join(" ")+" "+q[4]);let pool=QB.filter(q=>q[5]===lv&&(MULTI()?!SO_REALME.includes(q[0])&&!REALME_ESP(q)&&q[6]!=="r":q[6]!=="m"));
+  let pool=QB.filter(q=>q[5]===lv&&(MULTI()?true:q[6]!=="m"));
   let pick=[];
   if(lv===1){pick=[...fresh(pool,7),...genL1(3)]}
+  if(!pick.some(q=>q[0]==="XPANSE")){const x=fresh(pool.filter(q=>q[0]==="XPANSE"),1);if(x.length)pick[0]=x[0]}
   if(lv===2){pick=[...fresh(pool,7),...gen(3)]}
-  if(lv===3){pick=[...fresh(pool.filter(q=>q[0]==="Processador"),4),...fresh(pool.filter(q=>q[0]==="Técnico"),3),...(MULTI()?fresh(pool.filter(q=>q[0]==="Técnico"||q[0]==="Processador"),2):fresh(pool.filter(q=>q[0]==="História"),2)),...genChip(3)]}
+  if(lv===3){pick=[...fresh(pool.filter(q=>q[0]==="Processador"),4),...fresh(pool.filter(q=>q[0]==="Técnico"),3),...fresh(pool.filter(q=>q[0]==="História"||q[0]==="XPANSE"),MULTI()?3:2),...genChip(3)]}
   if(MULTI()){const extra=lv===1?genL1:lv===2?gen:genChip;let t=0;while(pick.length<N&&t++<5)pick=[...pick,...extra(N-pick.length)];}
   pick=shuf(pick).slice(0,N);
   QS=pick.map(q=>{const so=shuf(q[2].map((t,i)=>[t,i===q[3]]));return [q[0],q[1],so.map(x=>x[0]),so.findIndex(x=>x[1]),q[4]]});
@@ -1739,10 +1766,11 @@ function tierHTML(me){const T=RK(),t=tierOf(me),p=pts(me);const prox=t===0?`Some
   return `<div class="qtier t${t}"><div class="steps">${T.map((n,i)=>`<span class="${i<=t?"on":""}">${n}</span>`).join("")}</div><b>${T[t]}</b><p>${RKD[t]} ${prox}</p></div>`}
 function qr(){
   clearInterval(window.__qt);clearInterval(window.__qv);
-  if(!QS.length){QNAME=QNAME||ls("iopiNome")||"";
-    QLOJA=QLOJA||ls("iopiLojaNome")||"";
-    if(!QNAME||!QLOJA){$("#qz").innerHTML=`<div class="qstart rv"><h3>Antes de começar</h3><p>Seu nome e sua loja aparecem no ranking da rede.</p><form id="qnf"><label class="fl"><input id="qname" placeholder=" " autocomplete="off" maxlength="30" required value="${esc(QNAME)}"><span>Seu nome</span></label><label class="fl"><input id="qloja" list="qlojas" placeholder=" " autocomplete="off" maxlength="40" required value="${esc(QLOJA)}"><span>Sua loja (ex.: Plaza Carapicuíba)</span></label><datalist id="qlojas">${lojasConhecidas().map(l=>`<option value="${esc(l)}">`).join("")}</datalist><button class="btn">Continuar</button></form></div>`;
-      $("#qnf").onsubmit=e=>{e.preventDefault();const v=$("#qname").value.trim(),l=$("#qloja").value.trim();if(!v||!l)return;QNAME=v;QLOJA=l;ls("iopiNome",v);ls("iopiLojaNome",l);qr()};return}
+  if(!QS.length){if(!QEDIT){QNAME=QNAME||ls("iopiNome")||"";QLOJA=QLOJA||ls("iopiLojaNome")||""}
+    if(QEDIT||!QNAME||!QLOJA){$("#qz").innerHTML=`<div class="qstart rv"><h3>Antes de começar</h3><p>Seu nome e sua loja aparecem no ranking da rede.</p><form id="qnf"><label class="fl"><input id="qname" placeholder=" " autocomplete="off" maxlength="30" required value="${esc(QNAME)}"><span>Seu nome</span></label><label class="fl"><input id="qloja" list="qlojas" placeholder=" " autocomplete="off" maxlength="40" required value="${esc(QLOJA)}"><span>Sua loja (ex.: Plaza Carapicuíba)</span></label><datalist id="qlojas">${lojasConhecidas().map(l=>`<option value="${esc(l)}">`).join("")}</datalist><button class="btn">Continuar</button></form></div>`;
+      $("#qnf").onsubmit=e=>{e.preventDefault();const v=$("#qname").value.trim(),l=$("#qloja").value.trim();if(!v||!l)return;QNAME=v;QLOJA=l;QEDIT=false;ls("iopiNome",v);ls("iopiLojaNome",l);qr()};
+      if(QEDIT&&ls("iopiNome")){const c=document.createElement("button");c.type="button";c.className="lnk qcanc";c.textContent="Cancelar";c.onclick=()=>{QEDIT=false;QNAME=ls("iopiNome")||"";QLOJA=ls("iopiLojaNome")||"";qr()};$("#qnf").appendChild(c)}
+      $("#qname").focus();return}
     const R=ls("iopiRec")||{},me=R[nk()]||{},mp=ptsLv(me);
     const LV=[[1,"Básico","Atendimento, termos e o básico dos aparelhos.","10 perguntas · ×1"],[2,"Intermediário","Situações de cliente e ficha técnica.","10 perguntas · ×1,5"],[3,"Avançado","Processador, memória e detalhes técnicos.","12 perguntas · 25 s · ×2"]];
     $("#qz").innerHTML=`<div class="qwho rv"><span>Olá, <b>${esc(QNAME)}</b><small>${esc(QLOJA)}</small></span><button class="lnk" id="qtroca">Trocar nome ou loja</button></div>
@@ -1750,7 +1778,7 @@ function qr(){
     <div class="lvls">${LV.map(([n,t,d,m])=>`<button class="lvl l${n}" onclick="start(${n})"><span class="lvn">Nível ${n} · ${m}</span><b>${t}</b><span class="lvd">${d}</span><span class="lvr">${mp[n]?`Seu recorde <strong>${fp(mp[n])}</strong>`:`<em>Você ainda não jogou</em>`}</span><span class="lvr rr" data-recrede="${n}">${recRede(n)}</span></button>`).join("")}</div>
     ${tierHTML(me)}
     <div id="qrank">${rankHTML()}</div>`;
-    $("#qtroca").onclick=()=>{const n=QNAME,l=QLOJA;QNAME="";QLOJA="";qr();$("#qname").value=n;$("#qloja").value=l};loadRank();return}
+    $("#qtroca").onclick=()=>{QEDIT=true;qr()};loadRank();return}
   if(qi>=QS.length){const nota=Math.round(sc/QS.length*100)/10;
     const R=ls("iopiRec")||{};const me=R[nk()]=R[nk()]||{};const antes=tierOf(me);const prev=me[LVL];
     me.p=me.p||{};const pPrev=me.p[LVL]||0;me.p[LVL]=Math.max(pPrev,QPTS);
