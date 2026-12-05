@@ -675,6 +675,7 @@ section>h2:before{content:"";width:5px;height:24px;border-radius:3px;background:
 @media(max-width:429px){#tabs button[data-t=sorteio]{grid-column:span 2}}
 .fmarca{margin-top:-4px}.fml{font-size:13px;color:var(--mut);align-self:center;margin-right:2px}
 .art:has(.ph) .zoomi{display:none}
+.lojasel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 18px}.lojasel span{font-size:14px;color:var(--mut);margin-right:2px}.lojasel button{background:var(--s1);color:var(--tx);border:1px solid var(--line);padding:9px 14px;border-radius:99px;font:600 14px inherit;font-family:inherit;cursor:pointer}.lojasel button.on{background:var(--y);color:var(--yink);border-color:var(--y)}.lojainfo{color:var(--mut);font-size:12.5px;width:100%}
 /* polimento leve */
 #prog{position:fixed;top:0;left:0;right:0;height:3px;background:var(--y);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
 nav{transition:box-shadow .25s,background .25s}
@@ -737,7 +738,8 @@ button:active,[onclick]:active{transform:scale(.96)}
 
   <section id="indicar">
     <h2>Qual indicar?</h2>
-    <p class="lead">Faça as perguntas enquanto conversa. A indicação se ajusta a cada resposta; pule o que o cliente não souber.</p>
+    <p class="lead">Faça as perguntas durante a conversa. A indicação muda a cada resposta, e o que o cliente não souber pode ser pulado.</p>
+    <div class="lojasel" role="group" aria-label="Onde você trabalha"><span>Onde você trabalha?</span><button data-loja="realme">Loja realme</button><button data-loja="multi">Loja multimarcas</button><small class="lojainfo"></small></div>
     <div class="sond">
       <div class="sq" id="sq"></div>
       <aside class="sr" id="sr"></aside>
@@ -755,7 +757,8 @@ button:active,[onclick]:active{transform:scale(.96)}
 
   <section id="quiz">
     <h2>Avaliação do vendedor</h2>
-    <p class="lead">Teste o conhecimento da equipe e gere uma nota. Cada rodada sorteia perguntas novas de todas as áreas.</p>
+    <p class="lead">Cada rodada traz perguntas novas e termina com uma nota. Escolha onde você trabalha para receber as perguntas certas.</p>
+    <div class="lojasel" role="group" aria-label="Onde você trabalha"><span>Onde você trabalha?</span><button data-loja="realme">Loja realme</button><button data-loja="multi">Loja multimarcas</button><small class="lojainfo"></small></div>
     <div class="q" id="qz"></div>
   </section>
   <section id="sorteio">
@@ -1283,11 +1286,17 @@ function cmp(){
 }
 cmp();
 
+/* tipo de loja: realme ou multimarcas */
+let LOJA=(()=>{try{return localStorage.getItem("iopiLoja")||"realme"}catch(e){return "realme"}})();
+const MULTI=()=>LOJA==="multi";
+const DA_LOJA=p=>MULTI()||!p.marca;
+function lojaUI(){document.querySelectorAll(".lojasel button").forEach(b=>b.classList.toggle("on",b.dataset.loja===LOJA));document.querySelectorAll(".lojainfo").forEach(e=>e.textContent=MULTI()?"Mostra todas as marcas.":"Mostra só aparelhos realme.")}
+document.addEventListener("click",e=>{const b=e.target.closest(".lojasel button");if(!b)return;LOJA=b.dataset.loja;try{localStorage.setItem("iopiLoja",LOJA)}catch(_){}lojaUI();if(typeof sondRender==="function")sondRender();try{if(!(QS.length&&qi<QS.length)){QS=[];qr()}}catch(_){}});
 /* recomendador: sondagem ao vivo */
 const BOLETO_OK=id=>/^c/.test(id)||/^note/.test(id)||id==="p4lite";
 const NUMERICA=["12","12pro","r14","14pro","14proplus","15pro","16","16pro","16x","gt7","gt8pro","p4power"];
-const TIER={gt8pro:3,gt7:3,"16pro":3,"15pro":3,"12pro":3,"14proplus":3,"16":2,r14:2,"14pro":2,"12":2,p4power:2,"16x":2};
-const CHIP={gt8pro:5,gt7:5,"16pro":4,"15pro":4,p4power:4,"14proplus":3,"14pro":3,r14:3,"12pro":3,"16":2,"16x":2,"12":2,c73:2,c715g:2};
+const TIER={homagic7lite:2,mipocox7:2,mirn145g:2,mirn14:2,mog47:2,ixhot60pro:2,gt8pro:3,gt7:3,"16pro":3,"15pro":3,"12pro":3,"14proplus":3,"16":2,r14:2,"14pro":2,"12":2,p4power:2,"16x":2};
+const CHIP={mipocox7:3,homagic7lite:2,mirn145g:2,mirn14:2,ixhot60pro:2,mog47:2,mir15c5g:2,hox6b5g:1.5,mir13c5g:1.5,gt8pro:5,gt7:5,"16pro":4,"15pro":4,p4power:4,"14proplus":3,"14pro":3,r14:3,"12pro":3,"16":2,"16x":2,"12":2,c73:2,c715g:2};
 const ZOOM=["16pro","12pro","14proplus","gt8pro","gt7"];
 const txtOf=p=>(p.ficha.map(f=>f[1]).join(" ")+" "+p.fortes.join(" ")+" "+p.tl).toLowerCase();
 const has69=p=>/ip69/.test(txtOf(p)),mil=p=>/militar|mil-std|armorshell/.test(txtOf(p)),oled=p=>/amoled|oled/.test(txtOf(p));
@@ -1303,7 +1312,7 @@ const SQ=[
 let ANS={};
 const on=(k,v)=>ANS[k]&&ANS[k].includes(v);
 function score(p){
-  if(on("pag","boleto")&&!BOLETO_OK(p.id))return {out:"Não sai no boleto"};
+  if(!MULTI()&&on("pag","boleto")&&!BOLETO_OK(p.id))return {out:"Não sai no boleto"};
   if(on("g5","sim")&&!p.s.g5)return {out:"Não tem 5G"};
   if(on("mem","256")&&maxRom(p)<256)return {out:"Não tem versão de 256 GB"};
   let sc=0;const why=[];const add=(n,w)=>{if(n>0){sc+=n;if(w&&!why.includes(w))why.push(w)}};
@@ -1346,7 +1355,7 @@ function sondRender(){
   if($("#sreset"))$("#sreset").onclick=()=>{ANS={};STEP=0;sondRender()};
   document.querySelectorAll("#sq .schip,#sq .stab").forEach(c=>c.onclick=()=>{STEP=+c.dataset.s;sondRender()});
   const n=Object.keys(ANS).length;
-  const R=P.filter(p=>!NAOLOJA(p)&&p.id!=="c73").map(p=>({p,...score(p)}));const ok=R.filter(r=>!r.out).sort((a,b)=>b.sc-a.sc);const out=R.filter(r=>r.out);
+  const R=P.filter(p=>!NAOLOJA(p)&&p.id!=="c73"&&p.tag!=="Tablet"&&DA_LOJA(p)).map(p=>({p,...score(p)}));const ok=R.filter(r=>!r.out).sort((a,b)=>b.sc-a.sc);const out=R.filter(r=>r.out);
   const top=ok.slice(0,3);
   let o=`<div class="srh"><b>Indicação</b><small>${n} de ${tot} respostas</small></div>`;
   if(!n)o+=`<p class="sempty">Responda a primeira pergunta e a indicação aparece aqui.</p>`;
@@ -1354,12 +1363,12 @@ function sondRender(){
   else{const f=top[0];
     o+=`<button class="sbest" onclick="openP('${f.p.id}')"><span class="sbimg">${phone(f.p,150)}</span><span class="sbtx"><small>Melhor opção</small><b>${f.p.nome}</b>${f.why.length?`<span class="sw">${f.why.slice(0,4).map(w=>`<span>${w}</span>`).join("")}</span>`:""}<em>Abrir roteiro</em></span></button>`;
     o+=top.slice(1).map((r,i)=>`<button class="salt" onclick="openP('${r.p.id}')"><span class="saimg">${phone(r.p,64)}</span><span><small>${i+2}ª opção</small><b>${r.p.nome}</b></span><i>›</i></button>`).join("");}
-  if(on("pag","boleto"))o+=`<div class="snote">No boleto entram só a linha C, a linha Note e o P4 Lite.</div>`;
+  if(on("pag","boleto"))o+=MULTI()?`<div class="snote">Confira com a loja quais marcas e modelos entram no boleto antes de fechar.</div>`:`<div class="snote">No boleto entram só a linha C, a linha Note e o P4 Lite.</div>`;
   if(n&&out.length)o+=`<details class="sout"><summary>${out.length} aparelho${out.length>1?"s ficam":" fica"} de fora</summary>${out.map(r=>`<div>${r.p.nome.replace("realme ","")}<small>${r.out}</small></div>`).join("")}</details>`;
   $("#sr").innerHTML=o;
   const sb=$("#sbar");if(n&&top[0]&&!done){sb.hidden=false;sb.innerHTML=`<span class="sbimg2">${phone(top[0].p,44)}</span><span><small>Indicação agora</small><b>${top[0].p.nome}</b></span><button class="btn" onclick="document.getElementById('sr').scrollIntoView({behavior:'smooth',block:'start'})">Ver</button>`}else sb.hidden=true;
 }
-sondRender();
+lojaUI();sondRender();
 document.addEventListener("keydown",e=>{if(!document.getElementById("indicar").classList.contains("on")||/input|textarea|select/i.test(document.activeElement.tagName))return;
   const n=parseInt(e.key,10);const ops=document.querySelectorAll("#sq .sop");if(n>=1&&n<=ops.length){ops[n-1].click();e.preventDefault()}
   else if(e.key==="Backspace"||e.key==="ArrowLeft"){const b=$("#sback");if(b){b.click();e.preventDefault()}}
@@ -1472,11 +1481,18 @@ const QB=[
 ["Termos","O que o padrão MIL-STD-810H garante?",["Que o celular é indestrutível","Que passou em testes de queda, vibração e temperatura","Que é à prova d’água","Que tem garantia maior"],1,"É mais resistente, não indestrutível.",2],
 ["Edições","Quais modelos têm edição Aston Martin F1?",["15 Pro e C75","GT 7 e GT 8 Pro","C75x e 16 Pro+","Note 70 e P4 Power"],1,"GT 7 Dream Edition e GT 8 Pro Dream Edition são feitos com a equipe Aston Martin Aramco F1.",2],
 ["Edições","O que muda na edição Game of Thrones do 15 Pro?",["O chip é mais forte","O design e a caixa de colecionador; a ficha técnica é a mesma","A bateria é maior","Ganha câmera de 200 MP"],1,"Edições de colecionador mudam visual, caixa e temas; a ficha técnica continua igual.",2],
-["Edições","O que acontece com a traseira do 15 Pro Game of Thrones quando esquenta?",["Nada","Muda de preto para vermelho","Acende uma luz","Fica transparente"],1,"Acima de cerca de 44 °C a traseira de couro passa de preto para vermelho.",2]
+["Edições","O que acontece com a traseira do 15 Pro Game of Thrones quando esquenta?",["Nada","Muda de preto para vermelho","Acende uma luz","Fica transparente"],1,"Acima de cerca de 44 °C a traseira de couro passa de preto para vermelho.",2],
+["Atendimento","O cliente quer pagar por aproximação com o celular. O que você confere antes?",["Se a tela é AMOLED","Se o aparelho tem NFC","Se tem 5G","Se tem 256 GB"],1,"Pagamento por aproximação depende do NFC. Sem NFC, não funciona.",1],
+["Termos","A caixa diz \"8 GB (4 GB + 4 GB virtual)\". Quanto de RAM de verdade o celular tem?",["8 GB","4 GB","12 GB","2 GB"],1,"A RAM virtual usa parte do armazenamento como reforço. A RAM física, que conta de verdade, é 4 GB.",1],
+["Termos","Um carregador de 10 W e outro de 45 W, na mesma bateria:",["Carregam no mesmo tempo","O de 45 W carrega bem mais rápido","O de 10 W é mais rápido","O de 45 W estraga a bateria"],1,"Quanto mais watts, mais rápido enche. O celular só puxa o que aguenta, então o carregador forte não estraga.",1],
+["Atendimento","Dois modelos têm quase o mesmo nome, como Redmi Note 14 e Redmi Note 14 5G. O que fazer?",["Dizer que são iguais","Conferir a versão na caixa antes de prometer qualquer recurso","Vender o mais barato","Perguntar para o cliente"],1,"Nome parecido não quer dizer ficha igual. Chip, câmera e carga mudam de uma versão para outra.",1],
+["Termos","O número em Hz na ficha da tela mostra:",["O brilho","Quantas vezes por segundo a imagem se atualiza","O tamanho","A resolução"],1,"120 Hz atualiza a imagem 120 vezes por segundo. Rolar a tela fica mais suave que em 60 Hz.",1],
+["Cliente","O cliente está entre duas marcas pelo mesmo preço. Qual é o melhor primeiro passo?",["Falar mal da outra marca","Perguntar como ele usa o celular no dia a dia","Mostrar o que tem mais megapixels","Mandar ele pesquisar na internet"],1,"Com o uso do cliente em mente, você compara bateria, câmera e tela do jeito que importa para ele.",2,"m"],
+["Cliente","Cliente pergunta se a marca A é melhor que a marca B. Como responder?",["Dizer que uma marca é sempre melhor","Comparar os dois aparelhos que ele está olhando, ponto a ponto","Dizer que tanto faz","Mostrar só o preço"],1,"Toda marca tem modelo bom e modelo simples. Compare os aparelhos, não as marcas.",2,"m"]
 ];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const nm=p=>p.nome;
-const POOL=()=>P.filter(p=>!FORA.includes(p.id));
+const POOL=()=>P.filter(p=>!FORA.includes(p.id)&&p.tag!=="Tablet"&&DA_LOJA(p));
 function gen(n){const out=[];
   const kinds=[["bat","maior bateria",v=>v.toLocaleString("pt-BR")+" mAh"],["w","carga mais rápida",v=>v+" W"],["hz","tela mais fluida (mais Hz)",v=>v+" Hz"],["mp","câmera principal com mais MP",v=>v+" MP"]];
   let g=0;while(out.length<n&&g++<300){const [k,lab,f]=kinds[out.length%kinds.length];const C=shuf(POOL().filter(p=>p.s[k]!=null)).slice(0,3);const vals=C.map(p=>p.s[k]);if(new Set(vals).size<3)continue;const best=C[vals.indexOf(Math.max(...vals))];
@@ -1493,27 +1509,27 @@ let QS=[],qi=0,sc=0,wrong=[],ANSQ=[],N=10,T0=0,QNAME="";
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 let LVL=1;
 const LVLN={1:"Nível 1: Básico",2:"Nível 2: Intermediário",3:"Nível 3: Avançado"};
-const nk=()=>(QNAME||"").trim().toLowerCase()||"_";
+const nk=()=>((QNAME||"").trim().toLowerCase()||"_")+(MULTI()?"|multi":"");
 const fmt=n=>n.toFixed(1).replace(".",",");
 function fresh(pool,n){const seen=ls("iopiSeen")||{};
   const L=shuf(pool).sort((a,b)=>(seen[a[1]]||0)-(seen[b[1]]||0)).slice(0,n);
   const t=Date.now();L.forEach((q,i)=>seen[q[1]]=t+i);ls("iopiSeen",seen);return L}
 function genL1(n){const L=shuf(POOL());const out=[];
   for(const p of L){if(out.length>=n)break;const t=Math.random();
-    if(t<.5){const ok=BOLETO_OK(p.id);out.push(["Boleto",`O ${p.nome} entra no boleto?`,["Sim, entra no boleto","Não, fica fora do boleto"],ok?0:1,ok?`Entra: no boleto valem a linha C, a linha Note e o P4 Lite.`:`Fica fora: no boleto só entram a linha C, a linha Note e o P4 Lite.`,1])}
+    if(t<.5&&!MULTI()){const ok=BOLETO_OK(p.id);out.push(["Boleto",`O ${p.nome} entra no boleto?`,["Sim, entra no boleto","Não, fica fora do boleto"],ok?0:1,ok?`Entra: no boleto valem a linha C, a linha Note e o P4 Lite.`:`Fica fora: no boleto só entram a linha C, a linha Note e o P4 Lite.`,1])}
     else{out.push(["Ficha",`O ${p.nome} tem 5G?`,["Sim, é 5G","Não, é 4G"],p.s.g5?0:1,`O ${p.nome} é ${p.s.g5?"5G":"4G"}. Confira sempre na ficha antes de prometer 5G ao cliente.`,1])}}
   return out}
 const recOf=lv=>((ls("iopiRec")||{})[nk()]||{})[lv];
 function start(lv){LVL=lv;N=lv===3?12:10;QNAME=($("#qname")&&$("#qname").value.trim())||QNAME;ls("iopiNome",QNAME);
-  let pool=QB.filter(q=>q[5]===lv);
+  const SO_REALME=["Boleto","Real Friday","História"];let pool=QB.filter(q=>q[5]===lv&&(MULTI()?!SO_REALME.includes(q[0])&&q[6]!=="r":q[6]!=="m"));
   let pick=[];
   if(lv===1){pick=[...fresh(pool,7),...genL1(3)]}
   if(lv===2){pick=[...fresh(pool,7),...gen(3)]}
-  if(lv===3){pick=[...fresh(pool.filter(q=>q[0]==="Processador"),4),...fresh(pool.filter(q=>q[0]==="Técnico"),3),...fresh(pool.filter(q=>q[0]==="História"),2),...genChip(3)]}
+  if(lv===3){pick=[...fresh(pool.filter(q=>q[0]==="Processador"),4),...fresh(pool.filter(q=>q[0]==="Técnico"),3),...(MULTI()?fresh(pool.filter(q=>q[0]==="Técnico"||q[0]==="Processador"),2):fresh(pool.filter(q=>q[0]==="História"),2)),...genChip(3)]}
   pick=shuf(pick).slice(0,N);
   QS=pick.map(q=>{const so=shuf(q[2].map((t,i)=>[t,i===q[3]]));return [q[0],q[1],so.map(x=>x[0]),so.findIndex(x=>x[1]),q[4]]});
   qi=0;sc=0;wrong=[];ANSQ=[];T0=Date.now();qr()}
-const nivel=n=>n>=9?["Especialista realme","Domina a linha e o atendimento."]:n>=7?["Pronto para atender","Bom conhecimento; revise os pontos abaixo."]:n>=5?["Em treinamento","Revise as áreas mais fracas antes de atender sozinho."]:["Precisa revisar","Releia os roteiros dos aparelhos e o glossário."];
+const nivel=n=>n>=9?[MULTI()?"Especialista em celulares":"Especialista realme","Conhece bem os aparelhos e o atendimento."]:n>=7?["Pronto para atender","Você sabe bastante. Revise os pontos abaixo."]:n>=5?["Em treinamento","Revise as áreas mais fracas antes de atender sozinho."]:["Precisa revisar","Releia os roteiros dos aparelhos e o glossário."];
 function qr(){
   if(!QS.length){const hist=ls("iopiHist")||[];QNAME=QNAME||ls("iopiNome")||"";
     const mine=hist.filter(x=>(x.nome||"").trim().toLowerCase()===((QNAME||"").trim().toLowerCase()));
