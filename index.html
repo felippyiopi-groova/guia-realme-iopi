@@ -1658,7 +1658,7 @@ const pts=me=>[1,2,3].reduce((a,l)=>a+(me&&me[l]?me[l].best:0),0);
 const tierOf=me=>{const p=pts(me),b3=me&&me[3]?me[3].best:0;return p>=24&&b3>=8?2:p>=12?1:0};
 const esc=t=>String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* ranking: online (Supabase) quando configurado, senão neste aparelho */
-const RANK_API=null; /* {url:"https://xxxx.supabase.co",key:"sb_publishable_..."} */
+const RANK_API={url:"https://hczqfmviivwfokcgnnjf.supabase.co",key:"sb_publishable_MG_EvWmsjhSSJ2q0iepJQg_bocYpQYL"};
 let RANK_ON=null,RANK_ERR=false,RK_FILTRO="rede";
 const devId=()=>{let d=ls("iopiDev");if(!d){d=(crypto.randomUUID?crypto.randomUUID():"d"+Date.now()+Math.random().toString(16).slice(2));ls("iopiDev",d)}return d};
 function rankLocal(){const R=ls("iopiRec")||{},suf=MULTI()?"|multi":"";
