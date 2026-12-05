@@ -1092,6 +1092,33 @@ html.natal main>section{padding-top:34px!important}
  nav #tabs{background:linear-gradient(180deg,transparent 55%,rgba(22,23,27,.55)),linear-gradient(155deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.04) 40%,rgba(255,255,255,.06) 100%),rgba(22,23,27,.62)!important}
  html.light nav #tabs{background:linear-gradient(180deg,transparent 55%,rgba(246,245,241,.6)),linear-gradient(155deg,rgba(255,255,255,.75),rgba(255,255,255,.5) 45%,rgba(255,255,255,.62)),rgba(246,245,241,.55)!important}
 }
+
+/* simulador repaginado */
+.simseg{display:flex;margin:0 0 14px}.simseg button{flex:1;padding:10px 8px}
+.fqbt{margin:0 0 12px}
+.fql{display:grid;gap:8px}
+.fqc{border:1px solid var(--line);border-radius:14px;background:var(--s2);animation:qIn .35s ease both;animation-delay:calc(min(var(--i),10)*35ms);overflow:hidden}
+.fqc summary{list-style:none;display:flex;flex-direction:column;gap:6px;padding:14px 16px;cursor:pointer;position:relative;padding-right:40px}
+.fqc summary::-webkit-details-marker{display:none}
+.fqc summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--mut);transition:transform .25s}
+.fqc[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.fqc summary .simav{align-self:flex-start}
+.fqc summary b{font-size:15.5px;line-height:1.4}
+.fqb{display:grid;gap:8px;padding:0 14px 14px}
+.fqr{border-radius:10px;padding:10px 12px;border:1px solid}
+.fqr small,.fqideal small,.fqtip small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.02em;margin-bottom:3px}
+.fqr p{margin:0;font-size:14px;line-height:1.45}
+.fqr.ok{border-color:rgba(62,207,122,.5);background:rgba(62,207,122,.08)}.fqr.ok small{color:#3ecf7a}
+.fqr.no{border-color:rgba(229,72,77,.5);background:rgba(229,72,77,.08)}.fqr.no small{color:#ff6b6f}
+.fqr.tip,.fqtip{border-color:rgba(242,179,61,.5);background:rgba(242,179,61,.08)}.fqr.tip small,.fqtip small{color:var(--y)}
+.fqideal{margin-top:10px;padding:10px 12px;border-radius:10px;border:1px dashed rgba(62,207,122,.6);background:rgba(62,207,122,.07)}
+.fqideal small{color:#3ecf7a}.fqideal p,.fqtip p{margin:0!important;font-size:14px;color:var(--tx)!important}
+.fqtip{margin-top:8px;padding:10px 12px;border-radius:10px;border:1px solid}
+html.light .fqr.ok small,html.light .fqideal small{color:#17834c}html.light .fqr.no small{color:#bd2f35}
+html.light .fqr.ok{background:#eef8f2}html.light .fqr.no{background:#fdf0f0}html.light .fqr.tip,html.light .fqtip{background:#fbf3df}
+html.light .fqc{background:#fff}
+#fqf{margin-bottom:10px}
+@media(max-width:760px){#fqf{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -16px 10px!important;padding:0 16px 2px!important}#fqf button{flex:none;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -2108,9 +2135,54 @@ function qr(){
   if(LVL===3){let t=25;const Tk=()=>{const s=$("#qts"),bar=$("#qtb");if(!s)return clearInterval(window.__qt);s.textContent=t+" s";bar.style.width=(t/25*100)+"%";bar.classList.toggle("low",t<=8);if(t--<=0){clearInterval(window.__qt);answer(-1)}};Tk();window.__qt=setInterval(Tk,1000)}
 }
 function countUpFrom(el,a,b){const t0=performance.now(),D=500;const f=t=>{const k=Math.min(1,(t-t0)/D);el.textContent=fp(a+(b-a)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+/* perguntas que os clientes fazem: estudar e treinar */
+const FAQ=[
+{c:"Preço",q:"Por que está mais caro que na internet?",b:"Pode ser versão importada, sem nota e sem garantia no Brasil. Aqui você leva com nota, garantia e já sai usando. Quer que eu compare com o link que você viu?",m:"Esse é o preço da tabela, não consigo mexer.",r:"Site da internet é tudo golpe.",d:"Nunca fale mal do concorrente. Mostre o que o cliente ganha comprando com você."},
+{c:"Preço",q:"Tem desconto à vista?",b:"No Pix eu vejo a melhor condição pra você. Só me confirma: é esse modelo mesmo? Aí eu já calculo.",m:"Tem sim, te dou 10% agora.",r:"Não tem desconto nenhum.",d:"Confirme a escolha antes de negociar. Desconto dado antes da decisão vira só pesquisa de preço."},
+{c:"Pagamento",q:"Dá pra parcelar sem cartão de crédito?",b:"Dá sim. Alguns modelos entram no parcelamento no boleto. Faço a simulação agora pra você ver a parcela.",m:"Acho que dá, mas não sei direito.",r:"Sem cartão não tem como.",d:"Saiba de cor quais aparelhos entram no boleto. Cliente sem cartão é venda que outra loja perde."},
+{c:"Bateria",q:"A bateria dura o dia todo?",b:"Me conta como você usa. Com WhatsApp, redes e vídeo, dura o dia. Se você usa muito GPS ou jogo, te mostro um com bateria maior.",m:"Tem 5.000 mAh.",r:"Dura dois dias, pode confiar.",d:"Número sozinho não convence. Traduza para o dia a dia do cliente e não prometa o que depende do uso."},
+{c:"Bateria",q:"Demora pra carregar?",b:"Depende dos watts. Esse tem carga rápida: meia hora na tomada já resolve boa parte do dia. Te mostro na ficha.",m:"É normal, igual os outros.",r:"Carrega em 5 minutos.",d:"Use os watts (W) da ficha e confira se o carregador vem na caixa antes de prometer."},
+{c:"Câmera",q:"A câmera é boa à noite?",b:"Vamos testar: tira uma foto ali no canto mais escuro da loja. Eu te mostro o modo noite e a estabilização.",m:"Tem 50 MP, é ótima.",r:"É igualzinha à do iPhone.",d:"Megapixel não é tudo. Deixe o cliente testar e fale de estabilização (OIS) e modo noite."},
+{c:"Ficha",q:"Eu preciso de 5G?",b:"Se onde você mora e trabalha já tem 5G e você quer ficar uns 3 anos com o celular, vale. Se não, um 4G bom te atende hoje.",m:"Todo mundo está comprando 5G.",r:"Sem 5G o celular fica velho amanhã.",d:"Seja honesto. Cliente que se sente enganado não volta e ainda conta para os outros."},
+{c:"Ficha",q:"128 GB é suficiente?",b:"Você guarda muita foto e vídeo? Se sim, 256 é mais tranquilo. Se usa mais WhatsApp e redes, 128 dá conta.",m:"É bastante, pode levar.",r:"128 enche em uma semana.",d:"Pergunte o uso antes. Upgrade de memória bem explicado é venda maior sem empurrar."},
+{c:"Ficha",q:"Esse celular trava?",b:"Pra WhatsApp, redes e vídeo ele roda liso. Se você joga pesado, te mostro um com processador e memória mais fortes.",m:"Não trava não.",r:"Nunca, nenhum celular trava hoje.",d:"Travar depende do uso. Pergunte o que a pessoa faz e indique pela memória e pelo processador."},
+{c:"Marca",q:"Nunca ouvi falar dessa marca. É boa?",b:"É uma marca grande, vendida no mundo todo, com garantia no Brasil. Quer ver lado a lado com o seu atual?",m:"É chinesa, mas é boa.",r:"É melhor que qualquer outra.",d:"Use fatos e a garantia. Comparar lado a lado vale mais que opinião."},
+{c:"Marca",q:"Esse ou um iPhone?",b:"Depende do que pesa pra você: preço, câmera ou bateria? Me fala que eu te mostro onde cada um ganha.",m:"Esse aqui é melhor.",r:"iPhone é só marca, não vale o preço.",d:"Não ataque a marca que o cliente admira. Mostre o custo-benefício pelo critério dele."},
+{c:"Garantia",q:"E se der defeito?",b:"Tem garantia de fábrica no Brasil com a nota fiscal. Se acontecer, você traz aqui e a gente te orienta na assistência.",m:"Aí é com a fabricante.",r:"Esse não dá defeito.",d:"Nunca prometa que nada vai acontecer. Prometa o caminho para resolver."},
+{c:"Garantia",q:"É à prova d'água?",b:"Ele tem certificação contra água: aguenta chuva e respingo. Mergulhar não é recomendado, e a garantia não cobre dano por líquido.",m:"É sim.",r:"Pode levar pra piscina sem medo.",d:"Certificação de resistência não é licença para mergulho. Prometer demais vira troca e reclamação."},
+{c:"Acessórios",q:"Preciso mesmo de película e capinha?",b:"Recomendo: a tela é a peça mais cara do celular. Já coloco aqui pra você sair protegido.",m:"Se você quiser.",r:"Não precisa não.",d:"Acessório não é empurrar, é proteger a compra. Explique quanto custa trocar uma tela."},
+{c:"Fechamento",q:"Vou pensar e depois eu volto.",b:"Claro. Só pra te ajudar a decidir: ficou dúvida no preço ou no aparelho?",m:"Se levar hoje te dou uma capinha.",r:"Tá bom, volta quando quiser.",d:"Descubra a objeção real antes de oferecer qualquer coisa. Cliente que sai para pensar quase nunca volta."},
+{c:"Fechamento",q:"Meu celular atual ainda funciona. Vale trocar?",b:"Vale se ele já te atrapalha: bateria fraca, falta de espaço ou lentidão. O que mais te incomoda nele hoje?",m:"Vale sim, esse é bem melhor.",r:"Seu celular já está velho, tem que trocar.",d:"Faça o cliente falar da dor dele. Quem percebe o problema compra sem sentir que foi empurrado."}
+];
+let FQF="Todas",FQS=[],FQI=0,FQP=0;
+function faqLista(){const cats=["Todas",...new Set(FAQ.map(f=>f.c))];const L=FAQ.filter(f=>FQF==="Todas"||f.c===FQF);
+  $("#simz").innerHTML=`${simTabs("faq")}<p class="lead" style="margin:0 0 10px">As perguntas que mais aparecem no balcão. Toque para ver o que responder, o que evitar e a dica.</p>
+  <div class="filt" id="fqf">${cats.map(c=>`<button class="${c===FQF?"on":""}" onclick="FQF='${c}';faqLista()">${c}</button>`).join("")}</div>
+  <button class="btn fqbt" onclick="faqTreino()">Treinar ${Math.min(8,L.length)} pergunta${L.length>1?"s":""}${L.length>8?" sorteadas":""}</button>
+  <div class="fql">${L.map((f,i)=>`<details class="fqc" style="--i:${i}"><summary><span class="simav">${f.c}</span><b>“${f.q}”</b></summary>
+   <div class="fqb"><div class="fqr ok"><small>Responda assim</small><p>${f.b}</p></div><div class="fqr no"><small>Evite dizer</small><p>“${f.r}”</p></div><div class="fqr tip"><small>Dica</small><p>${f.d}</p></div></div></details>`).join("")}</div>`}
+function faqTreino(){FQS=shuf(FAQ.filter(f=>FQF==="Todas"||f.c===FQF)).slice(0,8);FQI=0;FQP=0;faqTela()}
+function faqTela(){clearInterval(window.__sa);
+  if(FQI>=FQS.length){const tot=FQS.length*2,v=FQP>=tot*.85?["Mandou bem","Você já responde como vendedor experiente."]:FQP>=tot*.6?["Bom caminho","Releia as dicas das perguntas em que errou."]:["Vale estudar mais","Leia a lista de perguntas e treine de novo."];
+    $("#simz").innerHTML=`${simTabs("faq")}<div class="simres"><small>Perguntas dos clientes</small><b class="simn">${FQP}/${tot}</b><h3>${v[0]}</h3><p>${v[1]}</p><div class="modes"><button class="btn" onclick="faqTreino()">Treinar de novo</button><button class="btn ghost" onclick="faqLista()">Estudar a lista</button></div></div>`;if(FQP===tot)confete();return}
+  const f=FQS[FQI],ops=shuf([[f.b,2],[f.m,1],[f.r,0]]);
+  $("#simz").innerHTML=`${simTabs("faq")}<div class="simtop"><button class="lnk" onclick="faqLista()">‹ Lista</button><small>${FQI+1} / ${FQS.length}</small></div><div class="prog"><i style="width:${FQI/FQS.length*100}%"></i></div>
+  <div class="simbal" style="margin-top:14px"><span class="simav">Cliente</span><p>“${f.q}”</p></div><small class="simq">O que você responde?</small>
+  ${ops.map((o,k)=>`<button class="opt simo" data-k="${k}" style="--i:${k}"><span class="ol">${"ABC"[k]}</span><span>${o[0]}</span></button>`).join("")}<div id="simex"></div>`;
+  document.querySelectorAll("#simz .simo").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,pt=ops[k][1];FQP+=pt;
+    document.querySelectorAll("#simz .simo").forEach((e,j)=>{e.disabled=true;const v=ops[j][1];e.classList.add(v===2?"ok":j===k?(v===1?"meh":"no"):"off")});
+    if(navigator.vibrate)navigator.vibrate(pt===2?25:[40,40]);
+    const txt=pt===2?f.d:f.b+" "+f.d,AS=Math.min(9,tempoLeitura(txt,pt===2)+(pt<2?2:0));
+    $("#simex").innerHTML=`<div class="qfb ${pt===2?"ok":pt===1?"meh":"no"}"><div class="qfbh"><b>${pt===2?"Ótima resposta":pt===1?"Dá para melhorar":"Essa resposta atrapalha a venda"}</b><span class="qgan">+${pt}</span></div>
+      ${pt<2?`<div class="fqideal"><small>Resposta ideal</small><p>${f.b}</p></div>`:""}<div class="fqtip"><small>💡 Conselho</small><p>${f.d}</p></div></div>
+      <button class="btn qnx" id="simnx" style="--auto:${AS}s"><span>${FQI+1<FQS.length?"Próxima":"Ver resultado"}</span><small id="simnxs">${AS}</small></button>`;
+    const go=()=>{clearInterval(window.__sa);if(!$("#simnx"))return;FQI++;faqTela();$("#quiz").scrollIntoView({behavior:"smooth",block:"start"})};$("#simnx").onclick=go;
+    let r=AS;window.__sa=setInterval(()=>{const e=$("#simnxs");if(!e){clearInterval(window.__sa);return}r--;if(r<=0)go();else e.textContent=r},1000)})}
+function simTabs(a){return `<div class="qseg simseg"><button class="${a==="sit"?"on":""}" onclick="simLista()">Situações de atendimento</button><button class="${a==="faq"?"on":""}" onclick="faqLista()">Perguntas dos clientes</button></div>`}
+
 /* simulador de atendimento */
 const SIM=[
-{id:"preco",t:"Vi mais barato na internet",p:"Cliente com o celular na mão, mostrando o preço de um site.",passos:[
+{id:"preco",dica:"Mostre valor antes de falar em desconto e descubra o que trava a compra.",t:"Vi mais barato na internet",p:"Cliente com o celular na mão, mostrando o preço de um site.",passos:[
  {c:"Esse aqui no site tá R$ 200 mais barato.",o:[
   ["Entendo. Me mostra o site? Muita vez é versão importada, sem garantia no Brasil. Aqui é loja oficial: nota, garantia e você sai usando hoje.",2,"Você não brigou com o preço: mostrou o que ele ganha comprando aqui."],
   ["Deixa eu ver se consigo um desconto pra você.",1,"Desconto logo de cara ensina o cliente a pedir sempre. Primeiro mostre o valor, depois negocie se precisar."],
@@ -2123,7 +2195,7 @@ const SIM=[
   ["Claro. Só pra eu te ajudar: o que falta pra levar hoje, o preço ou alguma dúvida do aparelho?",2,"Descobriu a objeção real. Sem saber o que trava, não tem como resolver."],
   ["Se levar hoje te dou uma capinha.",1,"Pode funcionar, mas você ainda não sabe o que está travando."],
   ["Tá bom, volta quando quiser.",0,"Cliente que sai para pensar quase nunca volta."]]}]},
-{id:"motorista",t:"Motorista de aplicativo",p:"Ele trabalha 10 horas por dia com GPS e app de corrida ligados.",passos:[
+{id:"motorista",dica:"Pergunte o uso antes de indicar e ligue a ficha ao dia a dia: bateria em mAh, carga em W.",t:"Motorista de aplicativo",p:"Ele trabalha 10 horas por dia com GPS e app de corrida ligados.",passos:[
  {c:"Meu celular não aguenta o turno. Preciso de um que dure.",o:[
   ["Você roda quantas horas e usa carregador no carro?",2,"Antes de indicar, entendeu o uso. Agora dá para escolher bateria e carga certas."],
   ["Esse aqui tem a maior bateria da loja.",1,"Pode até servir, mas você indicou sem perguntar nada."],
@@ -2136,7 +2208,7 @@ const SIM=[
   ["Esse tem certificação de resistência, e eu já coloco uma capinha e película pra proteger.",2,"Respondeu e já ofereceu acessório que faz sentido."],
   ["Celular nenhum aguenta queda.",0,"Resposta que desanima a compra."],
   ["Aí é com a garantia.",0,"Garantia não cobre queda. Promessa errada vira problema depois."]]}]},
-{id:"presente",t:"Presente para o filho",p:"Mãe com orçamento curto. O filho tem 13 anos e joga Free Fire.",passos:[
+{id:"presente",dica:"Uso e orçamento definem a indicação. Explique o porquê com palavras simples.",t:"Presente para o filho",p:"Mãe com orçamento curto. O filho tem 13 anos e joga Free Fire.",passos:[
  {c:"Quero um celular pro meu filho, mas não posso gastar muito.",o:[
   ["Ele usa mais pra quê? Jogo, vídeo, escola? E até quanto você pensa em gastar?",2,"Uso e orçamento definem a indicação. Sem isso é chute."],
   ["Esse é o mais barato da loja.",1,"Respeitou o orçamento, mas pode não rodar o jogo dele."],
@@ -2149,7 +2221,7 @@ const SIM=[
   ["Vale levar película e capinha, e se quiser tem seguro. Pra criança costuma compensar.",2,"Ofereceu proteção de forma natural, sem forçar."],
   ["Aí vai ter que comprar outro.",0,"Assusta e não ajuda."],
   ["Criança quebra mesmo.",0,"Verdade, mas não resolve nada para ela."]]}]},
-{id:"idoso",t:"Cliente que quer algo simples",p:"Senhor de 70 anos. Usa WhatsApp e liga para a família.",passos:[
+{id:"idoso",dica:"Fale sem termos técnicos e ofereça ajuda prática: configurar o celular encanta.",t:"Cliente que quer algo simples",p:"Senhor de 70 anos. Usa WhatsApp e liga para a família.",passos:[
  {c:"Quero um celular simples. Não entendo dessas coisas.",o:[
   ["Fica tranquilo. O senhor usa mais o WhatsApp e ligação? Vê bem as letras pequenas?",2,"Falou na língua dele e perguntou o que importa: uso e visão."],
   ["Esse tem 8 núcleos e 120 Hz.",0,"Termo técnico afasta quem disse que não entende."],
@@ -2162,7 +2234,7 @@ const SIM=[
   ["Posso passar o WhatsApp e os contatos agora, aí o senhor já sai usando.",2,"Ele sai satisfeito e lembra da loja."],
   ["Então pede pro seu neto.",0,"Perdeu a chance de encantar o cliente."],
   ["Configurar não é com a gente.",0,"Atendimento frio. Cliente idoso valoriza muito a ajuda."]]}]},
-{id:"outramarca",t:"Cliente fiel a outra marca",p:"Ela chegou pedindo a marca que sempre usou.",passos:[
+{id:"outramarca",dica:"Respeite a marca do cliente, compare lado a lado e tire o medo da assistência.",t:"Cliente fiel a outra marca",p:"Ela chegou pedindo a marca que sempre usou.",passos:[
  {c:"Eu só uso a marca X. Não conheço essa.",o:[
   ["Faz sentido, quem gosta não quer arriscar. O que você mais gosta no seu atual?",2,"Respeitou a escolha e descobriu o que ela valoriza."],
   ["Essa marca é muito melhor que a X.",0,"Atacar a marca dela soa como ataque a ela."],
@@ -2175,7 +2247,7 @@ const SIM=[
   ["Aqui é loja oficial: nota fiscal e garantia no Brasil. Se precisar, você traz aqui e a gente encaminha.",2,"Tirou o medo principal de quem troca de marca."],
   ["Nunca dá problema.",0,"Promessa que ninguém pode cumprir."],
   ["Aí liga no SAC.",1,"Ajuda pouco. Ela quer saber que tem a loja do lado dela."]]}]},
-{id:"posvenda",t:"Cliente reclamando",p:"Comprou há 10 dias e voltou chateado: a bateria acaba rápido.",passos:[
+{id:"posvenda",dica:"Acalme primeiro, resolva na frente do cliente e deixe um caminho claro se não resolver.",t:"Cliente reclamando",p:"Comprou há 10 dias e voltou chateado: a bateria acaba rápido.",passos:[
  {c:"Esse celular que vocês me venderam é ruim. Bateria não dura nada.",o:[
   ["Poxa, entendo a chateação. Deixa eu olhar com você o que está gastando mais bateria.",2,"Acalmou primeiro e mostrou que vai resolver."],
   ["Não fui eu que te vendi.",0,"Para o cliente, a loja é uma só."],
@@ -2191,12 +2263,12 @@ const SIM=[
 ];
 let SIMI=null,SIMP=0,SIMS=0;
 function simLista(){const R=ls("iopiSim")||{};
-  $("#simz").innerHTML=`<p class="lead" style="margin:0 0 14px">Escolha uma situação. Você responde como faria no balcão e vê o que funciona melhor.</p><div class="simg">${SIM.map((s,i)=>`<button class="simc" onclick="simIni(${i})" style="--i:${i}"><b>${s.t}</b><span>${s.p}</span><small>${R[s.id]!=null?`Sua melhor nota: <strong>${R[s.id]}/6</strong>`:"Ainda não fez"}</small></button>`).join("")}</div>`}
+  $("#simz").innerHTML=`${simTabs("sit")}<p class="lead" style="margin:0 0 14px">Escolha uma situação. Você responde como faria no balcão e vê o que funciona melhor.</p><div class="simg">${SIM.map((s,i)=>`<button class="simc" onclick="simIni(${i})" style="--i:${i}"><b>${s.t}</b><span>${s.p}</span><small>${R[s.id]!=null?`Sua melhor nota: <strong>${R[s.id]}/6</strong>`:"Ainda não fez"}</small></button>`).join("")}</div>`}
 function simIni(i){SIMI=i;SIMP=0;SIMS=0;simTela()}
 function simTela(){const s=SIM[SIMI];
   if(SIMP>=s.passos.length){const R=ls("iopiSim")||{};const best=Math.max(SIMS,R[s.id]||0);R[s.id]=best;ls("iopiSim",R);
     const v=SIMS>=6?["Atendimento nota 10","Você conduziu a conversa do jeito certo do começo ao fim."]:SIMS>=4?["Bom atendimento","Quase lá. Releia as respostas que ficaram em amarelo."]:["Dá para melhorar","Refaça a situação e escolha as respostas que perguntam e explicam."];
-    $("#simz").innerHTML=`<div class="simres"><small>${s.t}</small><b class="simn">${SIMS}/6</b><h3>${v[0]}</h3><p>${v[1]}</p><div class="modes"><button class="btn" onclick="simIni(${SIMI})">Fazer de novo</button><button class="btn ghost" onclick="simLista()">Outras situações</button></div></div>`;if(SIMS>=6)confete();return}
+    $("#simz").innerHTML=`<div class="simres"><small>${s.t}</small><b class="simn">${SIMS}/6</b><h3>${v[0]}</h3><p>${v[1]}</p><div class="fqtip" style="text-align:left;margin-top:12px"><small>💡 Para lembrar nesta situação</small><p>${s.dica}</p></div><div class="modes"><button class="btn" onclick="simIni(${SIMI})">Fazer de novo</button><button class="btn ghost" onclick="simLista()">Outras situações</button></div></div>`;if(SIMS>=6)confete();return}
   const st=s.passos[SIMP];const ops=shuf(st.o.map((o,j)=>({o,j})));
   $("#simz").innerHTML=`<div class="simtop"><button class="lnk" onclick="simLista()">‹ Situações</button><small>${SIMP+1} / ${s.passos.length}</small></div><div class="prog"><i style="width:${SIMP/s.passos.length*100}%"></i></div>
   <p class="simctx">${s.p}</p><div class="simbal"><span class="simav">Cliente</span><p>“${st.c}”</p></div><small class="simq">O que você responde?</small>
@@ -2204,11 +2276,11 @@ function simTela(){const s=SIM[SIMI];
   document.querySelectorAll("#simz .simo").forEach(b=>b.onclick=()=>{const x=ops[+b.dataset.k];const pt=x.o[1];SIMS+=pt;
     document.querySelectorAll("#simz .simo").forEach((e,k)=>{e.disabled=true;const v=ops[k].o[1];e.classList.add(v===2?"ok":k===+b.dataset.k?(v===1?"meh":"no"):"off")});
     if(navigator.vibrate)navigator.vibrate(pt===2?25:[40,40]);
-    const AS=tempoLeitura(x.o[2],pt===2);
-    $("#simex").innerHTML=`<div class="qfb ${pt===2?"ok":pt===1?"meh":"no"}"><div class="qfbh"><b>${pt===2?"Melhor resposta":pt===1?"Funciona, mas dá para melhorar":"Essa resposta atrapalha"}</b><span class="qgan">+${pt}</span></div><p>${x.o[2]}</p></div><button class="btn qnx" id="simnx" style="--auto:${AS}s"><span>${SIMP+1<s.passos.length?"Continuar":"Ver resultado"}</span><small id="simnxs">${AS}</small></button>`;
+    const AS=Math.min(9,tempoLeitura(x.o[2],pt===2)+(pt<2?3:0));
+    $("#simex").innerHTML=`<div class="qfb ${pt===2?"ok":pt===1?"meh":"no"}"><div class="qfbh"><b>${pt===2?"Melhor resposta":pt===1?"Funciona, mas dá para melhorar":"Essa resposta atrapalha"}</b><span class="qgan">+${pt}</span></div><p>${x.o[2]}</p>${pt<2?`<div class="fqideal"><small>Resposta ideal</small><p>${st.o.find(o=>o[1]===2)[0]}</p></div><div class="fqtip"><small>💡 Conselho</small><p>${s.dica}</p></div>`:""}</div><button class="btn qnx" id="simnx" style="--auto:${AS}s"><span>${SIMP+1<s.passos.length?"Continuar":"Ver resultado"}</span><small id="simnxs">${AS}</small></button>`;
     const go=()=>{clearInterval(window.__sa);if(!$("#simnx"))return;SIMP++;simTela();$("#quiz").scrollIntoView({behavior:"smooth",block:"start"})};$("#simnx").onclick=go;
     let r=AS;clearInterval(window.__sa);window.__sa=setInterval(()=>{const e=$("#simnxs");if(!e){clearInterval(window.__sa);return}r--;if(r<=0)go();else e.textContent=r},1000)})}
-function quizModo(m){document.querySelectorAll("#qmodo button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));$("#qz").hidden=m!=="quiz";$("#simz").hidden=m!=="sim";$("#quiz .lojasel").hidden=m!=="quiz";$("#qlead").textContent=m==="quiz"?"Acerto e velocidade viram pontos. Bata o recorde de quem está na frente.":"Treine as conversas mais comuns do balcão, sem nota no ranking.";if(m==="sim"&&!$("#simz").innerHTML)simLista()}
+function quizModo(m){document.querySelectorAll("#qmodo button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));$("#qz").hidden=m!=="quiz";$("#simz").hidden=m!=="sim";$("#quiz .lojasel").hidden=m!=="quiz";$("#qlead").textContent=m==="quiz"?"Acerto e velocidade viram pontos. Bata o recorde de quem está na frente.":"Treine conversas do balcão e estude as perguntas que os clientes mais fazem. Não conta no ranking.";if(m==="sim"&&!$("#simz").innerHTML)simLista()}
 
 /* certificado Expert */
 function certDados(){const R=ls("iopiRec")||{},me=R[nk()]||{};return{me,nome:QNAME,loja:QLOJA,titulo:RK()[2],data:me.expertEm?new Date(me.expertEm):new Date(),acertos:me.acertos||0,jogos:me.jogos||0,notas:[1,2,3].map(l=>me[l]?me[l].best:0),pontos:[1,2,3].reduce((a,l)=>a+((me.p&&me.p[l])||0),0)}}
