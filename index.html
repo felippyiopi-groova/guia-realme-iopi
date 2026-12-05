@@ -414,6 +414,7 @@ nav button.on,#tabs button.on{background:var(--y)!important;border-color:var(--y
 .hnum div{background:var(--s2)!important;border:1px solid var(--line)}
 .hnum b{color:var(--tx)!important}
 .gwp{background:var(--s2)!important;border-radius:10px!important}
+.rtag{display:inline-block;padding:1px 7px;border-radius:99px;font-size:.92em;border:1px solid var(--line,rgba(127,127,127,.35))}.rtag.gw1{border-color:var(--y);color:var(--y)}
 .gwi{width:34px;height:34px;fill:none;stroke:var(--y);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .gw em{background:none!important;color:var(--y)!important;padding:0!important;font-size:15px!important}
 .hloja{background:var(--s1)!important;border-left:3px solid var(--y)!important}
@@ -1699,10 +1700,38 @@ honor:{titulo:"HONOR",sub:"Desde 2013 · Shenzhen, China",intro:"Nasceu como mar
  dica:"Se o cliente perguntar se HONOR é Huawei: “Era. Desde 2020 é uma empresa separada e o celular vem com os apps do Google.”",
  src:"tecnoblog.net · olhardigital.com.br · canaltech.com.br"}
 };
+
+/* recordes das outras marcas (g:1 = Guinness; g:0 = recorde de vendas) */
+const REC={
+xiaomi:[
+ {g:1,ano:"2015",ap:"Xiaomi (Mi.com)",t:"Mais celulares vendidos numa loja online em 24 horas",n:"2,11 milhões",d:"China, 8/04/2015. Venda relâmpago do aniversário de 5 anos da marca. O número foi auditado pela PwC antes do Guinness confirmar.",f:"guinnessworldrecords.com"},
+ {g:1,ano:"2018",ap:"Xiaomi Índia",t:"Mais lojas abertas ao mesmo tempo",n:"500 lojas",d:"Índia, 29/10/2018. A Xiaomi abriu 500 lojas no mesmo dia, a maioria em cidades pequenas.",f:"gsmarena.com · androidauthority.com"},
+ {g:1,ano:"2018",ap:"Xiaomi Mi Play",t:"Maior mosaico animado feito com celulares",n:"1.008 celulares",d:"China, dez/2018. Os aparelhos formaram uma árvore de Natal de 8 metros no lançamento do Mi Play.",f:"gizchina.com · brecorder.com"},
+ {g:0,ano:"2018",ap:"POCO F1",t:"Venda de lançamento mais rápida de um topo de linha na Flipkart",n:"₹200 crore em 5 min",d:"Índia, 2018. Na primeira venda, o F1 faturou mais de 200 crore de rúpias em menos de 5 minutos.",f:"gsmarena.com"},
+ {g:0,ano:"2021",ap:"POCO Índia",t:"Marca de celular que mais cresceu na Índia",n:"+865%",d:"Segundo trimestre de 2021, pelo levantamento da IDC. Foi o segundo trimestre seguido no topo.",f:"techradar.com · fonearena.com"}],
+motorola:[
+ {g:1,ano:"1973",ap:"Motorola",t:"Primeiro celular de mão",n:"3/04/1973",d:"Martin Cooper, da Motorola, fez a primeira ligação de um celular portátil. Ligou para o rival Joel Engel, chefe de pesquisa da Bell Labs.",f:"guinnessworldrecords.com"},
+ {g:1,ano:"1983",ap:"DynaTAC 8000X",t:"Primeiro celular vendido ao público",n:"785 g",d:"Media 30 cm de altura e ganhou o apelido de “tijolão”. Era a versão de loja do protótipo de 1973.",f:"guinnessworldrecords.com"},
+ {g:1,ano:"2007",ap:"Motorola MOTO Z8",t:"SMS enviado do lugar mais alto da Terra",n:"8.848 m",d:"Cume do Everest, 21/05/2007. O alpinista Rod Baber mandou a mensagem com um Motorola, numa expedição patrocinada pela marca.",f:"guinnessworldrecords.com"},
+ {g:1,ano:"2007",ap:"Motorola",t:"Maior grupo de pessoas fantasiadas de celular",n:"275 pessoas",d:"San Juan, Porto Rico, 14/11/2007. Evento da Motorola com a operadora Open Mobile.",f:"guinnessworldrecords.com"},
+ {g:0,ano:"2004–2008",ap:"Razr V3",t:"Celular de flip mais vendido da história",n:"130 milhões",d:"Em quatro anos de venda, o Razr V3 passou de 130 milhões de unidades. Nenhum flip vendeu tanto.",f:"wikipedia · gsmarena.com"}],
+infinix:[
+ {g:1,ano:"2020",ap:"Infinix Hot 10",t:"Mais pessoas num revezamento de rap online",n:"51 rappers",d:"Rappers e fãs de vários países gravaram em sequência para lançar o Hot 10. Foram 1 hora e 11 minutos de rap.",f:"scotsman.com"},
+ {g:1,ano:"2025",ap:"Infinix Hot 60 Pro+",t:"Celular com tela curva 3D mais fino do mundo",n:"5,95 mm",d:"Anunciado no templo de Borobudur, Indonésia, em ago/2025. Um laboratório mediu 10 pontos a laser: 5,95 mm no ponto mais fino e 6,09 mm no mais grosso, que foi a medida oficial.",f:"fonearena.com · nairametrics.com"}],
+honor:[
+ {g:1,ano:"2016",ap:"HONOR 8",t:"Transmissão ao vivo de celular mais alta",n:"18,42 km",d:"Suécia, 5/09/2016. O aparelho subiu num balão perto do centro espacial de Esrange e transmitiu ao vivo lá de cima.",f:"honor.com"},
+ {g:1,ano:"2023",ap:"HONOR Magic5 Pro",t:"Câmera oficial de um recorde de enterrada",n:"3,2 m",d:"Londres. O Magic5 Pro filmou o atleta Piotr Grabowski batendo o recorde de enterrada mais alta passando a bola entre as pernas.",f:"honor.com"},
+ {g:1,ano:"2025",ap:"HONOR Magic V5",t:"Maior peso levantado por um dobrável pendurado",n:"104 kg",d:"Dubai, 1/08/2025. Uma geladeira de 84 kg e mais 20 kg de anilhas ficaram presos na dobradiça do aparelho.",f:"guinnessworldrecords.com"},
+ {g:1,ano:"2025",ap:"HONOR Magic8 Lite",t:"Queda mais alta de um smartphone",n:"6,13 m",d:"Dubai, set/2025. O celular caiu de mais de 6 metros e continuou inteiro. Em alguns países o mesmo aparelho se chama X9d.",f:"guinnessworldrecords.com · itweb.co.za"}]
+};
+const TROF=`<svg class="gwi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 01-8 0zM8 6H5v1a3 3 0 003 3M16 6h3v1a3 3 0 01-3 3M12 13v4M9 20h6M10 17h4"/></svg>`;
+function recMarca(k){const r=REC[k];if(!r)return "";const gw=r.filter(x=>x.g).length;return `
+  <h3 class="hh">Recordes${gw?" e Guinness":""}</h3>
+  <div class="gwg">${r.map(g=>`<div class="gw box"><div class="gwp">${TROF}</div><div><small>${g.ano} · ${g.ap} · <span class="rtag${g.g?" gw1":""}">${g.g?"Guinness":"Recorde de vendas"}</span></small><b>${g.t}</b><em>${g.n}</em><p>${g.d}</p><small class="src">Fonte: ${g.f}</small></div></div>`).join("")}</div>`}
 function histMarca(k){const h=HM[k];return `
   <div class="hhero box"><div><small>${h.sub}</small><h3>${h.titulo}</h3><p>${h.intro}</p></div>
    <div class="hnum">${h.num.map(n=>`<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join("")}</div></div>
-  <div class="box hdica"><b>Como usar no atendimento:</b> ${h.dica}</div>
+  <div class="box hdica"><b>Como usar no atendimento:</b> ${h.dica}</div>${recMarca(k)}
   <h3 class="hh">Linha do tempo</h3>
   <ol class="htl">${h.tl.map(t=>`<li><span>${t[0]}</span><div><b>${t[1]}</b><p>${t[2]}</p></div></li>`).join("")}</ol>
   <h3 class="hh">Curiosidades</h3>
