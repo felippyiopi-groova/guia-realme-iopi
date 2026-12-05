@@ -886,6 +886,16 @@ button:active,[onclick]:active{transform:scale(.96)}
 .instwarn{font-size:13px;padding:10px 12px;border-radius:10px;background:rgba(242,179,61,.1);border:1px solid rgba(242,179,61,.4)}
 .instios .btn{width:100%}
 .instf{margin:0 0 10px}
+
+/* banner instalar: layout corrigido */
+.instb{background:#1c1e22!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.instb{display:grid!important;grid-template-columns:44px 1fr auto;grid-template-areas:"ic tx x" "bt bt bt";align-items:center;gap:10px 12px!important;padding:14px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;line-height:1.35}
+.instb svg{grid-area:ic;width:44px!important;height:44px!important}
+.instb>div{grid-area:tx;flex:none!important}
+.instb>div b{font-size:15px!important;line-height:1.25!important;margin:0 0 2px}
+.instb>div span{display:block;font-size:13px!important;line-height:1.35!important}
+.instb .instx{grid-area:x;align-self:start;margin:-4px -4px 0 0}
+.instb #instok{grid-area:bt;width:100%;margin:0!important;padding:11px 14px!important;height:auto!important;min-height:0!important;line-height:1.2!important;white-space:nowrap;font-size:15px!important}
 </style>
 </head>
 <body>
