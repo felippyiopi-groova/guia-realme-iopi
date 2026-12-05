@@ -1444,8 +1444,8 @@ const QB=[
 ["Real Friday","Comprando na nossa loja oficial durante a Black Friday (23 a 29/11), quantos números da sorte o cliente ganha por celular?",["1","2","4","10"],2,"Loja oficial dobra (2) e o período acelerador soma +2: total de 4 por celular.",2],
 ["Real Friday","Até quando o cliente precisa cadastrar a nota e ligar o celular?",["Até 31/12/2026","Até 26/12/2026","Até 01/01/2027","Não tem prazo"],1,"Compra, cadastro e ativação vão até 26/12/2026. Sem ativar, perde o prêmio.",2],
 ["Real Friday","Qual é o limite de números da sorte por CPF?",["Sem limite","4","10","20"],2,"São no máximo 10 números da sorte por CPF na campanha toda.",2],
-["História","Em que data abriu a primeira loja realme do Brasil, no Plaza Shopping Carapicuíba?",["4/05/2018","21/12/2023","4/05/2024","1/01/2021"],1,"21 de dezembro de 2023. A 2ª, no Raposo Shopping, abriu em 4/05/2024.",3],
-["História","Onde foi aberta a primeira loja realme do Brasil?",["Raposo Shopping","Plaza Shopping Carapicuíba","Shopping Ibirapuera","Mauá Plaza Shopping"],1,"A 1ª loja do Brasil foi no Plaza Shopping Carapicuíba, em 21/12/2023. A 2ª foi no Raposo Shopping, a primeira flagship, em 4/05/2024.",1],
+["História","Em que data a XPANSE abriu sua primeira loja realme, no Plaza Shopping Carapicuíba?",["4/05/2018","21/12/2023","4/05/2024","1/01/2021"],1,"21 de dezembro de 2023. A 2ª, no Raposo Shopping, abriu em 4/05/2024.",3],
+["História","Onde a XPANSE abriu sua primeira loja realme?",["Raposo Shopping","Plaza Shopping Carapicuíba","Shopping Ibirapuera","Mauá Plaza Shopping"],1,"A 1ª loja realme da XPANSE foi no Plaza Shopping Carapicuíba, em 21/12/2023. A 2ª foi no Raposo Shopping, a primeira flagship, em 4/05/2024.",1],
 ["História","A loja do Raposo Shopping abriu em 4 de maio de 2024. Por que a data é especial?",["É o Dia do Celular","É o aniversário de fundação da realme","É o dia do 1º lançamento no Brasil","Foi só coincidência de agenda"],1,"A realme foi fundada em 4 de maio de 2018.",2],
 ["História","Em que ano a realme foi fundada?",["2010","2015","2018","2021"],2,"Em 4 de maio de 2018, em Shenzhen, na China.",1],
 ["História","Quem fundou a realme?",["Lei Jun","Sky Li, ex-vice-presidente da OPPO","Pete Lau","Ren Zhengfei"],1,"Sky Li (Li Bingzhong) saiu da OPPO para criar a realme.",1],
@@ -1591,8 +1591,8 @@ const HL=[
  ["ago 2021","100 milhões de celulares","Em só 37 meses. Foi a marca mais rápida da história a chegar a esse número (Strategy Analytics)."],
  ["mai 2022","Primeiro topo de linha no Brasil","Chega o realme GT 2 Pro, o primeiro celular premium da marca no país."],
  ["nov 2023","200 milhões","5ª marca mais rápida do mundo a chegar lá; só Apple, Samsung, vivo e Huawei foram mais rápidas (Counterpoint)."],
- ["21 dez 2023","1ª loja do Brasil: Plaza Shopping Carapicuíba","A primeira loja realme do Brasil foi aberta em 21 de dezembro de 2023 no Plaza Shopping Carapicuíba, na Grande São Paulo."],
- ["4 mai 2024","2ª loja do Brasil: Raposo Shopping","A segunda loja do Brasil foi a do Raposo Shopping, a primeira flagship da marca no Brasil. Inaugurou no mesmo dia do aniversário da realme: 4 de maio."],
+ ["21 dez 2023","1ª loja da XPANSE: Plaza Shopping Carapicuíba","A primeira loja realme da XPANSE foi aberta em 21 de dezembro de 2023 no Plaza Shopping Carapicuíba, na Grande São Paulo."],
+ ["4 mai 2024","2ª loja da XPANSE: Raposo Shopping","A segunda loja da XPANSE foi a do Raposo Shopping, a primeira flagship da marca no Brasil. Inaugurou no mesmo dia do aniversário da realme: 4 de maio."],
  ["2025","300 milhões de usuários","Em 7 anos de marca, segundo dados verificados pela Counterpoint."]
 ];
 const GW=[
@@ -1618,7 +1618,7 @@ function hist(){
   $("#hs").innerHTML=`
   <div class="hhero box"><div><small>Desde 2018 · Shenzhen, China</small><h3>realme · <span>真我</span></h3><p>Nasceu de dentro da OPPO e virou a marca que chegou mais rápido a 100 milhões de celulares na história.</p></div>
    <div class="hnum"><div><b>37</b><span>meses para 100 mi</span></div><div><b>5ª</b><span>mais rápida a 200 mi</span></div><div><b>300 mi</b><span>usuários em 7 anos</span></div></div></div>
-  <div class="box hloja"><small>Onde tudo começou no Brasil</small><b>1ª loja realme do Brasil: Plaza Shopping Carapicuíba</b><p>Inaugurada em 21 de dezembro de 2023, foi a primeira loja da realme no Brasil. Depois veio a 2ª, no Raposo Shopping, que é a primeira flagship do Brasil e foi inaugurada em 4 de maio de 2024, aniversário da marca. Boa história para contar ao cliente.</p><small class="src">Fonte: equipe IOPI (1ª loja) · canaltech.com.br (Raposo)</small></div>
+  <div class="box hloja"><small>Onde a nossa rede começou</small><b>1ª loja realme da XPANSE: Plaza Shopping Carapicuíba</b><p>Inaugurada em 21 de dezembro de 2023, foi a primeira loja realme da XPANSE. Depois veio a 2ª, no Raposo Shopping, que é a primeira flagship do Brasil e foi inaugurada em 4 de maio de 2024, aniversário da marca. Boa história para contar ao cliente.</p><small class="src">Fonte: equipe IOPI (1ª loja) · canaltech.com.br (Raposo)</small></div>
   <h3 class="hh">Recordes no Guinness</h3>
   <div class="gwg">${GW.map(g=>`<div class="gw box">${g.id?`<div class="gwp">${fp(g.id)}</div>`:`<div class="gwp"><svg class="gwi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 01-8 0zM8 6H5v1a3 3 0 003 3M16 6h3v1a3 3 0 01-3 3M12 13v4M9 20h6M10 17h4"/></svg></div>`}<div><small>${g.ano} · ${g.ap}</small><b>${g.t}</b><em>${g.n}</em><p>${g.d}</p><small class="src">Fonte: ${g.f}</small>${g.id?`<button class="btn ghost sm" onclick="openP('${g.id}')">Ver o ${g.ap.replace("realme ","")}</button>`:""}</div></div>`).join("")}</div>
   <div class="box hdica"><b>Como usar no atendimento:</b> “Esse é o GT 7, ele entrou no Guinness passando filme 24 horas sem parar.” Um recorde verdadeiro convence mais que qualquer número de ficha.</div>
@@ -1630,15 +1630,16 @@ function hist(){
 hist();
 /* histórias das outras marcas e da XPANSE */
 const HM={
-xpanse:{titulo:"XPANSE",sub:"Franqueadora oficial da realme no Brasil",intro:"A XPANSE é a empresa brasileira que abre e administra as lojas oficiais da realme e vende as franquias da marca no país. A Panda Place faz parte da XPANSE.",
- num:[["20","lojas oficiais planejadas em SP"],["400+","pessoas na fila da 1ª flagship"],["2024","começa a parceria com a realme"]],
- tl:[["2024","Parceria com a realme","A XPANSE fecha acordo com a realme para abrir 20 lojas oficiais em shoppings do estado de São Paulo."],
-  ["mai 2024","Primeira flagship: Raposo Shopping","A primeira loja oficial sob gestão da XPANSE abre no Raposo Shopping, com fila de mais de 400 pessoas no dia da inauguração."],
+xpanse:{titulo:"XPANSE",sub:"Franqueadora oficial da realme no Brasil",intro:"A XPANSE é a empresa brasileira que abre e administra as lojas oficiais da realme e vende as franquias da marca no país. A Panda Place, que vende celulares e outros produtos, também faz parte da XPANSE.",
+ num:[["20","lojas oficiais planejadas em SP"],["400+","pessoas na fila da 1ª flagship"],["2023","1ª loja realme da XPANSE"]],
+ tl:[["21 dez 2023","1ª loja: Plaza Shopping Carapicuíba","A primeira loja realme da XPANSE abre no Plaza Shopping Carapicuíba, na Grande São Paulo."],
+  ["4 mai 2024","1ª flagship: Raposo Shopping","A segunda loja da XPANSE é a primeira flagship, aberta no aniversário da realme, com fila de mais de 400 pessoas na inauguração."],
+  ["2024","Meta de 20 lojas","A XPANSE e a realme anunciam o plano de abrir 20 lojas oficiais em shoppings do estado de São Paulo."],
   ["2025","Franquias realme","A XPANSE passa a oferecer franquias da realme, em quiosque ou loja, para quem quer abrir uma unidade oficial."],
   ["hoje","Loja física + digital","A estratégia que a empresa chama de “figital” junta loja física e venda online, com treinamento da equipe para atender bem."]],
  cur:[["Franqueadora oficial","Quem quer abrir uma loja realme oficial no Brasil fala com a XPANSE."],
   ["Quiosque ou loja","A franquia pode ser um quiosque em shopping ou galeria, ou uma loja de rua ou de shopping."],
-  ["Panda Place","A Panda Place é uma das empresas que fazem parte da XPANSE."],
+  ["Panda Place","A Panda Place também é da XPANSE e vende celulares, entre outros produtos."],
   ["Para o cliente","Loja oficial quer dizer produto original, nota fiscal e garantia da marca no Brasil."]],
  dica:"“Aqui é loja oficial da realme. O aparelho é original, com nota e garantia no Brasil.” Isso tira a dúvida de quem compara com site de importado.",
  src:"xpanse.com.br · dcomercio.com.br · equipe IOPI"},
