@@ -1279,6 +1279,92 @@ html.light .updb{background:linear-gradient(155deg,#fff,rgba(255,255,255,.8)),rg
 .updb .btn{grid-area:b;width:100%;height:auto!important;min-height:0!important;line-height:1.2!important;padding:11px 14px!important;font-size:15px!important}
 @media(min-width:761px){.updb{grid-template-columns:auto 1fr auto auto;grid-template-areas:"i t b x"}.updb .btn{width:auto}}
 @media(max-width:420px){header h1{font-size:15px!important;letter-spacing:-.01em!important}header .wrap{padding-right:100px!important}.rbtn{right:56px!important}}
+/* desktop: abas na gaveta lateral, igual ao celular */
+@media(min-width:761px){
+nav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#141518!important;transform:none!important;filter:none!important}
+body.menu-on nav{z-index:301!important}
+nav .gwrap{display:flex!important;align-items:center;gap:8px;padding-top:8px!important;padding-bottom:8px!important}
+nav .gsearch{flex:1;height:40px!important;max-width:none}
+nav .gsearch kbd{display:none}
+.mbtn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:42px;height:40px;border-radius:12px;background:var(--s2);border:1px solid var(--line);color:var(--tx);cursor:pointer;position:relative}
+.mbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.mbtn:active{transform:scale(.95)}
+nav #tabs{position:fixed!important;top:0;bottom:0;left:0;z-index:300;width:min(82vw,310px);max-width:none!important;margin:0!important;display:flex!important;flex-direction:column!important;gap:6px!important;padding:max(16px,env(safe-area-inset-top)) 14px 20px!important;background:#141518!important;border-right:1px solid var(--line);box-shadow:20px 0 60px rgba(0,0,0,.5);transform:translateX(-105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);overflow-y:auto!important;visibility:hidden}
+body.menu-on nav #tabs{transform:none;visibility:visible}
+nav #tabs .mhead{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 12px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+nav #tabs .mhead svg{height:34px;width:auto}
+.mx{background:none;border:0;color:var(--mut);font-size:28px;line-height:1;padding:4px 8px;cursor:pointer}
+nav #tabs button[data-t]{flex-direction:row!important;justify-content:flex-start!important;gap:12px!important;width:100%;padding:13px 14px!important;font-size:16px!important;border-radius:12px!important;grid-column:auto!important;white-space:nowrap}
+nav #tabs button[data-t] svg{width:20px!important;height:20px!important}
+nav #tabs button[data-t] .ts{display:none!important}
+nav #tabs button[data-t] .tl{display:inline!important}
+.mov{display:block;position:fixed;inset:0;z-index:299;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+body.menu-on .mov{opacity:1;pointer-events:auto}
+body.menu-on{overflow:hidden}
+nav .mbtn svg{width:22px!important;height:22px!important;min-width:22px}
+nav #tabs .mhead svg{height:36px!important;width:120px!important;flex:none}
+nav #tabs .mhead .mx{width:40px!important;height:40px!important;padding:0!important;border:0!important;background:var(--s2)!important;border-radius:10px!important;font-size:24px!important;display:grid!important;place-items:center;color:var(--mut)!important;box-shadow:none!important}
+html.light nav{background:#f6f5f1!important}
+html.light nav #tabs{background:#ffffff!important;box-shadow:20px 0 60px rgba(0,0,0,.18)}
+html.light .mov{background:rgba(20,20,24,.35)}
+nav #tabs{top:max(10px,env(safe-area-inset-top))!important;bottom:10px!important;left:10px!important;width:min(80vw,300px)!important;border-radius:28px!important;
+  background:linear-gradient(155deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 38%,rgba(255,255,255,.08) 100%)!important;
+  -webkit-backdrop-filter:blur(26px) saturate(185%) brightness(1.05)!important;backdrop-filter:blur(26px) saturate(185%) brightness(1.05)!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 1px 0 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.45),0 0 0 .5px rgba(0,0,0,.4)!important;
+  transform:translateX(calc(-100% - 24px)) scale(.96)!important;transform-origin:left center;opacity:.6;
+  transition:transform .55s cubic-bezier(.22,1.25,.36,1),opacity .3s ease!important;isolation:isolate;overflow:hidden auto!important}
+body.menu-on nav #tabs{transform:none!important;opacity:1}
+nav #tabs::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(240px 180px at var(--gx,30%) var(--gy,12%),rgba(255,255,255,.22),transparent 70%),
+   linear-gradient(115deg,transparent 30%,rgba(255,255,255,.07) 45%,transparent 60%);transition:background .2s}
+nav #tabs::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1.5px;
+  background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.05) 35%,rgba(255,255,255,.02) 65%,rgba(242,179,61,.35));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+nav #tabs .mhead{border-bottom-color:rgba(255,255,255,.12)!important}
+nav #tabs .mhead .mx{background:rgba(255,255,255,.1)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)!important;color:var(--tx)!important}
+nav #tabs button[data-t]{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.12)!important;color:rgba(246,245,242,.92)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14)!important;border-radius:18px!important;transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .2s,border-color .2s!important;
+  opacity:0;transform:translateX(-14px)}
+body.menu-on nav #tabs button[data-t]{opacity:1;transform:none;transition:opacity .35s ease,transform .5s cubic-bezier(.22,1.3,.36,1),background .2s!important}
+body.menu-on nav #tabs button[data-t]:nth-of-type(1){transition-delay:.04s!important}
+body.menu-on nav #tabs button[data-t]:nth-of-type(2){transition-delay:.07s!important}
+body.menu-on nav #tabs button[data-t]:nth-of-type(3){transition-delay:.10s!important}
+body.menu-on nav #tabs button[data-t]:nth-of-type(4){transition-delay:.13s!important}
+body.menu-on nav #tabs button[data-t]:nth-of-type(5){transition-delay:.16s!important}
+body.menu-on nav #tabs button[data-t]:nth-of-type(6){transition-delay:.19s!important}
+body.menu-on nav #tabs button[data-t]:nth-of-type(7){transition-delay:.22s!important}
+nav #tabs button[data-t]:active{transform:scale(.97)!important}
+nav #tabs button[data-t].on{background:linear-gradient(180deg,rgba(255,212,94,.95),rgba(242,169,29,.92))!important;color:#1a1205!important;border-color:rgba(255,236,170,.9)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 6px rgba(160,100,0,.35),0 8px 22px rgba(242,179,61,.35)!important}
+nav #tabs button[data-t].on svg{stroke:#1a1205!important}
+nav #tabs button[data-t=sorteio]:not(.on){background:linear-gradient(135deg,rgba(242,179,61,.22),rgba(242,179,61,.06))!important;border-color:rgba(242,179,61,.6)!important;color:#ffd36b!important}
+.mov{background:rgba(5,5,8,.28)!important}
+html.light nav #tabs{background:linear-gradient(155deg,rgba(255,255,255,.72),rgba(255,255,255,.45) 45%,rgba(255,255,255,.6))!important;border-color:rgba(255,255,255,.9)!important;
+  box-shadow:inset 0 1px 0 #fff,0 24px 60px rgba(40,30,10,.22),0 0 0 .5px rgba(0,0,0,.08)!important}
+html.light nav #tabs::before{background:radial-gradient(240px 180px at var(--gx,30%) var(--gy,12%),rgba(255,255,255,.9),transparent 70%)}
+html.light nav #tabs::after{background:linear-gradient(160deg,#fff,rgba(255,255,255,.2) 40%,rgba(184,122,8,.35))}
+html.light nav #tabs button[data-t]{background:rgba(255,255,255,.55)!important;border-color:rgba(255,255,255,.9)!important;color:#1d1d20!important;box-shadow:inset 0 1px 0 #fff,0 1px 3px rgba(0,0,0,.05)!important}
+html.light nav #tabs button[data-t] svg{stroke:#1d1d20}
+html.light nav #tabs button[data-t].on{color:#1a1205!important}
+html.light nav #tabs button[data-t=sorteio]:not(.on){background:linear-gradient(135deg,rgba(253,236,194,.9),rgba(255,255,255,.6))!important;color:#8a5a00!important;border-color:#e2b552!important}
+html.light nav #tabs .mhead{border-bottom-color:rgba(0,0,0,.08)!important}
+html.light nav #tabs .mhead .mx{background:rgba(255,255,255,.7)!important;color:#333!important}
+html.light .mov{background:rgba(30,25,15,.12)!important}
+nav #tabs{background:linear-gradient(155deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.04) 40%,rgba(255,255,255,.06) 100%),rgba(22,23,27,.62)!important;-webkit-backdrop-filter:blur(30px) saturate(190%)!important;backdrop-filter:blur(30px) saturate(190%)!important}
+html.light nav #tabs{background:linear-gradient(155deg,rgba(255,255,255,.75),rgba(255,255,255,.5) 45%,rgba(255,255,255,.62)),rgba(246,245,241,.55)!important}
+nav #tabs{background:linear-gradient(180deg,transparent 55%,rgba(22,23,27,.55)),linear-gradient(155deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.04) 40%,rgba(255,255,255,.06) 100%),rgba(22,23,27,.62)!important}
+html.light nav #tabs{background:linear-gradient(180deg,transparent 55%,rgba(246,245,241,.6)),linear-gradient(155deg,rgba(255,255,255,.75),rgba(255,255,255,.5) 45%,rgba(255,255,255,.62)),rgba(246,245,241,.55)!important}
+}
+
+/* neve: montinho no canto, não faixa inteira */
+html.natal nav .gsearch::before,html.natal #tabs button[data-t=sorteio]::before{left:12px!important;right:auto!important;width:64px!important;top:-8px!important;height:12px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 12'%3E%3Cpath d='M2 12C3 7 7 5 11 6c2-4 8-5 11-1 3-3 9-3 11 1 3-2 8-1 9 3 4-1 7 1 8 3z' fill='%23f4f7fb'/%3E%3C/svg%3E") no-repeat left bottom/contain!important;border-radius:0!important;opacity:.95}
+html.natal #tabs button[data-t=sorteio]::before{left:16px!important;width:48px!important;top:-7px!important;height:10px!important}
+
+/* Campanhas: sem neve, brilho fica dentro do botão */
+html.natal #tabs button[data-t=sorteio]{overflow:hidden!important}
+html.natal #tabs button[data-t=sorteio]::before{display:none!important}
+html.natal nav .gsearch::before{top:-6px!important;height:10px!important;width:58px!important}
 </style>
 </head>
 <body>
@@ -2656,6 +2742,8 @@ async function certAbrir(){const c=await certDesenhar();const url=c.toDataURL("i
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)confere()});
   addEventListener("focus",confere);
 })();
+
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("menu-on")){const x=document.querySelector("#tabs .mx");x?x.click():document.getElementById("mbtn").click()}});
 
 qr();
 /* história da realme */
