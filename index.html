@@ -1201,6 +1201,43 @@ button,a,input,select,label,summary,.card{touch-action:manipulation}
 html.light .usor.usotop i{background:linear-gradient(90deg,#f6dfa6,#fbf0d4)}
 html.light .usobars i{background:linear-gradient(180deg,#d99a1c,#f0d08a)}
 @media (prefers-reduced-motion:reduce){.usobars i,.usor i{transition:none}}
+
+/* ===== Natal nível 2 ===== */
+.nt-sleigh,.nt-count{display:none}
+html.natal .nt-sleigh{display:block;position:fixed;top:calc(env(safe-area-inset-top) + 14px);left:0;width:130px;z-index:90;pointer-events:none;color:rgba(255,255,255,.85);opacity:0;transform:translateX(-170px)}
+html.natal.light .nt-sleigh{color:rgba(60,45,20,.55)}
+.nt-sleigh svg{width:100%;height:auto;display:block}
+.nt-sleigh .rud{fill:#ff3b47;filter:drop-shadow(0 0 3px #ff3b47)}
+html.natal .nt-sleigh.go{animation:ntVoa 7.5s cubic-bezier(.45,.05,.55,.95) forwards}
+@keyframes ntVoa{0%{opacity:0;transform:translate(-170px,18px) rotate(-4deg)}8%{opacity:.75}50%{transform:translate(calc(50vw - 65px),-6px) rotate(2deg)}92%{opacity:.75}100%{opacity:0;transform:translate(calc(100vw + 20px),12px) rotate(-3deg)}}
+/* neve acumulada em cima da busca e do botão de Campanhas */
+html.natal nav .gsearch,html.natal #tabs button[data-t=sorteio]{position:relative;overflow:visible}
+html.natal nav .gsearch::before,html.natal #tabs button[data-t=sorteio]::before{content:"";position:absolute;left:10px;right:10px;top:-5px;height:9px;pointer-events:none;z-index:2;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M0 10C4 4 10 3 16 5s10-3 17-3 9 5 16 5 9-6 17-6 10 5 17 5 9-4 16-4 11 5 21 8z' fill='%23f4f7fb'/%3E%3C/svg%3E") no-repeat center/100% 100%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+html.natal.light nav .gsearch::before{filter:drop-shadow(0 1px 1px rgba(0,0,0,.12))}
+/* gorro balança de leve */
+html.natal .nt-hat{animation:ntGorro 5s ease-in-out infinite}
+@keyframes ntGorro{0%,100%{rotate:0deg}50%{rotate:-4deg}}
+/* lâmpada tocada */
+.nt-lights{pointer-events:auto!important}
+.nt-lights b.pop::after{animation:ntPop .7s ease-out!important}
+@keyframes ntPop{0%{opacity:1;transform:scale(1.9);box-shadow:0 0 10px 4px var(--c),0 0 30px 10px var(--c)}100%{opacity:.4;transform:scale(1)}}
+/* contagem no menu */
+html.natal .nt-count{display:block;margin:2px 2px 6px;padding:9px 12px;border-radius:14px;font-size:13.5px;font-weight:700;color:#ffe7a3;background:linear-gradient(135deg,rgba(227,52,63,.35),rgba(31,157,85,.3));border:1px solid rgba(255,255,255,.18)}
+html.natal.light .nt-count{color:#7a1d22;background:linear-gradient(135deg,#fde3e4,#dff3e7);border-color:#f0c9cb}
+/* rodapé: cena com chão de neve, estrela brilhando e presentes */
+html.natal .nt-foot{position:relative;padding:18px 0 22px;margin:0 0 16px;align-items:flex-end;gap:4px;border-radius:18px;overflow:hidden;
+ background:radial-gradient(120% 90% at 50% 120%,rgba(255,255,255,.14) 0 38%,transparent 39%),linear-gradient(180deg,rgba(31,157,85,.08),rgba(227,52,63,.06))}
+html.natal.light .nt-foot{background:radial-gradient(120% 90% at 50% 120%,#fff 0 38%,transparent 39%),linear-gradient(180deg,#e9f5ee,#fbecec)}
+html.natal .nt-foot .nt-tree circle:first-of-type{animation:ntStar 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+html.natal .nt-foot .t1 circle:first-of-type{animation-delay:-.8s}html.natal .nt-foot .t2 circle:first-of-type{animation-delay:-1.6s}
+@keyframes ntStar{0%,100%{filter:drop-shadow(0 0 2px #ffd45e);transform:scale(1)}50%{filter:drop-shadow(0 0 7px #ffd45e);transform:scale(1.35)}}
+html.natal .nt-foot .nt-tree circle:not(:first-of-type){animation:ntBola 3s ease-in-out infinite}
+@keyframes ntBola{50%{opacity:.45}}
+html.natal .nt-foot span{display:flex;flex-direction:column;align-items:flex-start;font-size:15px!important;color:var(--tx)!important}
+html.natal .nt-foot span small{font-size:12px;font-weight:500;color:var(--mut)}
+html.natal .nt-foot::after{content:"🎁";position:absolute;left:calc(50% - 118px);bottom:12px;font-size:20px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+@media (prefers-reduced-motion:reduce){html.natal .nt-hat,html.natal .nt-foot *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1230,7 +1267,7 @@ html.light .usobars i{background:linear-gradient(180deg,#d99a1c,#f0d08a)}
   <button data-t="quiz"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><span class="tl">Quiz</span><span class="ts">Quiz</span></button>
   <button data-t="historia"><svg viewBox="0 0 24 24"><path d="M8 4h9v13.5a2.5 2.5 0 01-2.5 2.5H7a2 2 0 01-2-2v-1h10"/><path d="M8 4a2 2 0 00-2 2v10M11 8h3M11 11h3"/></svg><span class="tl">História</span><span class="ts">História</span></button>
   <button data-t="sorteio"><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M2.5 9h19M12 9v11M12 9c-2.5 0-5-1-5-3a2 2 0 014 0c0 1.5 1 3 1 3zM12 9c2.5 0 5-1 5-3a2 2 0 00-4 0c0 1.5-1 3-1 3z"/></svg><span class="tl">Campanhas</span><span class="ts">Campanhas</span></button>
-</div><i class="nt-lights" aria-hidden="true"></i></nav><div class="mov" id="mov"></div>
+</div><i class="nt-lights" aria-hidden="true"></i></nav><div class="nt-sleigh" aria-hidden="true"><svg viewBox="0 0 200 54"><g fill="currentColor"><path d="M10 32h44c6 0 9-4 11-12h4c-1 15-7 22-19 22H14c-4 0-6-4-4-10z"/><path d="M4 48h60c5 0 8-3 8-6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M18 42v6M46 42v6" stroke="currentColor" stroke-width="2"/><rect x="14" y="22" width="10" height="10" rx="1.5"/><rect x="22" y="25" width="8" height="7" rx="1.5"/><path d="M34 32c0-11 4-15 9-15s9 4 9 15z"/><circle cx="43" cy="13" r="4.6"/><path d="M38 11c2-6 8-8 12-4l3 6-4 1-2-3z"/><circle cx="54" cy="14" r="1.8" fill="#fff"/><g transform="translate(78 0)"><ellipse cx="22" cy="30" rx="14" ry="6"/><path d="M32 28L38 17l6 1-3 11z"/><ellipse cx="44" cy="16" rx="5.5" ry="3.4"/><path d="M8 28l-5-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M12 34l-6 9M16 35l-2 10M28 35l6 9M31 34l7 7"/></g><g stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M41 13l-3-7M39 9l-4-2M45 13l2-7M46 9l4-2"/></g></g><g transform="translate(126 0)"><ellipse cx="22" cy="30" rx="14" ry="6"/><path d="M32 28L38 17l6 1-3 11z"/><ellipse cx="44" cy="16" rx="5.5" ry="3.4"/><path d="M8 28l-5-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M12 34l-6 9M16 35l-2 10M28 35l6 9M31 34l7 7"/></g><g stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M41 13l-3-7M39 9l-4-2M45 13l2-7M46 9l4-2"/></g><circle class="rud" cx="49.5" cy="16.5" r="2.3"/></g></g><path d="M60 22C80 20 110 18 168 17M60 22C90 21 110 19 120 18" stroke="currentColor" stroke-width=".9" fill="none" opacity=".7"/></svg></div><div class="mov" id="mov"></div>
 
 <main class="wrap">
   <section id="aparelhos" class="on">
@@ -2149,7 +2186,7 @@ function rankHTML(){const L=ranking().slice(0,30),T=RK();
   <div class="qsegs"><div class="qseg" role="tablist"><button class="${RK_TEMPO==="mes"?"on":""}" onclick="rankTempo('mes')">Este mês</button><button class="${RK_TEMPO==="geral"?"on":""}" onclick="rankTempo('geral')">Geral</button></div><div class="qseg" role="tablist"><button class="${RK_FILTRO==="rede"?"on":""}" onclick="rankFiltro('rede')">Toda a rede</button><button class="${RK_FILTRO==="loja"?"on":""}" onclick="rankFiltro('loja')">Minha loja</button></div></div>${corpo}
   <details class="qregra"><summary>Como os pontos são contados</summary><ul><li><b>Acerto:</b> 100 pts.</li><li><b>Velocidade:</b> até +100. Respondeu em até 3 s ganha tudo; o bônus cai até zerar em 20 s.</li><li><b>Sequência:</b> +25 por acerto seguido a partir do 2º, até +100. Errou, zera.</li><li><b>Nível:</b> Básico ×1, Intermediário ×1,5, Avançado ×2.</li><li>Errou: 0 pts. No ranking vale a soma do seu melhor jogo em cada nível.</li><li><b>Temporada:</b> todo dia 1º o ranking do mês zera. O ranking geral nunca zera, e o 1º do mês anterior fica como campeão.</li></ul></details></div>`}
 function countUp(el,v,dec){if(!el)return;const F=dec?fmt:fp;if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=F(v);return}const ring=el.closest(".qnota");const t0=performance.now(),D=1100;const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=F(dec?Math.round(v*e*10)/10:v*e);if(ring&&ring.dataset.p)ring.style.setProperty("--p",ring.dataset.p*e);if(k<1)requestAnimationFrame(f)};el.textContent=F(0);requestAnimationFrame(f)}
-function confete(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const box=document.createElement("div");box.className="cft";const C=["var(--y)","#3ecf7a","#fff","#ffd45e"];for(let i=0;i<34;i++){const s=document.createElement("i");s.style.cssText=`left:${50+(Math.random()-.5)*30}%;background:${C[i%4]};--dx:${(Math.random()-.5)*360}px;--dy:${-160-Math.random()*220}px;--r:${Math.random()*720}deg;animation-delay:${Math.random()*.15}s`;box.appendChild(s)}const q=$("#qz .qres");(q||$("#qz")).appendChild(box);setTimeout(()=>box.remove(),1800)}
+function confete(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const box=document.createElement("div");box.className="cft";const C=document.documentElement.classList.contains("natal")?["#e3343f","#1f9d55","#ffd45e","#fff"]:["var(--y)","#3ecf7a","#fff","#ffd45e"];for(let i=0;i<34;i++){const s=document.createElement("i");s.style.cssText=`left:${50+(Math.random()-.5)*30}%;background:${C[i%4]};--dx:${(Math.random()-.5)*360}px;--dy:${-160-Math.random()*220}px;--r:${Math.random()*720}deg;animation-delay:${Math.random()*.15}s`;box.appendChild(s)}const q=$("#qz .qres");(q||$("#qz")).appendChild(box);setTimeout(()=>box.remove(),1800)}
 function tierHTML(me){const T=RK(),t=tierOf(me),p=pts(me);const prox=t===0?`Some ${fmt(Math.max(0,12-p))} de nota para ${T[1]}.`:t===1?(p<24?`Some ${fmt(24-p)} de nota para ${T[2]}.`:`Tire 8 ou mais no nível 3 para virar ${T[2]}.`):"Você chegou ao topo.";
   return `<div class="qtier t${t}"><div class="steps">${T.map((n,i)=>`<span class="${i<=t?"on":""}">${n}</span>`).join("")}</div><b>${T[t]}</b><p>${RKD[t]} ${prox}</p>${t===2?`<button class="btn sm certbtn" onclick="certAbrir()">🎓 Ver meu certificado</button>`:`<p class="qcertdica">Ao chegar em ${T[2]}, você ganha um certificado com a data da conquista.</p>`}</div>`}
 function qr(){
@@ -2450,11 +2487,19 @@ async function certAbrir(){const c=await certDesenhar();const url=c.toDataURL("i
   const h=document.documentElement;let cv=null,raf=0,fl=[];
   const quieto=matchMedia("(prefers-reduced-motion: reduce)");
   function ligar(){if(cv||quieto.matches)return;cv=document.createElement("canvas");cv.className="nt-snow";cv.setAttribute("aria-hidden","true");document.body.appendChild(cv);const x=cv.getContext("2d");
-    const N=innerWidth<700?22:40;let W,H,dpr=Math.min(devicePixelRatio||1,1.5);
+    const N=innerWidth<700?30:56;let W,H,dpr=Math.min(devicePixelRatio||1,1.5);
     const rs=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};rs();addEventListener("resize",rs);
-    fl=Array.from({length:N},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.4,v:.25+Math.random()*.6,o:Math.random()*6.28,a:.35+Math.random()*.5}));
-    let last=0;const tick=t=>{raf=requestAnimationFrame(tick);if(t-last<33)return;last=t;x.clearRect(0,0,W,H);const light=h.classList.contains("light");x.fillStyle=light?"rgba(120,150,190,":"rgba(255,255,255,";
-      for(const f of fl){f.y+=f.v;f.o+=.015;f.x+=Math.sin(f.o)*.35;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fillStyle=(light?"rgba(120,150,190,":"rgba(255,255,255,")+f.a+")";x.fill()}};
+    /* 3 camadas: longe (pequena, lenta), meio, perto (grande, rápida, desfocada) */
+    const novo=(y)=>{const z=Math.random();const c=z<.55?0:z<.88?1:2;return{x:Math.random()*W,y:y??Math.random()*H,c,r:[1,1.8,3.2][c]+Math.random()*[.6,.9,1.4][c],v:[.25,.5,.95][c]+Math.random()*.25,o:Math.random()*6.28,a:[.35,.6,.75][c],w:.6+Math.random()*.8}};
+    fl=Array.from({length:N},()=>novo());
+    let sy=scrollY,dsy=0,vento=0,vt=0;addEventListener("scroll",()=>{dsy+=scrollY-sy;sy=scrollY},{passive:true});
+    let last=0;const tick=t=>{raf=requestAnimationFrame(tick);if(t-last<30)return;last=t;x.clearRect(0,0,W,H);
+      vt+=.004;vento=Math.sin(vt)*.45+Math.sin(vt*2.7)*.2;const par=dsy;dsy*=.6;
+      const light=h.classList.contains("light"),base=light?"130,160,200":"255,255,255";
+      for(const f of fl){const k=[.15,.35,.7][f.c];f.y+=f.v-par*k*.06;f.o+=.012*f.w;f.x+=Math.sin(f.o)*.35*f.w+vento*k;
+        if(f.y>H+6){Object.assign(f,novo(-6))}if(f.y<-8)f.y=H+4;if(f.x>W+6)f.x=-6;if(f.x<-6)f.x=W+6;
+        if(f.c===2){const g=x.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*1.8);g.addColorStop(0,`rgba(${base},${f.a})`);g.addColorStop(1,`rgba(${base},0)`);x.fillStyle=g;x.beginPath();x.arc(f.x,f.y,f.r*1.8,0,6.283);x.fill()}
+        else{x.fillStyle=`rgba(${base},${f.a})`;x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}}};
     raf=requestAnimationFrame(tick)}
   function desligar(){cancelAnimationFrame(raf);if(cv){cv.remove();cv=null}}
   const on=()=>h.classList.contains("natal");
@@ -2535,6 +2580,20 @@ async function certAbrir(){const c=await certDesenhar();const url=c.toDataURL("i
   function anima(){const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;document.querySelectorAll("#usoB b[data-n]").forEach(el=>{const v=+el.dataset.n;if(rm){el.textContent=n(v);return}const t0=performance.now(),D=1200;const f=t=>{const k=Math.min(1,(t-t0)/D);el.textContent=n(Math.round(v*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});$("#uso").classList.add("in")}
   let ok=false;const carrega=()=>{if(ok)return;ok=true;rpc("iopi_stat_resumo",{}).then(pinta).catch(()=>{$("#usoSt").textContent="Sem conexão agora";$("#usoB").innerHTML='<p class="usoe">Os números aparecem quando o celular estiver online.</p>';ok=false})};
   const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){carrega();io.disconnect()}},{rootMargin:"200px"});io.observe($("#uso"));
+})();
+
+
+/* Natal: contagem, lâmpada que estoura ao tocar, trenó de vez em quando */
+(()=>{const h=document.documentElement;if(!h.classList.contains("natal")&&!localStorage.getItem("iopiNatal"))return;
+  const d=new Date(),natal=new Date(d.getFullYear(),11,25),fal=Math.ceil((natal-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
+  const txt=fal>1?`Faltam ${fal} dias para o Natal`:fal===1?"Amanhã é Natal!":fal===0?"Feliz Natal!":"Boas festas e feliz Ano-Novo!";
+  const foot=$(".nt-foot span");if(foot)foot.innerHTML=`${txt}<small>Boas festas da equipe IOPI</small>`;
+  const mh=$("#tabs .mhead");if(mh&&!$(".nt-count")){const c=document.createElement("div");c.className="nt-count";c.textContent="🎄 "+txt;mh.after(c)}
+  /* tocar numa lâmpada: ela dá um clarão */
+  $(".nt-lights")?.addEventListener("pointerdown",e=>{const r=e.currentTarget.getBoundingClientRect();let best=null,bd=1e9;e.currentTarget.querySelectorAll("b").forEach(b=>{const q=b.getBoundingClientRect(),dd=Math.abs(q.left+q.width/2-e.clientX);if(dd<bd){bd=dd;best=b}});if(best&&bd<24){best.classList.remove("pop");void best.offsetWidth;best.classList.add("pop");if(navigator.vibrate)navigator.vibrate(6)}});
+  /* trenó passa pelo topo de vez em quando */
+  const sl=$(".nt-sleigh");const voa=()=>{if(!h.classList.contains("natal")||document.hidden||matchMedia("(prefers-reduced-motion: reduce)").matches)return;sl.classList.remove("go");void sl.offsetWidth;sl.classList.add("go")};
+  setTimeout(voa,4500);setInterval(voa,48000);
 })();
 
 qr();
