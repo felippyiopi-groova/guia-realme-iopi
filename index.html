@@ -2449,6 +2449,27 @@ async function certAbrir(){const c=await certDesenhar();const url=c.toDataURL("i
 (()=>{const t=$("#tabs");if(!t)return;const mv=e=>{const r=t.getBoundingClientRect(),p=e.touches?e.touches[0]:e;t.style.setProperty("--gx",((p.clientX-r.left)/r.width*100).toFixed(1)+"%");t.style.setProperty("--gy",((p.clientY-r.top)/r.height*100).toFixed(1)+"%")};
   t.addEventListener("pointermove",mv,{passive:true});t.addEventListener("touchmove",mv,{passive:true})})();
 
+
+/* arrastar da borda esquerda abre o menu; arrastar para a esquerda fecha */
+(()=>{const mq=matchMedia("(max-width:760px)"),t=$("#tabs"),ov=$("#mov"),b=$("#mbtn");if(!t||!b)return;
+  let x0=0,y0=0,dx=0,modo=null,W=0,t0=0;const B=document.body;
+  const aberto=()=>B.classList.contains("menu-on");
+  const limpa=()=>{t.style.removeProperty("transform");t.style.removeProperty("transition");t.style.removeProperty("visibility");t.style.removeProperty("opacity");ov.style.removeProperty("opacity");ov.style.removeProperty("transition")};
+  addEventListener("touchstart",e=>{if(!mq.matches||e.touches.length>1)return;const p=e.touches[0];x0=p.clientX;y0=p.clientY;dx=0;t0=performance.now();
+    if(!aberto()&&x0<=26)modo="abrir";else if(aberto())modo="fechar";else modo=null;
+    if(modo){W=t.getBoundingClientRect().width||300}},{passive:true});
+  addEventListener("touchmove",e=>{if(!modo)return;const p=e.touches[0];dx=p.clientX-x0;const dy=p.clientY-y0;
+    if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dx)<12){modo=null;limpa();return}
+    let k=modo==="abrir"?Math.min(1,Math.max(0,dx/W)):Math.min(1,Math.max(0,1+dx/W));
+    if(modo==="abrir"&&dx<6)return;
+    t.style.setProperty("transition","none","important");t.style.setProperty("visibility","visible","important");t.style.setProperty("opacity",String(.6+.4*k),"important");
+    t.style.setProperty("transform",`translateX(calc(${(k-1)*100}% - ${(1-k)*24}px)) scale(${.96+.04*k})`,"important");
+    ov.style.transition="none";ov.style.opacity=String(k);if(e.cancelable)e.preventDefault()},{passive:false});
+  addEventListener("touchend",()=>{if(!modo)return;if(Math.abs(dx)<10){limpa();modo=null;return}const v=dx/Math.max(1,performance.now()-t0);
+    const abrir=modo==="abrir"?(dx>W*.35||v>.45):!(dx<-W*.35||v<-.45);
+    limpa();requestAnimationFrame(()=>{if(abrir!==aberto())b.click();else if(abrir){} });if(navigator.vibrate&&abrir&&modo==="abrir")navigator.vibrate(8);modo=null});
+})();
+
 qr();
 /* história da realme */
 const HL=[
