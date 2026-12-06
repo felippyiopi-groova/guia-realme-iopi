@@ -1238,6 +1238,20 @@ html.natal .nt-foot span{display:flex;flex-direction:column;align-items:flex-sta
 html.natal .nt-foot span small{font-size:12px;font-weight:500;color:var(--mut)}
 html.natal .nt-foot::after{content:"🎁";position:absolute;left:calc(50% - 118px);bottom:12px;font-size:20px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
 @media (prefers-reduced-motion:reduce){html.natal .nt-hat,html.natal .nt-foot *{animation:none!important}}
+
+/* uso do guia minimizado */
+.uso{padding:0!important;overflow:hidden}
+.usoh{all:unset;box-sizing:border-box;width:100%;display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"t c" "s c";align-items:center;gap:2px 10px;padding:14px 16px;margin:0!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.usoh h3{grid-area:t}.usoh small{grid-area:s}
+.usoh:focus-visible{outline:2px solid var(--y);outline-offset:-2px;border-radius:18px}
+.usoc{grid-area:c;width:30px;height:30px;border-radius:50%;background:var(--s2);border:1px solid var(--line);position:relative;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.usoc::before{content:"";position:absolute;left:50%;top:45%;width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:translate(-50%,-50%) rotate(45deg)}
+.uso.aberto .usoc{transform:rotate(180deg)}
+.usoh:active .usoc{scale:.9}
+#usoB{padding:0 16px 16px;animation:qIn .35s ease both}
+
+.usoh h3{color:var(--tx)!important;font-size:17px;font-weight:800}
+.usobars{padding-top:16px;box-sizing:content-box}
 </style>
 </head>
 <body>
@@ -1426,7 +1440,7 @@ html.natal .nt-foot::after{content:"🎁";position:absolute;left:calc(50% - 118p
   </div>
 </details></div>
 
-<footer><div class="wrap"><div class="nt-foot" aria-hidden="true"><svg class="nt-tree t0" viewBox="0 0 40 56"><path d="M20 2l8 12h-4l9 12h-5l10 14H2l10-14H7l9-12h-4z" fill="currentColor"/><rect x="17" y="40" width="6" height="8" rx="1" fill="#8a5a2b"/><circle cx="20" cy="3" r="3" fill="#ffd45e"/><circle cx="14" cy="24" r="1.8" fill="#ff4a50"/><circle cx="26" cy="31" r="1.8" fill="#ffd45e"/><circle cx="18" cy="35" r="1.8" fill="#4da3ff"/></svg><svg class="nt-tree t1" viewBox="0 0 40 56"><path d="M20 2l8 12h-4l9 12h-5l10 14H2l10-14H7l9-12h-4z" fill="currentColor"/><rect x="17" y="40" width="6" height="8" rx="1" fill="#8a5a2b"/><circle cx="20" cy="3" r="3" fill="#ffd45e"/><circle cx="14" cy="24" r="1.8" fill="#ff4a50"/><circle cx="26" cy="31" r="1.8" fill="#ffd45e"/><circle cx="18" cy="35" r="1.8" fill="#4da3ff"/></svg><svg class="nt-tree t2" viewBox="0 0 40 56"><path d="M20 2l8 12h-4l9 12h-5l10 14H2l10-14H7l9-12h-4z" fill="currentColor"/><rect x="17" y="40" width="6" height="8" rx="1" fill="#8a5a2b"/><circle cx="20" cy="3" r="3" fill="#ffd45e"/><circle cx="14" cy="24" r="1.8" fill="#ff4a50"/><circle cx="26" cy="31" r="1.8" fill="#ffd45e"/><circle cx="18" cy="35" r="1.8" fill="#4da3ff"/></svg><span>Boas festas da equipe IOPI</span></div><div class="uso" id="uso" role="region" aria-labelledby="usoT"><div class="usoh"><h3 id="usoT">Uso do Guia</h3><small id="usoSt">Carregando…</small></div><div id="usoB"><div class="usok sk"><div></div><div></div><div></div><div></div></div></div></div><p class="instf"><button class="lnk" onclick="instalarApp()">Instalar o Guia como app no celular</button><span class="nt-tg"> · <button class="lnk" id="nttg">Desligar efeitos de Natal</button></span></p>
+<footer><div class="wrap"><div class="nt-foot" aria-hidden="true"><svg class="nt-tree t0" viewBox="0 0 40 56"><path d="M20 2l8 12h-4l9 12h-5l10 14H2l10-14H7l9-12h-4z" fill="currentColor"/><rect x="17" y="40" width="6" height="8" rx="1" fill="#8a5a2b"/><circle cx="20" cy="3" r="3" fill="#ffd45e"/><circle cx="14" cy="24" r="1.8" fill="#ff4a50"/><circle cx="26" cy="31" r="1.8" fill="#ffd45e"/><circle cx="18" cy="35" r="1.8" fill="#4da3ff"/></svg><svg class="nt-tree t1" viewBox="0 0 40 56"><path d="M20 2l8 12h-4l9 12h-5l10 14H2l10-14H7l9-12h-4z" fill="currentColor"/><rect x="17" y="40" width="6" height="8" rx="1" fill="#8a5a2b"/><circle cx="20" cy="3" r="3" fill="#ffd45e"/><circle cx="14" cy="24" r="1.8" fill="#ff4a50"/><circle cx="26" cy="31" r="1.8" fill="#ffd45e"/><circle cx="18" cy="35" r="1.8" fill="#4da3ff"/></svg><svg class="nt-tree t2" viewBox="0 0 40 56"><path d="M20 2l8 12h-4l9 12h-5l10 14H2l10-14H7l9-12h-4z" fill="currentColor"/><rect x="17" y="40" width="6" height="8" rx="1" fill="#8a5a2b"/><circle cx="20" cy="3" r="3" fill="#ffd45e"/><circle cx="14" cy="24" r="1.8" fill="#ff4a50"/><circle cx="26" cy="31" r="1.8" fill="#ffd45e"/><circle cx="18" cy="35" r="1.8" fill="#4da3ff"/></svg><span>Boas festas da equipe IOPI</span></div><div class="uso" id="uso"><button class="usoh" id="usoBt" aria-expanded="false" aria-controls="usoB"><h3 id="usoT">📊 Uso do Guia</h3><small id="usoSt">Toque para ver os acessos</small><span class="usoc" aria-hidden="true"></span></button><div id="usoB" hidden><div class="usok sk"><div></div><div></div><div></div><div></div></div></div></div><p class="instf"><button class="lnk" onclick="instalarApp()">Instalar o Guia como app no celular</button><span class="nt-tg"> · <button class="lnk" id="nttg">Desligar efeitos de Natal</button></span></p>
   <div class="dev"><svg viewBox="0 0 100 100" width="22" height="22"><use href="#iopiIcon"/></svg>Desenvolvido pelo IOPI</div>
 </div></footer>
 
@@ -2579,7 +2593,7 @@ async function certAbrir(){const c=await certDesenhar();const url=c.toDataURL("i
     anima()}
   function anima(){const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;document.querySelectorAll("#usoB b[data-n]").forEach(el=>{const v=+el.dataset.n;if(rm){el.textContent=n(v);return}const t0=performance.now(),D=1200;const f=t=>{const k=Math.min(1,(t-t0)/D);el.textContent=n(Math.round(v*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});$("#uso").classList.add("in")}
   let ok=false;const carrega=()=>{if(ok)return;ok=true;rpc("iopi_stat_resumo",{}).then(pinta).catch(()=>{$("#usoSt").textContent="Sem conexão agora";$("#usoB").innerHTML='<p class="usoe">Os números aparecem quando o celular estiver online.</p>';ok=false})};
-  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){carrega();io.disconnect()}},{rootMargin:"200px"});io.observe($("#uso"));
+  const bt=$("#usoBt"),bx=$("#usoB");bt.onclick=()=>{const abre=bx.hidden;bx.hidden=!abre;bt.setAttribute("aria-expanded",abre);$("#uso").classList.toggle("aberto",abre);if(abre){if(!ok)$("#usoSt").textContent="Carregando…";carrega();if(ok&&$("#usoB .usok:not(.sk)")){$("#uso").classList.remove("in");void bx.offsetWidth;anima()}}else{$("#uso").classList.remove("in");if(ok)$("#usoSt").textContent="Toque para ver os acessos"}};
 })();
 
 
