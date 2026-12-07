@@ -1385,10 +1385,7 @@ html.light .pr b{color:#9a6a00}
  body.side-on nav{z-index:60}
  .mbtn .mi-col{display:none}
  body.side-on .mbtn{background:rgba(242,179,61,.14);border-color:rgba(242,179,61,.45);color:var(--y)}
- nav #tabs .mhead .mx{font-size:0!important}
- nav #tabs .mhead .mx::after{content:"";width:18px;height:18px;background:currentColor;
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+
 }
 @media(min-width:761px) and (prefers-reduced-motion:reduce){body{transition:none}}
 
@@ -1603,6 +1600,35 @@ html.light .sfala{background:#fff8e6;border-color:#f1d79a}
 html.light .sfala small,html.light #indicar .soi{color:#9a6a00}
 @media(min-width:761px){#indicar .sops{grid-template-columns:repeat(2,minmax(0,1fr))!important}#indicar .sops.n3{grid-template-columns:repeat(3,minmax(0,1fr))!important}#indicar .stabs{margin-bottom:18px!important}}
 @media(max-width:760px){#indicar .sond{grid-template-columns:1fr!important}#indicar .sstep{padding:16px 14px}#indicar .sops,#indicar .sops.n2,#indicar .sops.n3{grid-template-columns:1fr!important}#indicar .sop2{min-height:62px}#indicar .sr{position:static}}
+
+/* botão do topo do menu: fechar (celular) / recolher (computador) */
+nav #tabs .mhead .mx{width:38px!important;height:38px!important;padding:0!important;display:grid!important;place-items:center;border-radius:12px!important;font-size:0!important;color:var(--tx)!important;cursor:pointer;
+ background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04))!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 12px rgba(0,0,0,.2)!important;transition:color .2s,border-color .2s,transform .3s cubic-bezier(.3,1.5,.5,1)!important}
+nav #tabs .mhead .mx::after{content:none!important;display:none!important}
+nav #tabs .mhead .mx svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;grid-area:1/1}
+nav #tabs .mhead .mx svg .d{fill:currentColor;opacity:.18;stroke:none}
+nav #tabs .mhead .mx .mx-c{display:none}
+nav #tabs .mhead .mx:hover{color:var(--y)!important;border-color:rgba(242,179,61,.55)!important}
+nav #tabs .mhead .mx:active{transform:scale(.9)}
+@media(min-width:761px){nav #tabs .mhead .mx .mx-x{display:none}nav #tabs .mhead .mx .mx-c{display:block}}
+html.light nav #tabs .mhead .mx{background:#fff!important;border-color:rgba(0,0,0,.09)!important;box-shadow:0 3px 10px rgba(0,0,0,.07)!important}
+html.light nav #tabs .mhead .mx:hover{color:#9a6a00!important}
+
+/* computador: topo compacto, sem o título grande em toda aba */
+@media(min-width:761px){
+ header{padding:14px 0 0!important}
+ header .wrap{display:flex!important;align-items:center;gap:14px;min-height:44px;padding-right:120px!important}
+ header .brandbar{margin:0!important}
+ header .brandbar svg{height:32px!important}
+ header .tag,header .sub{display:none!important}
+ header h1{font-size:17px!important;line-height:1.2!important;margin:0!important;letter-spacing:0!important;white-space:nowrap;opacity:.9;text-shadow:none!important}
+ .tbtn,.rbtn{top:50%!important;transform:translateY(-50%)!important}
+ .tbtn:active,.rbtn:active{transform:translateY(-50%) scale(.92)!important}
+ nav{margin-top:10px!important}
+}
+
+nav #tabs .mhead .mx svg{stroke:currentColor!important;fill:none!important}
+nav #tabs .mhead .mx svg .d{fill:currentColor!important;stroke:none!important}
 </style>
 </head>
 <body>
@@ -1624,7 +1650,7 @@ html.light .sfala small,html.light #indicar .soi{color:#9a6a00}
   <p class="sub">Como oferecer cada aparelho, no que cada um é bom e o que responder quando o cliente pergunta da ficha técnica.</p>
 </div></header>
 
-<nav><div class="wrap gwrap"><button class="mbtn" id="mbtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="tabs"><svg viewBox="0 0 24 24"><path class="d" d="M15 4.5h2a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-2z"/><rect x="3" y="4.5" width="18" height="15" rx="4"/><path d="M15 4.5v15M6.6 9h4.8M6.6 12h4.8M6.6 15h3"/></svg></button><div class="gsearch" id="gs"><svg class="gsi" width="18" height="18" viewBox="0 0 24 24"><circle class="d" cx="11" cy="11" r="7"/><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.6-4.6"/></svg><input id="gsq" type="search" placeholder="Buscar aparelho, cor, IP68, 5G, bateria…" autocomplete="off" aria-label="Busca geral"><kbd>/</kbd><div class="gres" id="gres" hidden></div></div></div><div class="wrap" id="tabs"><div class="mhead"><svg viewBox="0 0 330 100" aria-hidden="true"><use href="#iopiLogo"/></svg><button class="mx" id="mx" aria-label="Fechar menu">×</button></div>
+<nav><div class="wrap gwrap"><button class="mbtn" id="mbtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="tabs"><svg viewBox="0 0 24 24"><path class="d" d="M15 4.5h2a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-2z"/><rect x="3" y="4.5" width="18" height="15" rx="4"/><path d="M15 4.5v15M6.6 9h4.8M6.6 12h4.8M6.6 15h3"/></svg></button><div class="gsearch" id="gs"><svg class="gsi" width="18" height="18" viewBox="0 0 24 24"><circle class="d" cx="11" cy="11" r="7"/><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.6-4.6"/></svg><input id="gsq" type="search" placeholder="Buscar aparelho, cor, IP68, 5G, bateria…" autocomplete="off" aria-label="Busca geral"><kbd>/</kbd><div class="gres" id="gres" hidden></div></div></div><div class="wrap" id="tabs"><div class="mhead"><svg viewBox="0 0 330 100" aria-hidden="true"><use href="#iopiLogo"/></svg><button class="mx" id="mx" aria-label="Fechar menu"><svg class="mx-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg><svg class="mx-c" viewBox="0 0 24 24"><rect class="d" x="3" y="4.5" width="18" height="15" rx="4"/><rect x="3" y="4.5" width="18" height="15" rx="4"/><path d="M15 4.5v15M8 9.5l2.5 2.5L8 14.5"/></svg></button></div>
   <button class="on" data-t="aparelhos"><span class="ti" style="--c:#f5b638"><svg viewBox="0 0 24 24"><rect class="d" x="6" y="2.5" width="12" height="19" rx="3.2"/><rect x="6" y="2.5" width="12" height="19" rx="3.2"/><path d="M10.5 5.5h3M11 18.3h2"/></svg></span><span class="tl">Aparelhos</span><span class="ts">Modelos</span></button>
   <button data-t="comparar"><span class="ti" style="--c:#5b8def"><svg viewBox="0 0 24 24"><rect class="d" x="3" y="5" width="8" height="14" rx="2.2"/><rect x="3" y="5" width="8" height="14" rx="2.2"/><rect x="13" y="5" width="8" height="14" rx="2.2"/><path d="M5.5 9h3M5.5 12h3M15.5 9h3M15.5 12h3"/></svg></span><span class="tl">Comparar</span><span class="ts">Comparar</span></button>
   <button data-t="indicar"><span class="ti" style="--c:#34c38f"><svg viewBox="0 0 24 24"><circle class="d" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><path class="f" d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3z"/></svg></span><span class="tl">Qual indicar?</span><span class="ts">Indicar</span></button>
@@ -2262,8 +2288,8 @@ $("#modal").onclick=e=>{if(e.target.id==="modal")closeM()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
 
 /* abas */
-$("#tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;
-  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));
+$("#tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(!b)return;
+  document.querySelectorAll("#tabs button[data-t]").forEach(x=>x.classList.toggle("on",x===b));
   document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.t));scrollTo({top:0})};
 
 /* comparar */
@@ -3102,6 +3128,10 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.class
 
 $("#grid").addEventListener("click",e=>{const h=e.target.closest(".lhc");if(h)lhToggle(h)});
 $("#grid").addEventListener("keydown",e=>{const h=e.target.closest(".lhc");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();lhToggle(h)}});
+
+
+/* celular: o menu abre sozinho ao entrar no site, para mostrar as opções */
+if(matchMedia("(max-width:760px)").matches)setTimeout(()=>{const b=document.getElementById("mbtn");if(b&&!document.body.classList.contains("menu-on")&&!document.querySelector(".modal.on,.modal.show"))b.click()},650);
 
 qr();
 /* história da realme */
