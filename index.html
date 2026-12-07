@@ -1369,6 +1369,31 @@ html.natal nav .gsearch::before{top:-6px!important;height:10px!important;width:5
 .pr{margin:6px 0 2px;font-size:13px;color:var(--mut)}.pr b{font-size:17px;color:var(--y,#f2b33d);font-weight:800;letter-spacing:-.01em}
 html.light .pr b{color:#9a6a00}
 .prbox table td:last-child{text-align:right;white-space:nowrap}.prbox b{color:var(--y,#f2b33d)}html.light .prbox b{color:#9a6a00}
+
+/* desktop: menu fixo à direita, aberto por padrão, com botão para minimizar */
+@media(min-width:761px){
+ nav .gwrap .mbtn{order:2;margin-left:2px}
+ nav .gsearch{order:1}
+ .mov{display:none!important}
+ body.menu-on{overflow:auto!important}
+ nav #tabs{left:auto!important;right:12px!important;top:12px!important;bottom:12px!important;width:250px!important;
+  transform:translateX(calc(100% + 30px)) scale(.97)!important;transform-origin:right center!important;opacity:0;visibility:hidden}
+ body.side-on nav #tabs{transform:none!important;opacity:1;visibility:visible}
+ body.side-on nav #tabs button[data-t]{opacity:1!important;transform:none!important}
+ body.side-on{padding-right:274px}
+ body{transition:padding-right .45s cubic-bezier(.22,1,.36,1)}
+ body.side-on nav{z-index:60}
+ .mbtn .mi-col{display:none}
+ body.side-on .mbtn{background:rgba(242,179,61,.14);border-color:rgba(242,179,61,.45);color:var(--y)}
+ nav #tabs .mhead .mx{font-size:0!important}
+ nav #tabs .mhead .mx::after{content:"";width:18px;height:18px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+}
+@media(min-width:761px) and (prefers-reduced-motion:reduce){body{transition:none}}
+
+html.light nav #tabs button[data-t].on{background:linear-gradient(180deg,#f6c453,#e9a92a)!important;border-color:#d99a1c!important;color:#1d1606!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 16px rgba(201,138,20,.25)!important}
+html.light nav #tabs button[data-t].on svg{stroke:#1d1606!important}
 </style>
 </head>
 <body>
@@ -2754,6 +2779,16 @@ async function certAbrir(){const c=await certDesenhar();const url=c.toDataURL("i
 })();
 
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("menu-on")){const x=document.querySelector("#tabs .mx");x?x.click():document.getElementById("mbtn").click()}});
+
+
+/* desktop: menu lateral fixo à direita (abre por padrão, minimiza com o botão) */
+(()=>{const mq=matchMedia("(min-width:761px)"),B=document.body,b=document.getElementById("mbtn"),x=document.getElementById("mx");
+ let pref="on";try{pref=localStorage.getItem("iopiSide")||"on"}catch(e){}
+ const set=on=>{B.classList.toggle("side-on",on);if(b){b.setAttribute("aria-expanded",on);b.setAttribute("aria-label",on?"Minimizar menu":"Abrir menu");b.title=on?"Minimizar menu":"Mostrar menu"}if(x)x.setAttribute("aria-label","Minimizar menu");try{localStorage.setItem("iopiSide",on?"on":"off")}catch(e){}};
+ const apply=()=>{if(mq.matches){B.classList.remove("menu-on");B.classList.toggle("side-on",pref!=="off");if(b)b.setAttribute("aria-expanded",pref!=="off")}else B.classList.remove("side-on")};
+ apply();mq.addEventListener("change",apply);
+ document.addEventListener("click",e=>{if(!mq.matches)return;const t=e.target.closest("#mbtn,#mx");if(!t)return;e.stopImmediatePropagation();e.preventDefault();const on=t.id==="mbtn"?!B.classList.contains("side-on"):false;pref=on?"on":"off";set(on)},true);
+})();
 
 qr();
 /* história da realme */
