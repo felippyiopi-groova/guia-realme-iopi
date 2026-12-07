@@ -919,7 +919,7 @@ header .wrap{position:relative}
 .tbtn .ts-sun{display:block}.tbtn .ts-moon{display:none}
 html.light .tbtn .ts-sun{display:none}html.light .tbtn .ts-moon{display:block}
 @media(max-width:760px){header .wrap{padding-right:48px}.tbtn{top:50%;transform:translateY(-50%);width:36px;height:36px}.tbtn:active{transform:translateY(-50%) scale(.92)}}
-html.tema-trans *,html.tema-trans *::before,html.tema-trans *::after{transition:background-color .35s,border-color .35s,color .35s!important}
+
 
 /* ===== TEMA CLARO ===== */
 html.light{color-scheme:light;--bg:#f6f5f1;--s1:#ffffff;--s2:#f1efea;--line:#e3e0d8;--line2:#cbc7bd;--tx:#18181b;--mut:#5d6068;--y:#b87a08;--yink:#ffffff;--ok:#178a52;--bad:#cf3a3f;--card:#ffffff;--card2:#f1efea;--xp:#0f8f7a;--xpink:#ffffff}
@@ -1551,6 +1551,9 @@ nav #tabs .nt-count{flex:none!important;margin:0 2px!important;padding:clamp(5px
 nav #tabs button[data-t]{flex:1 1 0!important;min-height:34px!important;max-height:64px!important;padding-top:0!important;padding-bottom:0!important;font-size:clamp(13.5px,2.15vh,16px)!important}
 nav #tabs .ti{width:clamp(24px,4.3vh,34px)!important;height:clamp(24px,4.3vh,34px)!important;border-radius:clamp(8px,1.3vh,11px)!important}
 nav #tabs .ti svg{width:clamp(15px,2.5vh,19px)!important;height:clamp(15px,2.5vh,19px)!important}
+
+html.vt-tema::view-transition-old(root),html.vt-tema::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.vt-tema::view-transition-old(root){z-index:1}html.vt-tema::view-transition-new(root){z-index:2}
 </style>
 </head>
 <body>
@@ -2879,7 +2882,12 @@ async function certAbrir(){const c=await certDesenhar();const url=c.toDataURL("i
 /* tema claro/escuro */
 (()=>{const h=document.documentElement,b=$("#tbtn"),m=$("#mtheme");
   const sync=()=>{const l=h.classList.contains("light");b.setAttribute("aria-label",l?"Mudar para tema escuro":"Mudar para tema claro");if(m)m.content=l?"#f6f5f1":"#141518"};sync();
-  b.onclick=()=>{h.classList.add("tema-trans");h.classList.toggle("light");try{localStorage.setItem("iopiTema",h.classList.contains("light")?"claro":"escuro")}catch(e){}sync();setTimeout(()=>h.classList.remove("tema-trans"),450)};
+  b.onclick=()=>{const go=()=>{h.classList.toggle("light");try{localStorage.setItem("iopiTema",h.classList.contains("light")?"claro":"escuro")}catch(e){}sync()};
+    if(!document.startViewTransition||matchMedia("(prefers-reduced-motion: reduce)").matches){go();return}
+    const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    h.classList.add("vt-tema");const t=document.startViewTransition(go);
+    t.ready.then(()=>h.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:520,easing:"cubic-bezier(.4,0,.2,1)",pseudoElement:"::view-transition-new(root)"})).catch(()=>{});
+    t.finished.finally(()=>h.classList.remove("vt-tema"))};
   matchMedia("(prefers-color-scheme: light)").addEventListener("change",e=>{if(localStorage.getItem("iopiTema"))return;h.classList.toggle("light",e.matches);sync()});
 })();
 
