@@ -1696,7 +1696,7 @@ body.barra nav .gsearch:focus-within{border-color:rgba(255,201,21,.6)!important;
 body.barra .gacts{display:flex;align-items:center;gap:8px;flex:none}
 body.barra .gacts .rbtn,body.barra .gacts .tbtn{position:static!important;transform:none!important;width:46px!important;height:46px!important;border-radius:999px!important;right:auto!important;top:auto!important}
 body.barra .gacts .rbtn:active,body.barra .gacts .tbtn:active{transform:scale(.92)!important}
-body.barra .gacts .mbtn{display:inline-flex!important;align-items:center;gap:8px;width:auto!important;height:46px!important;padding:0 20px 0 16px!important;border-radius:999px!important;background:#ffc915!important;border:2px solid #fff0bd!important;color:#1b1200!important;font:700 16px/1 inherit;box-shadow:0 6px 18px rgba(255,201,21,.28)!important;transform:none!important}
+body.barra .gacts .mbtn{display:inline-flex!important;align-items:center;gap:8px;width:auto!important;height:46px!important;padding:0 20px 0 16px!important;border-radius:999px!important;background:#ffc915!important;border:2px solid #fff0bd!important;color:#1b1200!important;font-weight:700;font-size:16px;line-height:1;box-shadow:0 6px 18px rgba(255,201,21,.28)!important;transform:none!important}
 body.barra .gacts .mbtn svg{width:20px!important;height:20px!important}
 body.barra .gacts .mbtn svg .d{opacity:.25}
 body.barra .gacts .mbtn:hover{filter:brightness(1.05);box-shadow:0 0 0 4px rgba(255,201,21,.2),0 8px 22px rgba(255,201,21,.35)!important}
@@ -1750,6 +1750,32 @@ h3,h4{font-weight:750}
 #tabs button[data-t],.fopt,.filt button,.lojasel button,.btn{font-weight:650}
 
 #indicar .sops.n3{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))!important}
+
+/* ===== balão de atualização (estilo barra Real Friday) ===== */
+.updb{display:flex!important;align-items:center;gap:12px!important;grid-template-columns:none!important;grid-template-areas:none!important;width:min(94vw,520px)!important;padding:8px 8px 8px 10px!important;border-radius:999px!important;color:#fff!important;
+ background:rgba(20,21,26,.88)!important;border:1px solid rgba(255,255,255,.12)!important;-webkit-backdrop-filter:blur(16px) saturate(160%)!important;backdrop-filter:blur(16px) saturate(160%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 50px rgba(0,0,0,.45)!important}
+.updb .updi{grid-area:auto!important;flex:none;width:44px;height:44px;border-radius:999px;display:grid;place-items:center;font-size:0;
+ background:radial-gradient(circle at 30% 25%,#ffe58a,#ffc915 60%,#e9a800);box-shadow:0 0 0 4px rgba(255,201,21,.15),0 6px 16px rgba(255,201,21,.35);color:#1b1200;animation:updPulse 2.4s ease-in-out infinite}
+.updb .updi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.updb .updi svg .d{fill:currentColor;opacity:.3;stroke:none}
+@keyframes updPulse{50%{box-shadow:0 0 0 8px rgba(255,201,21,.06),0 6px 16px rgba(255,201,21,.35)}}
+.updb .updt{grid-area:auto!important;flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.updb .updt b{font-size:15px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.updb .updt small{font-size:12.5px;color:rgba(255,255,255,.65);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.updb .updok{grid-area:auto!important;flex:none;display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 18px 0 14px;border-radius:999px;border:2px solid #fff0bd;background:#ffc915;color:#1b1200;font-weight:800;font-size:14.5px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(255,201,21,.3);transition:filter .2s,box-shadow .2s,transform .15s}
+.updb .updok svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.updb .updok:hover{filter:brightness(1.05);box-shadow:0 0 0 4px rgba(255,201,21,.2),0 8px 22px rgba(255,201,21,.4)}
+.updb .updok:active{transform:scale(.96)}
+.updb .updok.gira svg{animation:rGira .7s linear infinite}
+.updb .updx{grid-area:auto!important;flex:none;width:36px;height:36px;border-radius:999px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:rgba(255,255,255,.75);cursor:pointer;transition:color .2s,background .2s}
+.updb .updx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round}
+.updb .updx:hover{color:#fff;background:rgba(255,255,255,.12)}
+html.light .updb{background:rgba(255,255,255,.94)!important;color:#1b1200!important;border-color:rgba(0,0,0,.08)!important;box-shadow:0 18px 50px rgba(0,0,0,.15)!important}
+html.light .updb .updt small{color:rgba(27,18,0,.6)}
+html.light .updb .updx{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.08);color:rgba(27,18,0,.6)}
+@media(max-width:480px){.updb{gap:9px!important;padding:6px 6px 6px 7px!important}.updb .updi{width:38px;height:38px}.updb .updt small{display:none}.updb .updok{height:40px;padding:0 14px 0 12px}.updb .updx{width:32px;height:32px}}
+@media(prefers-reduced-motion:reduce){.updb .updi{animation:none}}
 </style>
 </head>
 <body>
@@ -3240,9 +3266,9 @@ async function certAbrir(){const c=await certDesenhar();const url=c.toDataURL("i
   const marca=async()=>{try{const r=await fetch("/",{method:"HEAD",cache:"no-store"});return r.headers.get("etag")||r.headers.get("last-modified")||r.headers.get("content-length")}catch(e){return null}};
   marca().then(v=>base=v);
   function balao(){if(avisado||$("#updb"))return;avisado=true;const d=document.createElement("div");d.id="updb";d.className="updb";d.setAttribute("role","status");
-    d.innerHTML=`<span class="updi">✨</span><div><b>Tem novidade no Guia</b><small>Atualize para ver a versão mais nova.</small></div><button class="btn sm" id="updok">Atualizar</button><button class="updx" aria-label="Depois">×</button>`;
+    d.innerHTML=`<span class="updi"><svg viewBox="0 0 24 24"><path class="d" d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><div class="updt"><b>Novidade no Guia</b><small>Atualize para ver a versão mais nova.</small></div><button class="updok" id="updok"><svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.6 4.3v4.3h-4.3"/></svg><span>Atualizar</span></button><button class="updx" aria-label="Depois"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button>`;
     document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add("on"));if(navigator.vibrate)navigator.vibrate(15);
-    $("#updok").onclick=()=>{$("#updok").textContent="Atualizando…";recarrega()};
+    $("#updok").onclick=()=>{const b=$("#updok");b.classList.add("gira");b.querySelector("span").textContent="Atualizando…";recarrega()};
     d.querySelector(".updx").onclick=()=>{d.classList.remove("on");setTimeout(()=>d.remove(),400);setTimeout(()=>avisado=false,10*60e3)}}
   const confere=async()=>{if(document.hidden||avisado)return;const v=await marca();if(!v)return;if(base===null){base=v;return}if(v!==base)balao()};
   setInterval(confere,3*60e3);
