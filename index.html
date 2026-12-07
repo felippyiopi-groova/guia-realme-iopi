@@ -1554,6 +1554,21 @@ nav #tabs .ti svg{width:clamp(15px,2.5vh,19px)!important;height:clamp(15px,2.5vh
 
 html.vt-tema::view-transition-old(root),html.vt-tema::view-transition-new(root){animation:none;mix-blend-mode:normal}
 html.vt-tema::view-transition-old(root){z-index:1}html.vt-tema::view-transition-new(root){z-index:2}
+
+.lhc{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;border-radius:10px;transition:opacity .2s}
+.lhc:hover{opacity:.85}
+.lhc:focus-visible{outline:2px solid var(--y);outline-offset:4px}
+.lhx{order:4;flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--mut);transition:transform .35s cubic-bezier(.3,1.4,.5,1),color .2s,border-color .2s}
+.lhx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.lhc:hover .lhx{color:var(--y);border-color:rgba(242,179,61,.5)}
+.lhc.off .lhx{transform:rotate(-90deg)}
+.lhc.off{opacity:.7}
+.lhc.off small{filter:grayscale(.4)}
+#grid .lhsai{animation:lhSai .22s ease forwards}
+#grid .lhentra{animation:gIn .35s cubic-bezier(.2,1,.4,1) both}
+@keyframes lhSai{to{opacity:0;transform:translateY(-8px) scale(.98)}}
+html.light .lhx{background:#fff}
+@media(prefers-reduced-motion:reduce){#grid .lhsai,#grid .lhentra{animation:none}.lhx{transition:none}}
 </style>
 </head>
 <body>
@@ -2124,6 +2139,11 @@ const MARCAS=["realme","Xiaomi","Motorola","Infinix","HONOR"];const MARCA=p=>p.m
 const linhaOf=p=>p.marca?4+MARCAS.indexOf(p.marca):/^note/.test(p.id)?0:/^c/.test(p.id)?1:/^p\d/.test(p.id)?3:/^gt/.test(p.id)?4:2;
 const numOf=p=>{const m=p.nome.replace(/^realme\s+/i,"").match(/\d+/);return m?+m[0]:0};
 const ordem=(a,b)=>linhaOf(a)-linhaOf(b)||(a.tag==="Tablet")-(b.tag==="Tablet")||numOf(a)-numOf(b)||a.nome.localeCompare(b.nome,"pt");
+/* linhas recolhíveis na lista de aparelhos */
+const LHF=(()=>{try{return new Set(JSON.parse(localStorage.getItem("iopiLinhas")||"[]"))}catch(e){return new Set()}})();
+function lhApply(anim){document.querySelectorAll("#grid .lhc").forEach(h=>{const off=LHF.has(h.dataset.l);h.classList.toggle("off",off);h.setAttribute("aria-expanded",!off);
+  let n=h.nextElementSibling;while(n&&!n.classList.contains("lh")){if(off){if(anim&&!n.hidden){n.classList.add("lhsai");const e=n;setTimeout(()=>{if(LHF.has(h.dataset.l)){e.hidden=true}e.classList.remove("lhsai")},220)}else n.hidden=true}else if(n.hidden){n.hidden=false;if(anim){n.classList.remove("lhentra");void n.offsetWidth;n.classList.add("lhentra")}}n=n.nextElementSibling}})}
+function lhToggle(h){const k=h.dataset.l;LHF.has(k)?LHF.delete(k):LHF.add(k);try{localStorage.setItem("iopiLinhas",JSON.stringify([...LHF]))}catch(e){}lhApply(true)}
 const FS={m:"",r:"",bol:false,ed:false,bat:false,hz:false,st:"",pf:"",o:"rec"};
 const PF=[["a","Até R$ 1.500",0,1500],["b","R$ 1.500 a 2.500",1500,2500],["c","R$ 2.500 a 4.000",2500,4000],["d","Acima de R$ 4.000",4000,1e9]];
 const BOL=p=>!p.marca&&(/^c/.test(p.id)||/^note/.test(p.id)||p.id==="p4lite");
@@ -2136,9 +2156,9 @@ const FILT=(p,f)=>f==="all"||(f==="ed"?!!ED[p.id]:f==="5g"?p.s.g5:f==="4g"?!p.s.
 function grid(){const L=P.filter(FOK).sort(ORD[FS.o]||ordem);
   let h="",last=-1;
   if(!L.length)h=`<div class="fempty"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6"/></svg><b>Nenhum aparelho com esses filtros</b><p>Tire um filtro ou limpe tudo para ver a lista completa.</p><button class="btn sm" data-fclear>Limpar filtros</button></div>`;
-  else if(!ORD[FS.o])L.forEach(p=>{const l=linhaOf(p);if(l!==last){last=l;h+=`<h3 class="lh">${LINHAS[l]}<small>${L.filter(x=>linhaOf(x)===l).length}</small></h3>`}h+=card(p)});
+  else if(!ORD[FS.o])L.forEach(p=>{const l=linhaOf(p);if(l!==last){last=l;h+=`<h3 class="lh lhc" data-l="${l}" role="button" tabindex="0" aria-expanded="true" title="Mostrar ou esconder esta linha">${LINHAS[l]}<small>${L.filter(x=>linhaOf(x)===l).length}</small><i class="lhx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></i></h3>`}h+=card(p)});
   else h=`<h3 class="lh">${{pa:"Do menor para o maior preço",pd:"Do maior para o menor preço",bat:"Da maior para a menor bateria"}[FS.o]}<small>${L.length}</small></h3>`+L.map(card).join("");
-  const G=$("#grid");G.innerHTML=h;G.classList.remove("fx");void G.offsetWidth;G.classList.add("fx");fUI(L.length);
+  const G=$("#grid");G.innerHTML=h;G.classList.remove("fx");void G.offsetWidth;G.classList.add("fx");lhApply(false);fUI(L.length);
   document.querySelectorAll(".card").forEach(c=>c.onclick=e=>{const id=c.dataset.id;
     const sw=e.target.closest(".swd");if(sw){e.stopPropagation();const i=+sw.dataset.v,v=VARS(P.find(x=>x.id===id))[i];const im=c.querySelector(".art img");if(im)im.src=v.src;c.querySelector(".art").dataset.v=i;c.querySelectorAll(".swd").forEach(x=>x.classList.toggle("on",x===sw));return}
     if(e.target.closest(".art")){e.stopPropagation();lbOpen(id,+(c.querySelector(".art").dataset.v||0));return}
@@ -3037,6 +3057,9 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.class
  apply();mq.addEventListener("change",apply);
  document.addEventListener("click",e=>{if(!mq.matches)return;const t=e.target.closest("#mbtn,#mx");if(!t)return;e.stopImmediatePropagation();e.preventDefault();const on=t.id==="mbtn"?!B.classList.contains("side-on"):false;pref=on?"on":"off";set(on)},true);
 })();
+
+$("#grid").addEventListener("click",e=>{const h=e.target.closest(".lhc");if(h)lhToggle(h)});
+$("#grid").addEventListener("keydown",e=>{const h=e.target.closest(".lhc");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();lhToggle(h)}});
 
 qr();
 /* história da realme */
