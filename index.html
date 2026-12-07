@@ -1677,6 +1677,48 @@ nav #tabs .mhead .mx svg .d{fill:currentColor!important;stroke:none!important}
  .rfcards{grid-template-columns:1fr}.rfc{min-height:0;border-radius:22px;padding:18px 18px 0}.rfc-art{height:170px}
 }
 @media(prefers-reduced-motion:reduce){.rfkv-art .ph{animation:none}}
+
+/* ===== barra no estilo do site Real Friday ===== */
+body.barra header{display:none!important}
+body.barra nav,html.light body.barra nav{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;margin-top:0!important;padding-top:max(12px,env(safe-area-inset-top))!important;position:sticky;top:0;z-index:60}
+body.barra.menu-on nav{z-index:301!important}
+body.barra nav .gwrap{position:relative;display:flex!important;align-items:center;gap:14px;padding:9px 9px 9px 24px!important;border-radius:999px;isolation:isolate;margin-top:0!important}
+body.barra nav .gwrap::before,body.barra nav .gwrap::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none}
+body.barra nav .gwrap::before{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+body.barra nav .gwrap::after{background:rgba(20,21,26,.86);border:1px solid rgba(255,255,255,.08);opacity:0;transition:opacity .3s}
+body.barra.rolou nav .gwrap::after{opacity:1}
+body.barra.rolou nav .gwrap{box-shadow:0 14px 40px rgba(0,0,0,.35)}
+body.barra nav .brandbar{flex:none;margin:0!important}
+body.barra nav .brandbar svg{height:34px!important;width:auto}
+body.barra nav .gsearch{flex:1;height:46px!important;max-width:none;border-radius:999px!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.1)!important;padding:0 18px!important}
+body.barra nav .gsearch:focus-within{border-color:rgba(255,201,21,.6)!important;background:rgba(255,255,255,.09)!important}
+body.barra .gacts{display:flex;align-items:center;gap:8px;flex:none}
+body.barra .gacts .rbtn,body.barra .gacts .tbtn{position:static!important;transform:none!important;width:46px!important;height:46px!important;border-radius:999px!important;right:auto!important;top:auto!important}
+body.barra .gacts .rbtn:active,body.barra .gacts .tbtn:active{transform:scale(.92)!important}
+body.barra .gacts .mbtn{display:inline-flex!important;align-items:center;gap:8px;width:auto!important;height:46px!important;padding:0 20px 0 16px!important;border-radius:999px!important;background:#ffc915!important;border:2px solid #fff0bd!important;color:#1b1200!important;font:700 16px/1 inherit;box-shadow:0 6px 18px rgba(255,201,21,.28)!important;transform:none!important}
+body.barra .gacts .mbtn svg{width:20px!important;height:20px!important}
+body.barra .gacts .mbtn svg .d{opacity:.25}
+body.barra .gacts .mbtn:hover{filter:brightness(1.05);box-shadow:0 0 0 4px rgba(255,201,21,.2),0 8px 22px rgba(255,201,21,.35)!important}
+body.barra.side-on .gacts .mbtn{background:#ffc915!important;color:#1b1200!important}
+html.light body.barra nav .gwrap::before{background:rgba(255,255,255,.72);border-color:rgba(0,0,0,.08)}
+html.light body.barra nav .gwrap::after{background:rgba(255,255,255,.94);border-color:rgba(0,0,0,.06)}
+html.light body.barra.rolou nav .gwrap{box-shadow:0 12px 32px rgba(0,0,0,.1)}
+html.light body.barra nav .gsearch{background:rgba(0,0,0,.04)!important;border-color:rgba(0,0,0,.08)!important}
+html.light body.barra .gacts .mbtn{background:#ffc915!important;color:#1b1200!important}
+@media(max-width:760px){
+ body.barra nav .gwrap{flex-wrap:wrap;border-radius:24px;padding:8px 8px 8px 14px!important;gap:8px}
+ body.barra nav .brandbar svg{height:28px!important}
+ body.barra .gacts{margin-left:auto}
+ body.barra .gacts .rbtn,body.barra .gacts .tbtn{width:40px!important;height:40px!important}
+ body.barra .gacts .mbtn{height:40px!important;padding:0 12px!important;font-size:14px}
+ body.barra .gacts .mbtn svg{transform:scaleX(-1)}
+ body.barra nav .gsearch{order:3;flex-basis:100%;height:42px!important}
+}
+@media(max-width:360px){body.barra .gacts .mbtn .mbl{display:none}}
+
+body.barra nav .brandbar{order:0!important}body.barra nav .gsearch{order:1!important}body.barra .gacts{order:2!important}
+@media(max-width:760px){body.barra .gacts{order:1!important}body.barra nav .gsearch{order:3!important}}
+@media(max-width:760px){body.barra nav .gwrap{margin:0 10px!important}}
 </style>
 </head>
 <body>
@@ -3194,6 +3236,16 @@ $("#grid").addEventListener("keydown",e=>{const h=e.target.closest(".lhc");if(h&
 
 /* celular: o menu abre sozinho ao entrar no site, para mostrar as opções */
 if(matchMedia("(max-width:760px)").matches)setTimeout(()=>{const b=document.getElementById("mbtn");if(b&&!document.body.classList.contains("menu-on")&&!document.querySelector(".modal.on,.modal.show"))b.click()},650);
+
+
+/* barra única no estilo do site da Real Friday: logo | busca | ações */
+(()=>{const gw=document.querySelector("nav .gwrap"),bb=document.querySelector("header .brandbar"),r=document.getElementById("rbtn"),t=document.getElementById("tbtn"),m=document.getElementById("mbtn");
+ if(!gw||!bb||!r||!t||!m)return;
+ gw.prepend(bb);const a=document.createElement("div");a.className="gacts";a.append(r,t,m);gw.append(a);
+ if(!m.querySelector(".mbl")){const l=document.createElement("span");l.className="mbl";l.textContent="Menu";m.append(l)}
+ document.body.classList.add("barra");
+ const rol=()=>document.body.classList.toggle("rolou",scrollY>12);addEventListener("scroll",rol,{passive:true});rol();
+})();
 
 qr();
 /* história da realme */
