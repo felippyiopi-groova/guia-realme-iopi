@@ -61,7 +61,7 @@ h2{font-size:22px;margin-bottom:4px}
 .filt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.filt button{padding:7px 13px;font-size:13px;cursor:pointer}
 .badge{position:absolute;top:12px;right:12px;font-size:11px;font-weight:800;color:#111;padding:3px 8px;border-radius:99px}
 /* modal */
-.modal{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center}
+.modal{position:fixed;inset:0;z-index:310;display:none;align-items:flex-end;justify-content:center}
 .modal.on{display:flex}
 .sheet{width:100%;max-width:880px;max-height:94vh;overflow:auto;border-radius:26px 26px 0 0;padding:22px 20px 40px;animation:up .28s ease}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
@@ -521,7 +521,7 @@ section>h2:before{content:"";width:5px;height:24px;border-radius:3px;background:
 .swd.on,.swd:hover{border-color:var(--y)}
 .swd.ed{border-style:dashed}
 .swn{font-size:12px;color:var(--mut);margin-left:2px}
-.lb{position:fixed;inset:0;z-index:200;background:rgba(14,15,17,.99);display:none;flex-direction:column;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+.lb{position:fixed;inset:0;z-index:330;background:rgba(14,15,17,.99);display:none;flex-direction:column;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
 .lb.on{display:flex}
 .lbtop{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--tx)}
 .lbtop span{display:flex;flex-direction:column}.lbtop b{font-size:17px}.lbtop small{font-size:14px;color:var(--y)}
@@ -1704,6 +1704,9 @@ body.barra.rolou nav{background:linear-gradient(180deg,var(--bg) 0%,var(--bg) 55
 .updb .updx svg{display:block;margin:0}
 .updb .updok,.updb .updi{align-self:center!important}
 .updb{padding-right:12px!important}
+
+/* botão fechar sempre visível no topo da ficha */
+.sheet>.close{position:sticky;top:0;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 </style>
 </head>
 <body class="barra">
@@ -2372,7 +2375,7 @@ $("#modal").onclick=e=>{if(e.target.id==="modal")closeM()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
 
 /* abas */
-$("#tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(!b)return;
+$("#tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(!b)return;closeM();
   document.querySelectorAll("#tabs button[data-t]").forEach(x=>x.classList.toggle("on",x===b));
   document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.t));scrollTo({top:0})};
 
@@ -3039,7 +3042,7 @@ async function certAbrir(){const c=await certDesenhar();const url=c.toDataURL("i
 
 /* menu lateral no celular */
 (()=>{const mq=matchMedia("(max-width:760px)"),b=$("#mbtn");let y0=0;
-  const set=on=>{document.body.classList.toggle("menu-on",on);b.setAttribute("aria-expanded",on);if(on){y0=scrollY;const a=$("#tabs button.on");if(a)a.focus({preventScroll:true})}};
+  const set=on=>{if(on)closeM();document.body.classList.toggle("menu-on",on);b.setAttribute("aria-expanded",on);if(on){y0=scrollY;const a=$("#tabs button.on");if(a)a.focus({preventScroll:true})}};
   b.onclick=()=>set(!document.body.classList.contains("menu-on"));
   $("#mov").onclick=()=>set(false);$("#mx").onclick=()=>set(false);
   $("#tabs").addEventListener("click",e=>{if(e.target.closest("button[data-t]"))set(false)});
@@ -3117,7 +3120,7 @@ async function certAbrir(){const c=await certDesenhar();const url=c.toDataURL("i
   const aberto=()=>B.classList.contains("menu-on");
   const limpa=()=>{t.style.removeProperty("transform");t.style.removeProperty("transition");t.style.removeProperty("visibility");t.style.removeProperty("opacity");ov.style.removeProperty("opacity");ov.style.removeProperty("transition")};
   addEventListener("touchstart",e=>{if(!mq.matches||e.touches.length>1)return;const p=e.touches[0];x0=p.clientX;y0=p.clientY;dx=0;t0=performance.now();
-    if(!aberto()&&x0<=26)modo="abrir";else if(aberto())modo="fechar";else modo=null;
+    const lbx=document.getElementById("lb");if(!aberto()&&x0<=26&&!document.querySelector(".modal.on")&&!(lbx&&getComputedStyle(lbx).display!=="none"))modo="abrir";else if(aberto())modo="fechar";else modo=null;
     if(modo){W=t.getBoundingClientRect().width||300}},{passive:true});
   addEventListener("touchmove",e=>{if(!modo)return;const p=e.touches[0];dx=p.clientX-x0;const dy=p.clientY-y0;
     if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dx)<12){modo=null;limpa();return}
