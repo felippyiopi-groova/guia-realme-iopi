@@ -1569,6 +1569,40 @@ html.vt-tema::view-transition-old(root){z-index:1}html.vt-tema::view-transition-
 @keyframes lhSai{to{opacity:0;transform:translateY(-8px) scale(.98)}}
 html.light .lhx{background:#fff}
 @media(prefers-reduced-motion:reduce){#grid .lhsai,#grid .lhentra{animation:none}.lhx{transition:none}}
+
+/* ===== Qual indicar: novo visual ===== */
+#indicar .sond{grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr)!important;gap:20px!important}
+#indicar .sstep{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:22px;padding:22px 22px 18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+#indicar .sprog{height:4px;border-radius:99px;background:rgba(255,255,255,.07);margin:14px 0 16px;overflow:hidden}
+#indicar .sprog i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#f8c955,#eaa92b);transition:width .45s cubic-bezier(.3,1,.4,1)}
+#indicar .snum{font-size:12.5px!important;color:var(--mut)!important;margin:0 0 4px!important}
+#indicar .sgt2{font-size:clamp(20px,2vw,24px)!important;margin:0 0 12px!important;letter-spacing:-.01em}
+.sfala{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px;padding:11px 14px;border-radius:14px;background:rgba(242,179,61,.08);border:1px solid rgba(242,179,61,.25);font-size:14px;line-height:1.4;color:var(--tx)}
+.sfala svg{flex:none;width:18px;height:18px;margin-top:2px;fill:none;stroke:var(--y);stroke-width:2;stroke-linejoin:round}
+.sfala small{display:block;font-size:11.5px;font-weight:700;color:var(--y);margin-bottom:1px}
+#indicar .sops{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))!important;gap:10px!important}
+#indicar .sops.n2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#indicar .sop2{display:grid!important;grid-template-columns:auto 1fr auto;align-items:center;gap:12px!important;padding:13px 14px!important;min-height:70px;border-radius:16px!important;background:var(--card)!important;transition:border-color .2s,background .2s,transform .2s cubic-bezier(.3,1.5,.5,1)!important}
+#indicar .sop2:hover{transform:translateY(-2px);border-color:rgba(242,179,61,.5)!important}
+#indicar .sop2:active{transform:scale(.98)}
+#indicar .soi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(242,179,61,.1);border:1px solid rgba(242,179,61,.25);color:var(--y)}
+#indicar .soi svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#indicar .sot{display:flex;flex-direction:column;gap:2px;min-width:0}
+#indicar .sot b{font-size:15.5px;line-height:1.25;white-space:normal}
+#indicar .sot small{font-size:12.5px;font-weight:500;color:var(--mut);line-height:1.3}
+#indicar .sop2 kbd{display:none!important}
+#indicar .sop2 i{grid-column:3}
+#indicar .sop2.on{background:rgba(242,179,61,.12)!important;border-color:var(--y)!important;box-shadow:0 0 0 3px rgba(242,179,61,.15)!important}
+#indicar .sop2.on .soi{background:var(--y);color:#1d1606;border-color:var(--y)}
+#indicar .sr{position:sticky;top:84px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:22px;padding:20px}
+#indicar .stabs{gap:6px!important}
+html.light #indicar .sstep,html.light #indicar .sr{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.05)}
+html.light #indicar .sop2{background:#faf9f6!important}
+html.light #indicar .sprog{background:rgba(0,0,0,.07)}
+html.light .sfala{background:#fff8e6;border-color:#f1d79a}
+html.light .sfala small,html.light #indicar .soi{color:#9a6a00}
+@media(min-width:761px){#indicar .sops{grid-template-columns:repeat(2,minmax(0,1fr))!important}#indicar .sops.n3{grid-template-columns:repeat(3,minmax(0,1fr))!important}#indicar .stabs{margin-bottom:18px!important}}
+@media(max-width:760px){#indicar .sond{grid-template-columns:1fr!important}#indicar .sstep{padding:16px 14px}#indicar .sops,#indicar .sops.n2,#indicar .sops.n3{grid-template-columns:1fr!important}#indicar .sop2{min-height:62px}#indicar .sr{position:static}}
 </style>
 </head>
 <body>
@@ -2146,7 +2180,7 @@ function lhApply(anim){document.querySelectorAll("#grid .lhc").forEach(h=>{const
 function lhToggle(h){const k=h.dataset.l;LHF.has(k)?LHF.delete(k):LHF.add(k);try{localStorage.setItem("iopiLinhas",JSON.stringify([...LHF]))}catch(e){}lhApply(true)}
 const FS={m:"",r:"",bol:false,ed:false,bat:false,hz:false,st:"",pf:"",o:"rec"};
 const PF=[["a","Até R$ 1.500",0,1500],["b","R$ 1.500 a 2.500",1500,2500],["c","R$ 2.500 a 4.000",2500,4000],["d","Acima de R$ 4.000",4000,1e9]];
-const BOL=p=>!p.marca&&(/^c/.test(p.id)||/^note/.test(p.id)||p.id==="p4lite");
+const BOL=p=>(((typeof TIER!=="undefined"&&TIER)&&TIER[p.id])||1)<3;
 const STG=p=>{const t=[...((VERS[p.id]||[])[0]||["256 GB"]),...(PRC(p.id)||[]).map(x=>x[0])].join(" ");const o=new Set();(t.match(/\d+\s*(?:GB|TB)/g)||[]).forEach(m=>{let n=parseInt(m);if(/TB/.test(m))n*=1024;if(n>=64)o.add(n)});return[...o]};
 const LOJA_R=()=>lojaP()!=="multi";
 const FOK=p=>(!LOJA_R()||!p.marca)&&(!FS.m||MARCA(p)===FS.m)&&(!FS.r||(FS.r==="5g"?p.s.g5:!p.s.g5))&&(!FS.bol||BOL(p))&&(!FS.ed||!!ED[p.id])&&(!FS.bat||p.s.bat>=6000)&&(!FS.hz||p.s.hz>=120)&&(!FS.st||STG(p).includes(+FS.st))&&(!FS.pf||(()=>{const f=PF.find(x=>x[0]===FS.pf),v=precoMin(p.id);return!!v&&v>=f[2]&&v<f[3]})());
@@ -2190,7 +2224,7 @@ function fPanel(){const L=lojaP()==="multi"?"multimarcas":"realme";
    <div class="fgr"><h5>Ordenar</h5><div class="fops">${ch("o","rec","Recomendado",{})}${ch("o","pa","Menor preço",{})}${ch("o","pd","Maior preço",{})}${ch("o","bat","Maior bateria",{})}</div></div>
    <div class="fgr"><h5>Faixa de preço <em>loja ${L}</em></h5><div class="fops">${PF.map(f=>ch("pf",f[0],f[1],{pf:f[0]})).join("")}</div></div>
    <div class="fgr"><h5>Armazenamento</h5><div class="fops">${st.map(v=>ch("st",v,v>=1024?"1 TB":v+" GB",{st:String(v)})).join("")}</div></div>
-   <div class="fgr"><h5>Destaques</h5>${sw("bol","Entra no boleto","Linhas C e Note e o P4 Lite")}${sw("ed","Edições especiais","Versões de colecionador")}${sw("bat","Bateria grande","6.000 mAh ou mais")}${sw("hz","Tela fluida","120 Hz ou mais")}</div>
+   <div class="fgr"><h5>Destaques</h5>${sw("bol","Entra no boleto","Entrada e intermediários")}${sw("ed","Edições especiais","Versões de colecionador")}${sw("bat","Bateria grande","6.000 mAh ou mais")}${sw("hz","Tela fluida","120 Hz ou mais")}</div>
   </div>
   <div class="fpf"><button class="btn sm ghost" data-fclear>Limpar</button><button class="btn sm" data-fclose>Ver ${P.filter(FOK).length} aparelhos</button></div>`}
 function fOpen(w,on){
@@ -2277,10 +2311,12 @@ const PICK3=L=>{if(!MULTI())return L.slice(0,3);const out=[],used=new Set();for(
 function lojaUI(){document.querySelectorAll(".lojasel button").forEach(b=>b.classList.toggle("on",b.dataset.loja===LOJA));document.querySelectorAll(".lojainfo").forEach(e=>e.textContent=e.closest("#quiz")?(MULTI()?"Perguntas sobre todas as marcas, a realme e a XPANSE.":"Perguntas só sobre a realme e a XPANSE."):(MULTI()?"Mostra todas as marcas.":"Mostra só aparelhos realme."))}
 document.addEventListener("click",e=>{const b=e.target.closest(".lojasel button");if(!b)return;LOJA=b.dataset.loja;try{localStorage.setItem("iopiLoja",LOJA)}catch(_){}lojaUI();prUpd();if(typeof grid==="function")grid();if(typeof sondRender==="function")sondRender();try{if(!(QS.length&&qi<QS.length)){QS=[];qr()}}catch(_){}});
 /* recomendador: sondagem ao vivo */
-const BOLETO_OK=id=>/^c/.test(id)||/^note/.test(id)||id==="p4lite";
+const BOLETO_OK=id=>((TIER&&TIER[id])||1)<3;
 const NUMERICA=["12","12pro","r14","14pro","14proplus","15pro","16","16pro","16x","gt7","gt8pro","p4power"];
 /* faixa por qualidade do aparelho (chip, tela, câmera, construção): 1 entrada, 2 intermediário, 3 premium */
-const TIER={
+var TIER={
+ "13":3,"13plus":3,"14t":3,"15t":3,gt6:3,
+ c855g:2,c755g:2,c85pro:2,c67:2,c65:2,
  /* premium: igual, próximo ou acima do realme 12 5G (tela Full HD+/AMOLED, 5G ou câmera de 108 MP+) */
  gt8pro:3,gt7:3,"16pro":3,"15pro":3,"14proplus":3,"12pro":3,"12":3,r14:3,"14pro":3,p4power:3,"16":3,"16x":3,
  mipocox7:3,mirn145g:3,mirn14:3,homagic7lite:3,ixhot60pro:3,mog47:3,
@@ -2295,17 +2331,23 @@ const txtOf=p=>(p.ficha.map(f=>f[1]).join(" ")+" "+p.fortes.join(" ")+" "+p.tl).
 const has69=p=>/ip69/.test(txtOf(p)),mil=p=>/militar|mil-std|armorshell/.test(txtOf(p)),oled=p=>/amoled|oled/.test(txtOf(p));
 const maxRom=p=>{const v=VERS[p.id]?VERS[p.id][1]:"256";return /1 ?tb|512/i.test(v)?512:/256/.test(v)?256:128};
 const SQ=[
- {k:"pag",t:"Como o cliente vai pagar?",multi:false,o:[["cartao","Cartão de crédito"],["pix","Pix ou dinheiro"],["boleto","Boleto"]]},
- {k:"pri",t:"O que ele mais quer?",multi:false,o:[["cam","Câmera e zoom"],["jogo","Jogos e desempenho"],["bat","Bateria que dura"],["res","Aguentar água e queda"],["tela","Tela bonita e leve"],["simples","Uso simples"]]},
- {k:"g5",t:"Precisa de 5G?",multi:false,o:[["sim","Sim, quer 5G"],["tanto","Tanto faz"]]},
- {k:"faixa",t:"Quanto quer investir?",multi:false,o:[["top","Premium"],["meio","Intermediário"],["entrada","Entrada"]]},
- {k:"uso",t:"Como usa o celular no dia a dia?",multi:false,o:[["redes","Redes sociais e vídeo"],["rua","Trabalho na rua"],["fotos","Fotos e posts"],["joga","Joga bastante"],["basico","WhatsApp, ligação e banco"]]},
- {k:"mem",t:"Guarda muita coisa (fotos, vídeos, apps)?",multi:false,o:[["256","Sim, quer 256 GB ou mais"],["tanto","Tanto faz"]]}
+ {k:"pag",t:"Como o cliente vai pagar?",f:"“Vai querer parcelar no cartão ou prefere pagar à vista?”",o:[["cartao","Cartão de crédito","Parcelado ou à vista","card"],["pix","Pix ou dinheiro","Pagamento à vista","cash"],["boleto","Boleto","Só entrada e intermediários","doc"]]},
+ {k:"pri",t:"O que é mais importante para ele?",f:"“Se o celular tivesse que ser muito bom numa coisa só, qual seria?”",o:[["cam","Câmera","Fotos, zoom e vídeo","cam"],["jogo","Desempenho","Jogos e apps pesados","bolt"],["bat","Bateria","Que dure o dia todo","bat"],["res","Resistência","Água, poeira e queda","shield"],["tela","Tela","Bonita, fluida e leve","screen"],["simples","Simplicidade","Fácil de usar","smile"]]},
+ {k:"g5",t:"Ele precisa de 5G?",f:"“Você usa muita internet na rua, tipo vídeo e chamada de vídeo?”",o:[["sim","Sim, quer 5G","Internet mais rápida onde tem sinal","g5"],["tanto","Tanto faz","O 4G atende bem","g4"]]},
+ {k:"faixa",t:"Quanto ele pretende investir?",f:"“Você já tem um valor em mente para o celular novo?”",o:[["top","Premium","O melhor da loja, do 12 5G para cima","crown"],["meio","Intermediário","Equilíbrio entre preço e recursos","scale"],["entrada","Entrada","O mais em conta","tag"]]},
+ {k:"uso",t:"Como ele usa o celular no dia a dia?",f:"“Me conta: no que você mais usa o celular hoje?”",o:[["redes","Redes sociais e vídeo","Instagram, TikTok, YouTube","play"],["rua","Trabalho na rua","Pega chuva, sol e cai","pin"],["fotos","Fotos e posts","Tira foto de tudo","img"],["joga","Joga bastante","Free Fire, PUBG e afins","pad"],["basico","WhatsApp, ligação e banco","Uso básico","chat"]]},
+ {k:"mem",t:"Quanto espaço ele precisa?",f:"“Seu celular atual vive avisando que a memória está cheia?”",o:[["256","256 GB ou mais","Muitas fotos, vídeos e apps","box"],["tanto","Tanto faz","Uso leve, pouca coisa salva","feather"]]}
 ];
+const SICO={card:'<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18M7 15h3"/>',cash:'<rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 10v4M17.5 10v4"/>',doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15.5h5"/>',
+cam:'<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',bolt:'<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',bat:'<rect x="3" y="7.5" width="16" height="9" rx="2.2"/><path d="M21 10.5v3M6.5 10.5v3M9.5 10.5v3M12.5 10.5v3"/>',shield:'<path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z"/><path d="M9 12l2 2 4-4"/>',screen:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M9 6.5l6 0M9 10l4 0"/>',smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14c1 1.5 2.1 2 3.5 2s2.5-.5 3.5-2M9 9.5h.01M15 9.5h.01"/>',
+g5:'<path d="M5 12a10 10 0 0 1 14 0M8 15a6 6 0 0 1 8 0M12 18.5h.01"/>',g4:'<path d="M8 15a6 6 0 0 1 8 0M12 18.5h.01"/><path d="M5 12a10 10 0 0 1 14 0" opacity=".35"/>',
+crown:'<path d="M4 8l4 4 4-6 4 6 4-4-2 11H6z"/>',scale:'<path d="M12 4v16M6 20h12M4 8h16M7 8l-3 6h6zM17 8l-3 6h6z"/>',tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+play:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',img:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/>',pad:'<path d="M7 8h10a4 4 0 0 1 4 4v1.5a3.5 3.5 0 0 1-6.4 2H9.4A3.5 3.5 0 0 1 3 13.5V12a4 4 0 0 1 4-4z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/>',chat:'<path d="M4 18.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7z"/><path d="M8 9h8M8 12.5h5"/>',
+box:'<path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/>',feather:'<path d="M20 4c-6 0-12 4-13 11l-3 5"/><path d="M8 15c4 0 8-2 10-6"/>'};
 let ANS={};
 const on=(k,v)=>ANS[k]&&ANS[k].includes(v);
 function score(p){
-  if(!MULTI()&&on("pag","boleto")&&!BOLETO_OK(p.id))return {out:"Não sai no boleto"};
+  if(on("pag","boleto")&&!BOLETO_OK(p.id))return {out:"Premium: não entra no boleto"};
   {const tf=TIER[p.id]||1,qf=on("faixa","top")?3:on("faixa","meio")?2:on("faixa","entrada")?1:0;if(qf&&tf!==qf)return {out:"É da faixa "+FAIXA_N[tf]}}
   if(on("g5","sim")&&!p.s.g5)return {out:"Não tem 5G"};
   if(on("mem","256")&&maxRom(p)<256)return {out:"Não tem versão de 256 GB"};
@@ -2341,7 +2383,7 @@ function sondRender(){
     $("#sq").innerHTML=`<div class="sstep">${dots}<p class="snum">Sondagem concluída</p><h3 class="sgt2">Pronto. Veja a indicação.</h3>${chips?`<div class="schips">${chips}</div><p class="shint">Toque numa resposta para mudar.</p>`:`<p class="sempty">Nenhuma resposta marcada.</p>`}<div class="snav"><button class="lnkb" id="sback">Voltar</button><button class="btn" id="sreset">Nova sondagem</button></div></div>`;
   } else {
     const q=SQ[STEP];
-    $("#sq").innerHTML=`<div class="sstep">${dots}<p class="snum">Pergunta ${STEP+1} de ${tot}</p><h3 class="sgt2">${q.t.replace(/ \(.*\)/,"")}</h3><div class="sops n${q.o.length}">${q.o.map(([v,l],j)=>`<button class="sop${on(q.k,v)?" on":""}" data-v="${v}"><kbd>${j+1}</kbd><span>${l}</span><i></i></button>`).join("")}</div><div class="snav">${STEP?`<button class="lnkb" id="sback">← Voltar</button>`:"<span></span>"}<span class="snr">${Object.keys(ANS).length?`<button class="lnkb" id="sreset">Recomeçar</button>`:""}<button class="lnkb" id="sskip">Pular</button></span></div></div>`;
+    $("#sq").innerHTML=`<div class="sstep">${dots}<p class="snum">Pergunta ${STEP+1} de ${tot}</p><h3 class="sgt2">${q.t}</h3>${q.f?`<p class="sfala"><svg viewBox="0 0 24 24"><path d="M4 18.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7z"/></svg><span><small>Pergunte assim</small>${q.f}</span></p>`:""}<div class="sops n${q.o.length}">${q.o.map(([v,l,d,ic],j)=>`<button class="sop sop2${on(q.k,v)?" on":""}" data-v="${v}"><span class="soi"><svg viewBox="0 0 24 24">${SICO[ic]||""}</svg></span><span class="sot"><b>${l}</b>${d?`<small>${d}</small>`:""}</span><kbd>${j+1}</kbd><i></i></button>`).join("")}</div><div class="snav">${STEP?`<button class="lnkb" id="sback">← Voltar</button>`:"<span></span>"}<span class="snr">${Object.keys(ANS).length?`<button class="lnkb" id="sreset">Recomeçar</button>`:""}<button class="lnkb" id="sskip">Pular</button></span></div></div>`;
     document.querySelectorAll("#sq .sop").forEach(b=>b.onclick=()=>{ANS[q.k]=[b.dataset.v];document.querySelectorAll("#sq .sop").forEach(x=>x.classList.toggle("on",x===b));setTimeout(()=>{STEP++;sondRender()},220)});
     $("#sskip").onclick=()=>{STEP++;sondRender()};
   }
@@ -2358,7 +2400,7 @@ function sondRender(){
     o+=`<button class="sbest" onclick="openP('${f.p.id}')"><span class="sbimg">${phone(f.p,150)}</span><span class="sbtx"><small>Melhor opção</small><b>${f.p.nome}</b>${f.why.length?`<span class="sw">${f.why.slice(0,4).map(w=>`<span>${w}</span>`).join("")}</span>`:""}<em>Abrir roteiro</em></span></button>`;
     o+=top.slice(1).map((r,i)=>`<button class="salt" onclick="openP('${r.p.id}')"><span class="saimg">${phone(r.p,64)}</span><span><small>${i+2}ª opção</small><b>${r.p.nome}</b></span><i>›</i></button>`).join("");}
   if(n&&porMarca.length>1)o+=`<div class="spm"><b>Melhor de cada marca</b>${porMarca.map(r=>`<button class="salt" onclick="openP('${r.p.id}')"><span class="saimg">${phone(r.p,48)}</span><span><small>${MARCA_DE(r.p)}</small><b>${r.p.nome}</b></span><i>›</i></button>`).join("")}</div>`;
-  if(on("pag","boleto"))o+=MULTI()?`<div class="snote">Confira com a loja quais marcas e modelos entram no boleto antes de fechar.</div>`:`<div class="snote">No boleto entram só a linha C, a linha Note e o P4 Lite.</div>`;
+  if(on("pag","boleto"))o+=`<div class="snote">No boleto entram os aparelhos de entrada e intermediários. Os premium (do 12 5G para cima) não entram.</div>`;
   if(n&&out.length)o+=`<details class="sout"><summary>${out.length} aparelho${out.length>1?"s ficam":" fica"} de fora</summary>${out.map(r=>`<div>${r.p.nome.replace("realme ","")}<small>${r.out}</small></div>`).join("")}</details>`;
   $("#sr").innerHTML=o;
   const sb=$("#sbar");if(n&&top[0]&&!done){sb.hidden=false;sb.innerHTML=`<span class="sbimg2">${phone(top[0].p,44)}</span><span><small>Indicação agora</small><b>${top[0].p.nome}</b></span><button class="btn" onclick="document.getElementById('sr').scrollIntoView({behavior:'smooth',block:'start'})">Ver</button>`}else sb.hidden=true;
@@ -2475,8 +2517,8 @@ const QB=[
 ["Atendimento","Qual é a melhor forma de começar a sondagem?",["Falar a ficha técnica","Perguntar como a pessoa usa o celular","Mostrar o mais caro","Perguntar o modelo da concorrência"],1,"Primeiro entenda o uso; depois ofereça o aparelho que resolve a dor do cliente.",1],
 ["Atendimento","Cliente pergunta se o celular é “à prova d’água”. Resposta correta:",["Sim, pode mergulhar","É resistente à água, mas não é à prova d’água e a garantia não cobre líquido","Só se usar capinha","Depende da cor"],1,"Certificação IP é resistência, não garantia contra dano por líquido.",1],
 ["Atendimento","Cliente quer 5G, mas no bairro dele a operadora ainda não tem 5G. O que explicar?",["Que o 5G funciona em qualquer lugar","Que o 5G só faz diferença onde há cobertura; um 4G bom atende hoje","Que ele precisa trocar de operadora","Que o 4G vai parar de funcionar"],1,"5G só entrega velocidade onde há cobertura. Ofereça o que resolve o uso dele.",1],
-["Boleto","No boleto, quais aparelhos podem ser oferecidos?",["Todos os aparelhos","Linha C, linha Note e P4 Lite","Só a linha numérica","Linha GT e linha C"],1,"No boleto entram só a linha C, a linha Note e o P4 Lite.",1],
-["Boleto","Qual destes NÃO entra no boleto?",["realme C71","realme Note 70","realme P4 Lite","realme P4 Power 5G"],3,"P4 Power, linha GT e linha numérica (12, 14, 15 e 16) ficam fora do boleto.",1],
+["Boleto","No boleto, quais aparelhos podem ser oferecidos?",["Todos os aparelhos","Os de entrada e intermediários","Só a linha numérica","Só os premium"],1,"No boleto entram os aparelhos de entrada e intermediários; os premium (do 12 5G para cima) não entram.",1],
+["Boleto","Qual destes NÃO entra no boleto?",["realme C71","realme Note 70","realme P4 Lite","realme P4 Power 5G"],3,"Os premium (do 12 5G para cima: linha numérica, linha GT e P4 Power) ficam fora do boleto.",1],
 ["Boleto","Cliente vai pagar no boleto e quer o celular mais resistente à água. O que oferecer?",["realme 14 5G","realme GT 7 5G","realme C85","realme 16 5G"],2,"No boleto, o C85 é a opção com IP69. 14 5G, GT 7 e 16 5G não entram no boleto.",1],
 ["Boleto","Cliente no boleto quer bateria que dure bastante. Qual faz sentido?",["realme P4 Power 5G","realme C85","realme 15 Pro 5G","realme GT 8 Pro"],1,"O C85 tem 7.000 mAh e entra no boleto; os outros três não entram.",1],
 ["Cliente","Motorista de aplicativo reclama que a bateria acaba antes do fim do turno (pagamento no cartão).",["realme P4 Power 5G","realme Note 80","realme 12 5G","realme C71"],0,"O P4 Power tem 10.001 mAh, a maior bateria da linha, e carga de 80 W.",2],
@@ -2536,7 +2578,7 @@ function fresh(pool,n){const seen=ls("iopiSeen")||{};
   const t=Date.now();L.forEach((q,i)=>seen[q[1]]=t+i);ls("iopiSeen",seen);return L}
 function genL1(n){const L=MIX(shuf(POOL()));const out=[];
   for(const p of L){if(out.length>=n)break;const t=Math.random();
-    if(t<.5&&!MULTI()){const ok=BOLETO_OK(p.id);out.push(["Boleto",`O ${p.nome} entra no boleto?`,["Sim, entra no boleto","Não, fica fora do boleto"],ok?0:1,ok?`Entra: no boleto valem a linha C, a linha Note e o P4 Lite.`:`Fica fora: no boleto só entram a linha C, a linha Note e o P4 Lite.`,1])}
+    if(t<.5&&!MULTI()){const ok=BOLETO_OK(p.id);out.push(["Boleto",`O ${p.nome} entra no boleto?`,["Sim, entra no boleto","Não, fica fora do boleto"],ok?0:1,ok?`Entra: no boleto valem os aparelhos de entrada e intermediários.`:`Fica fora: é premium (do 12 5G para cima), e premium não entra no boleto.`,1])}
     else{out.push(["Ficha",`O ${p.nome} tem 5G?`,["Sim, é 5G","Não, é 4G"],p.s.g5?0:1,`O ${p.nome} é ${p.s.g5?"5G":"4G"}. Confira sempre na ficha antes de prometer 5G ao cliente.`,1])}}
   return out}
 function start(lv){LVL=lv;N=lv===3?12:10;QNAME=($("#qname")&&$("#qname").value.trim())||QNAME;ls("iopiNome",QNAME);
