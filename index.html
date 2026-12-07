@@ -1776,6 +1776,11 @@ html.light .updb .updt small{color:rgba(27,18,0,.6)}
 html.light .updb .updx{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.08);color:rgba(27,18,0,.6)}
 @media(max-width:480px){.updb{gap:9px!important;padding:6px 6px 6px 7px!important}.updb .updi{width:38px;height:38px}.updb .updt small{display:none}.updb .updok{height:40px;padding:0 14px 0 12px}.updb .updx{width:32px;height:32px}}
 @media(prefers-reduced-motion:reduce){.updb .updi{animation:none}}
+
+/* iPhone/app instalado: a barra encosta no topo sem espaço duplo */
+html.pwa body.barra nav{top:0!important;padding-top:calc(env(safe-area-inset-top) + 8px)!important}
+body.barra nav{padding-bottom:6px}
+body.barra.rolou nav{background:linear-gradient(180deg,var(--bg) 0%,var(--bg) 55%,transparent 100%)!important}
 </style>
 </head>
 <body>
