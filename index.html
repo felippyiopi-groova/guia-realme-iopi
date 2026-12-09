@@ -1900,7 +1900,7 @@ html:not(.light) #filaP .pp{background:#1c1d21}
 #filaP .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 #filaP .acts button{flex:1 1 auto;font-family:inherit;font-weight:800;font-size:14px;padding:13px 12px;border-radius:14px;border:0;cursor:pointer}
 #filaP .acts .go{background:#ffc915;color:#1a1300;flex-basis:100%}#filaP .acts .no{background:var(--line);color:var(--ink)}
-#printTab .fpag{display:grid;grid-template-columns:repeat(2,12cm);grid-auto-rows:8cm;gap:0;justify-content:center;align-content:start;break-after:page;page-break-after:always}
+#printTab .fpag{display:grid;grid-template-columns:repeat(2,12cm);gap:7mm 10mm;justify-content:center;align-content:start;break-after:page;page-break-after:always}
 #printTab .fpag:last-child{break-after:auto;page-break-after:auto}
 #printTab .fpag .ptwrap{outline:.2mm dashed #999;outline-offset:-.1mm}
 html.so-tabela #printTab .fpag{margin-bottom:6mm}
@@ -1908,6 +1908,10 @@ html.so-tabela #printTab .fpag{margin-bottom:6mm}
 html.so-tabela #printTab.fila{width:297mm}
 @media screen and (max-width:800px){html.so-tabela #printTab.fila{width:auto}}
 @media(max-width:520px){#pcfx .acts{flex-wrap:wrap}#pcfx .acts .add{flex-basis:100%;order:-1}}
+
+/* espaço de corte e informação discreta embaixo de cada etiqueta */
+#printTab .ptcell{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1.2mm}
+#printTab .ptinfo{font-family:Poppins,Figtree,sans-serif;font-size:6.5pt;color:#9a9a9a;letter-spacing:.02em;line-height:1;white-space:nowrap}
 </style>
 </head>
 <body class="barra">
@@ -3768,7 +3772,7 @@ function pcfFit(html){const d=document.createElement("div");d.style.cssText="pos
  if(c){let k=parseFloat(c.style.getPropertyValue("--cf"))||11.6;while(k>5.5&&c.getBoundingClientRect().right>tr.right-tr.width*.035){k-=.3;c.style.setProperty("--cf",k.toFixed(1)+"pt")}}
  const out=d.innerHTML;d.remove();return out}
 function montarPrecif(id,vi,inc,sel){let el=document.getElementById("printTab");if(!el){el=document.createElement("div");el.id="printTab";document.body.appendChild(el)}el.classList.remove("fila");
- el.innerHTML=`<p class="ptdica">Imprima em tamanho real (100%) e corte na linha tracejada.</p><div class="ptwrap">${pcfFit(pcfHTML(id,vi,inc,sel))}</div>`}
+ el.innerHTML=`<p class="ptdica">Imprima em tamanho real (100%) e corte na linha tracejada.</p><div class="ptcell"><div class="ptwrap">${pcfFit(pcfHTML(id,vi,inc,sel))}</div><div class="ptinfo">Precificador 12 × 8 cm · Desenvolvido pelo IOPI · Guia do vendedor</div></div>`}
 const PCF={id:null,vi:0,inc:200,cores:null};
 function pcfRender(){const x=document.getElementById("pcfx");if(!x)return;const p=P.find(q=>q.id===PCF.id),T=pcfTab()[PCF.id]||[],cs=pcfCores(p);
  x.querySelector("h4").textContent="Precificador · "+p.nome.replace(/\s*\(.*\)/,"");
@@ -3834,7 +3838,7 @@ function filaAbrir(re){let pn=document.getElementById("filaP");
 function montarFila(lista){let el=document.getElementById("printTab");if(!el){el=document.createElement("div");el.id="printTab";document.body.appendChild(el)}
  el.classList.add("fila");const pags=[];for(let i=0;i<lista.length;i+=POR_FOLHA)pags.push(lista.slice(i,i+POR_FOLHA));
  const salva=LOJA;
- el.innerHTML=`<p class="ptdica">Imprima em tamanho real (100%), folha A4 deitada. Corte nas linhas tracejadas.</p>`+pags.map(pg=>`<div class="fpag">${pg.map(it=>{try{LOJA=it.l||salva}catch(e){}const t=(it.l==="multi"?PRECO:PRECO_R)[it.id];if(!t)return "";return `<div class="ptwrap">${pcfFit(pcfHTML(it.id,Math.min(it.vi,t.length-1),it.inc,it.c))}</div>`}).join("")}</div>`).join("");
+ el.innerHTML=`<p class="ptdica">Imprima em tamanho real (100%), folha A4 deitada. Corte nas linhas tracejadas.</p>`+pags.map(pg=>`<div class="fpag">${pg.map(it=>{try{LOJA=it.l||salva}catch(e){}const t=(it.l==="multi"?PRECO:PRECO_R)[it.id];if(!t)return "";return `<div class="ptcell"><div class="ptwrap">${pcfFit(pcfHTML(it.id,Math.min(it.vi,t.length-1),it.inc,it.c))}</div><div class="ptinfo">Precificador 12 × 8 cm · Desenvolvido pelo IOPI · Guia do vendedor</div></div>`}).join("")}</div>`).join("");
  try{LOJA=salva}catch(e){}}
 function pagDeitada(on){let st=document.getElementById("pgDeit");if(on&&!st){st=document.createElement("style");st.id="pgDeit";st.textContent="@media print{@page{size:A4 landscape;margin:8mm}}";document.head.appendChild(st)}if(!on&&st)st.remove()}
 const filaURL=()=>FILA.map(it=>[it.id,it.vi,it.inc,(it.c||[]).join("."),it.c?1:0,it.l==="multi"?"m":"r"].join("~")).join("|");
