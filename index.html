@@ -1727,7 +1727,7 @@ html.natal.light .nbtn{color:#3b7bc4!important}
 @media(max-width:380px){body.barra .gacts{gap:6px}body.barra .gacts .rbtn,body.barra .gacts .tbtn{width:38px!important;height:38px!important}}
 /* aparelho fraco: efeitos mais leves */
 html.leve .nt-lights b::after{animation:ntLeve 2.2s ease-in-out infinite!important;animation-delay:calc(var(--i)*-.11s)!important;box-shadow:0 0 5px 1px var(--c)!important}
-@keyframes ntLeve{0%,100%{opacity:.3}50%{opacity:1}}
+html.leve .nt-lights b.pop::after,html .nt-lights b.pop::after{animation:ntPop .7s ease-out!important}@keyframes ntLeve{0%,100%{opacity:.3}50%{opacity:1}}
 
 /* rodapé de Natal: aurora, casinhas, renas e ho ho ho */
 html.natal footer .nt-foot .nt-aur{position:absolute;inset:-20% -10% 30% -10%;z-index:-2;pointer-events:none}
