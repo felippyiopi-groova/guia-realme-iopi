@@ -1859,6 +1859,22 @@ html.natal.light footer .nt-foot{background:radial-gradient(60% 80% at 22% 0%,rg
 footer .fimiopi{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 footer .fimiopi .contact{margin:0 auto 4px}
 footer .fimiopi .dev{margin-top:10px}
+
+/* precificador: caixas seletoras */
+#pcfx .pcg{display:grid;gap:10px;margin-top:6px}
+@media(min-width:520px){#pcfx .pcg{grid-template-columns:1fr 1fr}#pcfx .pcg>.pcf:last-child{grid-column:1/-1}}
+#pcfx .pcf{display:flex;flex-direction:column;gap:5px;min-width:0}
+#pcfx .pcf>span{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.3px}
+#pcfx select,#pcfx .pccor summary{appearance:none;-webkit-appearance:none;width:100%;font-family:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--card,#fff) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23999' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--line);border-radius:12px;padding:11px 34px 11px 12px;cursor:pointer;list-style:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pcfx .pccor summary::-webkit-details-marker{display:none}
+#pcfx .pccor{position:relative}
+#pcfx .pccor .pcl{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;background:var(--card,#fff);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.25);max-height:220px;overflow:auto}
+#pcfx .pccor .pcl label{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer}
+#pcfx .pccor .pcl label:hover{background:var(--line)}
+#pcfx .pccor .pcl input{width:18px;height:18px;accent-color:#e0a800}
+#pcfx .pccor .pcl i{width:16px;height:16px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.15)}
+html:not(.light) #pcfx .pp{background:#1c1d21}
+html:not(.light) #pcfx select,html:not(.light) #pcfx .pccor summary,html:not(.light) #pcfx .pccor .pcl{background-color:#26272c}
 </style>
 </head>
 <body class="barra">
@@ -3695,16 +3711,16 @@ function pcfSpecs(p){
  const ordem=["chip","ip","armor","tela","fino","bat","carga","cam","5g","nfc"];
  meus.forEach(m=>{const n=irm.filter(c=>c.some(x=>x[2]===m[2])).length;if(n)m[3]-=2.6});
  return meus.slice().sort((a,b)=>b[3]-a[3]).slice(0,4).sort((a,b)=>ordem.indexOf(a[0])-ordem.indexOf(b[0]))}
-const PCF_COR=[[/azul|blue/i,"#93bce8"],[/verde|green/i,"#86c29d"],[/roxo|lil[aá]s|purple|violet/i,"#9a87d8"],[/rosa|pink/i,"#e39fbb"],[/dourad|gold|champagne/i,"#d2ad55"],[/laranja|orange/i,"#ee9f60"],[/vermelh|red/i,"#d9716b"],[/prata|silver/i,"#a9acb6"],[/branc|white/i,"#b9b9c1"],[/cinza|grey|gray|titan/i,"#7d7c86"],[/pret|black|preto/i,"#6d6a76"]];
+const PCF_COR=[[/azul|blue/i,"#93bce8"],[/verde|green/i,"#86c29d"],[/roxo|lil[aá]s|purple|violet/i,"#9a87d8"],[/rosa|pink/i,"#e39fbb"],[/dourad|gold|champagne/i,"#d2ad55"],[/laranja|orange/i,"#ee9f60"],[/vermelh|red/i,"#d9716b"],[/prata|silver/i,"#a9acb6"],[/bege|beige|creme|cream|areia|sand/i,"#c9b48e"],[/marrom|brown|caf[eé]/i,"#8b6a4f"],[/branc|white/i,"#b9b9c1"],[/cinza|grey|gray|titan/i,"#7d7c86"],[/pret|black|preto/i,"#6d6a76"]];
 function pcfCores(p){let ns=((typeof COL!=="undefined"&&COL[p.id])||[]).map(c=>String(c[0]));if(!ns.length){const f=pcfFicha(p,"cor");if(f)ns=f.split(/\s+e\s+|,\s*/).map(x=>x.trim()).filter(Boolean)}
- return ns.slice(0,3).map((n,i)=>{const hit=PCF_COR.find(r=>r[0].test(n));const nm=n.replace(/\s*\(.*\)/,"").trim();return[nm.charAt(0).toUpperCase()+nm.slice(1),hit?hit[1]:((p.cor||[])[i]||"#7d7c86")]})}
+ return ns.slice(0,6).map((n,i)=>{const hit=PCF_COR.find(r=>r[0].test(n));const nm=n.replace(/\s*\(.*\)/,"").trim();return[nm.charAt(0).toUpperCase()+nm.slice(1),hit?hit[1]:((p.cor||[])[i]||"#7d7c86")]})}
 const pcfMem=t=>{const m=t.match(/(\d+)\s*GB\s*\+\s*(\d+)\s*GB/);const x=m?`${m[2]}GB | ${m[1]}GB`:t.replace(/ GB/g,"GB");return x+(/fone/i.test(t)?" + fone":"")};
 const pcfTab=()=>lojaP()==="multi"?PRECO:PRECO_R;
-function pcfHTML(id,vi,inc){
+function pcfHTML(id,vi,inc,sel){
  const p=P.find(x=>x.id===id),v=pcfTab()[id][vi],preco=v[1],custa=Math.floor(preco+inc)+0.99;
  const nm=p.nome.replace(/\s*\(.*\)/,"");
  const li=pcfSpecs(p).map(x=>`<li><i><svg viewBox="0 0 24 24">${PCF_ICO[x[1]]}</svg></i>${x[2]}</li>`).join("");
- const cores=pcfCores(p);const tam=cores.reduce((a,c)=>a+c[0].length,0);const cf=Math.max(7,Math.min(11.6,11.6*(6.7-cores.length*.62)/((tam||1)*.205))).toFixed(1)+"pt";
+ const cores=pcfCores(p).filter((c,i)=>!sel||sel.includes(i));const tam=cores.reduce((a,c)=>a+c[0].length,0);const cf=Math.max(7,Math.min(11.6,11.6*(6.7-cores.length*.62)/((tam||1)*.205))).toFixed(1)+"pt";
  const pills=cores.map((c,i)=>`<span class="p" style="background:${c[1]};z-index:${9-i}">${c[0]}</span>`).join("");
  const circ=(y,d)=>`<span class="circ" style="top:${y}cm;width:${d}cm;height:${d}cm"></span>`;
  const b=x=>brl(x).replace(/\s/g,"").replace(/^R\$/,"R$");
@@ -3718,26 +3734,36 @@ function pcfFit(html){const d=document.createElement("div");d.style.cssText="pos
  let f=parseFloat(n.style.fontSize)||29;while(f>14&&n.getBoundingClientRect().right>an.getBoundingClientRect().left-6){f-=.5;n.style.fontSize=f+"pt"}
  if(c){let k=parseFloat(c.style.getPropertyValue("--cf"))||11.6;while(k>5.5&&c.getBoundingClientRect().right>tr.right-tr.width*.035){k-=.3;c.style.setProperty("--cf",k.toFixed(1)+"pt")}}
  const out=d.innerHTML;d.remove();return out}
-function montarPrecif(id,vi,inc){let el=document.getElementById("printTab");if(!el){el=document.createElement("div");el.id="printTab";document.body.appendChild(el)}
- el.innerHTML=`<p class="ptdica">Imprima em tamanho real (100%) e corte na linha tracejada.</p><div class="ptwrap">${pcfFit(pcfHTML(id,vi,inc))}</div>`}
-const PCF={id:null,vi:0,inc:200};
-function pcfRender(){const x=document.getElementById("pcfx");if(!x)return;const p=P.find(q=>q.id===PCF.id),T=pcfTab()[PCF.id]||[];
+function montarPrecif(id,vi,inc,sel){let el=document.getElementById("printTab");if(!el){el=document.createElement("div");el.id="printTab";document.body.appendChild(el)}
+ el.innerHTML=`<p class="ptdica">Imprima em tamanho real (100%) e corte na linha tracejada.</p><div class="ptwrap">${pcfFit(pcfHTML(id,vi,inc,sel))}</div>`}
+const PCF={id:null,vi:0,inc:200,cores:null};
+function pcfRender(){const x=document.getElementById("pcfx");if(!x)return;const p=P.find(q=>q.id===PCF.id),T=pcfTab()[PCF.id]||[],cs=pcfCores(p);
  x.querySelector("h4").textContent="Precificador · "+p.nome.replace(/\s*\(.*\)/,"");
- x.querySelector(".vers").innerHTML=T.map((v,i)=>`<button type="button" data-vi="${i}" class="${i===PCF.vi?"on":""}">${pcfMem(v[0])}<small>${brl(v[1])}</small></button>`).join("");
- x.querySelector(".incs").innerHTML=[100,200,300,400].map(n=>`<button type="button" data-inc="${n}" class="${n===PCF.inc?"on":""}">+R$ ${n}<small>custava ${brl(Math.floor(T[PCF.vi][1]+n)+0.99)}</small></button>`).join("");
- const pv=x.querySelector(".pv");pv.innerHTML=`<div class="sc">${pcfFit(pcfHTML(PCF.id,PCF.vi,PCF.inc))}</div>`;
+ x.querySelector("#pcV").innerHTML=T.map((v,i)=>`<option value="${i}"${i===PCF.vi?" selected":""}>${pcfMem(v[0])} · ${brl(v[1])}</option>`).join("");
+ x.querySelector("#pcA").innerHTML=[100,200,300,400].map(n=>`<option value="${n}"${n===PCF.inc?" selected":""}>+R$ ${n} · custava ${brl(Math.floor(T[PCF.vi][1]+n)+0.99)}</option>`).join("");
+ const cw=x.querySelector(".pccor");
+ if(!cs.length){cw.hidden=true}else{cw.hidden=false;const sel=PCF.cores||cs.map((c,i)=>i);
+  cw.querySelector("summary span").textContent=sel.length===cs.length?"Todas as cores ("+cs.length+")":sel.length?sel.map(i=>cs[i][0]).join(", "):"Nenhuma cor";
+  cw.querySelector(".pcl").innerHTML=cs.map((c,i)=>`<label><input type="checkbox" value="${i}"${sel.includes(i)?" checked":""}><i style="background:${c[1]}"></i>${c[0]}</label>`).join("")}
+ const pv=x.querySelector(".pv");pv.innerHTML=`<div class="sc">${pcfFit(pcfHTML(PCF.id,PCF.vi,PCF.inc,PCF.cores))}</div>`;
  requestAnimationFrame(()=>{const sc=pv.querySelector(".sc"),t=sc.firstElementChild;const k=(pv.clientWidth-20)/t.offsetWidth;sc.style.transform=`scale(${k})`;pv.style.height=(t.offsetHeight*k+20)+"px"})}
 function abrirPrecif(id){const T=pcfTab()[id];if(!T||!T.length){alert("Este aparelho não tem preço na tabela da loja escolhida.");return}
- PCF.id=id;PCF.vi=0;let x=document.getElementById("pcfx");
- if(!x){x=document.createElement("div");x.id="pcfx";x.innerHTML=`<div class="pp" role="dialog" aria-modal="true"><h4></h4><div class="sub">Etiqueta de 12 × 8 cm. Escolha a versão e quanto o "Custava" fica acima do preço.</div>
-  <div class="plb">VERSÃO</div><div class="ops vers"></div><div class="plb">"CUSTAVA" ACIMA DO PREÇO ATUAL</div><div class="ops incs"></div><div class="pv"></div>
-  <div class="acts"><button type="button" class="no">Fechar</button><button type="button" class="go">Imprimir</button></div></div>`;document.body.appendChild(x);
+ PCF.id=id;PCF.vi=0;PCF.cores=null;let x=document.getElementById("pcfx");
+ if(!x){x=document.createElement("div");x.id="pcfx";x.innerHTML=`<div class="pp" role="dialog" aria-modal="true"><h4></h4><div class="sub">Etiqueta de 12 × 8 cm.</div>
+  <div class="pcg"><label class="pcf"><span>Versão</span><select id="pcV"></select></label>
+  <label class="pcf"><span>"Custava" acima do preço</span><select id="pcA"></select></label>
+  <div class="pcf"><span>Cores na etiqueta</span><details class="pccor"><summary><span></span></summary><div class="pcl"></div></details></div></div>
+  <div class="pv"></div><div class="acts"><button type="button" class="no">Fechar</button><button type="button" class="go">Imprimir</button></div></div>`;document.body.appendChild(x);
+  x.querySelector("#pcV").onchange=e=>{PCF.vi=+e.target.value;pcfRender()};
+  x.querySelector("#pcA").onchange=e=>{PCF.inc=+e.target.value;pcfRender()};
+  x.querySelector(".pcl").addEventListener("change",()=>{const v=[...x.querySelectorAll(".pcl input")].filter(i=>i.checked).map(i=>+i.value);PCF.cores=v;pcfRender();x.querySelector(".pccor").open=true});
   x.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===x||(b&&b.classList.contains("no"))){x.classList.remove("on");document.body.style.overflow="";return}
-   if(!b)return;if(b.dataset.vi!=null){PCF.vi=+b.dataset.vi;pcfRender()}else if(b.dataset.inc){PCF.inc=+b.dataset.inc;pcfRender()}else if(b.classList.contains("go"))imprimirPrecif()})}
+   if(!e.target.closest(".pccor")){const d=x.querySelector(".pccor");if(d)d.open=false}
+   if(b&&b.classList.contains("go"))imprimirPrecif()})}
  x.classList.add("on");document.body.style.overflow="hidden";pcfRender()}
-function imprimirPrecif(){const {id,vi,inc}=PCF;
- if(appInstalado()){const u=`${location.pathname}?precif=${encodeURIComponent(id)}&v=${vi}&a=${inc}&loja=${lojaP()}`;const w=window.open(u,"_blank");if(!w)location.href=u;return}
- montarPrecif(id,vi,inc);document.body.classList.add("imprimindo");document.documentElement.classList.add("imprimindo");
+function imprimirPrecif(){const {id,vi,inc}=PCF,sel=PCF.cores;
+ if(appInstalado()){const u=`${location.pathname}?precif=${encodeURIComponent(id)}&v=${vi}&a=${inc}&loja=${lojaP()}${sel?"&c="+sel.join("."):""}`;const w=window.open(u,"_blank");if(!w)location.href=u;return}
+ montarPrecif(id,vi,inc,sel);document.body.classList.add("imprimindo");document.documentElement.classList.add("imprimindo");
  const fim=()=>{document.body.classList.remove("imprimindo");document.documentElement.classList.remove("imprimindo");removeEventListener("afterprint",fim)};addEventListener("afterprint",fim);
  window.print();setTimeout(()=>addEventListener("pointerdown",fim,{once:true}),400)}
 document.addEventListener("click",e=>{const b=e.target.closest(".pcfb");if(!b)return;e.preventDefault();e.stopPropagation();abrirPrecif(b.dataset.pcf)},true);
@@ -3745,7 +3771,7 @@ document.addEventListener("click",e=>{const b=e.target.closest(".pcfb");if(!b)re
  if(id&&P.find(x=>x.id===id)){try{if(q.get("loja"))LOJA=q.get("loja")}catch(e){}
   document.documentElement.classList.add("so-tabela");document.body.classList.remove("menu-on");document.body.style.overflow="";
   const T=(q.get("loja")==="multi"?PRECO:PRECO_R)[id];const vi=Math.min(+q.get("v")||0,(T||[1]).length-1);
-  montarPrecif(id,vi,+q.get("a")||200);document.title="Precificador";
+  montarPrecif(id,vi,+q.get("a")||200,q.get("c")!=null?q.get("c").split(".").filter(Boolean).map(Number):null);document.title="Precificador";
   const bar=document.createElement("div");bar.id="ptbar";bar.innerHTML='<div><button type="button" id="ptgo">Imprimir ou salvar PDF</button><small>ou use Compartilhar → Imprimir</small></div><button type="button" class="sec" id="ptvolta">Voltar ao guia</button>';document.body.appendChild(bar);
   document.getElementById("ptgo").onclick=()=>window.print();document.getElementById("ptvolta").onclick=()=>{location.href=location.pathname}}}
 </script>
