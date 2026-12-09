@@ -1753,7 +1753,7 @@ html.natal footer .nt-foot .nt-rena.r2 .cb{animation-delay:-1.8s}
 @keyframes ntCab{0%,60%,100%{transform:rotate(0)}70%,85%{transform:rotate(9deg)}}
 html.natal footer .nt-foot .nt-ho{position:absolute;z-index:3;pointer-events:none;font-weight:900;font-style:italic;font-size:19px;letter-spacing:.02em;color:#ffd45e!important;white-space:nowrap;text-shadow:0 0 12px rgba(255,212,94,.55),0 2px 0 rgba(120,20,30,.55);animation:ntHo 2.6s ease-out forwards}
 @keyframes ntHo{0%{opacity:0;transform:translateY(8px) scale(.6) rotate(-10deg)}18%{opacity:1;transform:translateY(0) scale(1.08) rotate(-6deg)}70%{opacity:1}100%{opacity:0;transform:translateY(-18px) scale(1) rotate(-4deg)}}
-html.natal footer .nt-foot{cursor:pointer}
+html.natal footer .nt-foot{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 @media(max-width:900px){html.natal footer .nt-foot .nt-casa{width:66px;height:60px}html.natal footer .nt-foot .nt-rena{width:68px;height:58px}html.natal footer .nt-foot .nt-casa.c2{width:50px;height:45px}html.natal footer .nt-foot .nt-rena.r2{width:54px;height:46px}}@media(max-width:720px){html.natal footer .nt-foot .nt-casa.c2,html.natal footer .nt-foot .nt-rena.r2{display:none}html.natal footer .nt-foot .nt-casa{width:40px;height:36px}html.natal footer .nt-foot .nt-rena{width:42px;height:36px}html.natal footer .nt-foot .nt-casas{left:2%;bottom:4px}html.natal footer .nt-foot .nt-renas{right:2%;bottom:4px}html.natal footer .nt-foot .nt-ho{font-size:15px}}
 @media(prefers-reduced-motion:reduce){html.natal footer .nt-foot .nt-aur i,html.natal footer .nt-foot .nt-casa *,html.natal footer .nt-foot .nt-rena *{animation:none!important}}
 html.leve .nt-hat,html.leve .nt-foot *{animation:none!important} /* no modo leve as bolinhas das árvores continuam piscando (só opacidade, é barato) */ html.leve footer .nt-foot .nt-tree circle{animation:ntLeve 1.6s ease-in-out infinite!important}html.leve footer .nt-foot .nt-tree circle:nth-of-type(3){animation-delay:-.5s!important}html.leve footer .nt-foot .nt-tree circle:nth-of-type(4){animation-delay:-1s!important}
@@ -3341,7 +3341,7 @@ async function certAbrir(){const c=await certDesenhar();const url=c.toDataURL("i
   const quieto=matchMedia("(prefers-reduced-motion: reduce)");
   /* aparelho fraco? poucos núcleos, pouca memória ou economia de dados: começa leve */
   try{const nv=navigator,cores=nv.hardwareConcurrency||8,mem=nv.deviceMemory||8,eco=nv.connection&&nv.connection.saveData;
-    if(cores<=2||mem<=2||eco||sessionStorage.getItem("iopiLeve2")==="1")h.classList.add("leve")}catch(e){}
+    const pc=matchMedia("(pointer:fine) and (hover:hover)").matches&&cores>=4;/* computador com mouse e 4+ núcleos nunca entra no modo leve sozinho */ if(pc){try{sessionStorage.removeItem("iopiLeve2")}catch(e){}}else if(cores<=2||mem<=2||eco||sessionStorage.getItem("iopiLeve2")==="1")h.classList.add("leve");h.dataset.pc=pc?"1":""}catch(e){}
   function ligar(){if(cv||quieto.matches)return;cv=document.createElement("canvas");cv.className="nt-snow";cv.setAttribute("aria-hidden","true");document.body.appendChild(cv);const x=cv.getContext("2d");
     const mob=innerWidth<700,leve=h.classList.contains("leve");let W,H,dpr=leve?1:Math.min(devicePixelRatio||1,2);
     const rs=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr};rs();addEventListener("resize",rs);
@@ -3369,7 +3369,7 @@ async function certAbrir(){const c=await certDesenhar();const url=c.toDataURL("i
     let last=0,prev=0,amost=[];const passo=leve?45:30;
     const tick=t=>{raf=requestAnimationFrame(tick);
       /* mede a fluidez nos primeiros segundos: se o aparelho engasga, troca para o modo leve */
-      if(!leve&&t>4000&&!document.hidden&&amost.length<120){if(prev)amost.push(t-prev);prev=t;if(amost.length===120){const o=amost.slice(10).sort((a,b)=>a-b),med=o[o.length>>1];
+      if(!leve&&!h.dataset.pc&&t>6000&&!document.hidden&&amost.length<120){if(prev)amost.push(t-prev);prev=t;if(amost.length===120){const o=amost.slice(10).sort((a,b)=>a-b),med=o[o.length>>1];
         if(med>40){h.classList.add("leve");try{sessionStorage.setItem("iopiLeve2","1")}catch(e){}desligar();setTimeout(sync,50);return}}}
       const dt=Math.min(80,t-last);if(dt<passo)return;last=t;
       const L=h.classList.contains("light");if(L!==modoLuz){modoLuz=L;pinta(L)}
