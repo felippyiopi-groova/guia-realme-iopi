@@ -1768,6 +1768,7 @@ html.so-tabela body>*:not(#printTab):not(#ptbar){display:none!important}
 html.so-tabela #printTab{display:block;width:210mm;max-width:100%;margin:0 auto 90px;padding:9mm;box-shadow:0 4px 30px rgba(0,0,0,.12)}
 @media screen and (max-width:800px){html.so-tabela #printTab{padding:5mm;margin-bottom:110px}html.so-tabela #printTab .cols{column-count:1}html.so-tabela #printTab .ph1{font-size:18pt}}
 html.so-tabela body::before,html.so-tabela body::after{display:none!important}
+html.so-tabela,html.so-tabela body{overflow:auto!important;overflow-x:hidden!important;height:auto!important;min-height:0!important;position:static!important;touch-action:auto!important;overscroll-behavior:auto!important;-webkit-overflow-scrolling:touch}
 #ptbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:10px;justify-content:center;padding:12px 12px calc(env(safe-area-inset-bottom) + 12px);background:rgba(255,255,255,.94);border-top:1px solid #ddd;font-family:Figtree,system-ui,sans-serif}
 #ptbar button{font:800 15px Figtree,system-ui,sans-serif;border:0;border-radius:12px;padding:12px 18px;background:#ffc915;color:#1a1300}
 #ptbar button.sec{background:#eee;color:#222}
@@ -3219,7 +3220,7 @@ async function certAbrir(){const c=await certDesenhar();const url=c.toDataURL("i
   const aberto=()=>B.classList.contains("menu-on");
   const limpa=()=>{t.style.removeProperty("transform");t.style.removeProperty("transition");t.style.removeProperty("visibility");t.style.removeProperty("opacity");ov.style.removeProperty("opacity");ov.style.removeProperty("transition")};
   addEventListener("touchstart",e=>{if(!mq.matches||e.touches.length>1)return;const p=e.touches[0];x0=p.clientX;y0=p.clientY;dx=0;t0=performance.now();
-    const lbx=document.getElementById("lb");if(!aberto()&&x0<=26&&!document.querySelector(".modal.on")&&!(lbx&&getComputedStyle(lbx).display!=="none"))modo="abrir";else if(aberto())modo="fechar";else modo=null;
+    const lbx=document.getElementById("lb");if(!aberto()&&x0<=26&&!document.documentElement.classList.contains("so-tabela")&&!document.querySelector(".modal.on")&&!(lbx&&getComputedStyle(lbx).display!=="none"))modo="abrir";else if(aberto())modo="fechar";else modo=null;
     if(modo){W=t.getBoundingClientRect().width||300}},{passive:true});
   addEventListener("touchmove",e=>{if(!modo)return;const p=e.touches[0];dx=p.clientX-x0;const dy=p.clientY-y0;
     if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dx)<12){modo=null;limpa();return}
@@ -3322,7 +3323,7 @@ $("#grid").addEventListener("keydown",e=>{const h=e.target.closest(".lhc");if(h&
 
 
 /* celular: o menu abre sozinho ao entrar no site, para mostrar as opções */
-if(matchMedia("(max-width:760px)").matches)setTimeout(()=>{const b=document.getElementById("mbtn");if(b&&!document.body.classList.contains("menu-on")&&!document.querySelector(".modal.on,.modal.show"))b.click()},650);
+if(matchMedia("(max-width:760px)").matches&&!/[?&]tabela=/.test(location.search))setTimeout(()=>{const b=document.getElementById("mbtn");if(b&&!document.body.classList.contains("menu-on")&&!document.querySelector(".modal.on,.modal.show"))b.click()},650);
 
 
 /* barra única no estilo do site da Real Friday: logo | busca | ações */
@@ -3572,7 +3573,7 @@ function imprimirTabela(){
  setTimeout(()=>addEventListener("pointerdown",fim,{once:true}),400);
 }
 {const q=new URLSearchParams(location.search).get("tabela");
- if(q){document.documentElement.classList.add("so-tabela");montarTabela(q==="multi"?"multi":"realme");document.title="Tabela de preços "+(q==="multi"?"Multimarcas":"realme");
+ if(q){document.documentElement.classList.add("so-tabela");document.body.classList.remove("menu-on");document.body.style.overflow="";montarTabela(q==="multi"?"multi":"realme");document.title="Tabela de preços "+(q==="multi"?"Multimarcas":"realme");
   const bar=document.createElement("div");bar.id="ptbar";bar.innerHTML='<div><button type="button" id="ptgo">Imprimir ou salvar PDF</button><small>ou use Compartilhar → Imprimir</small></div><button type="button" class="sec" id="ptvolta">Voltar ao guia</button>';document.body.appendChild(bar);
   document.getElementById("ptgo").onclick=()=>window.print();document.getElementById("ptvolta").onclick=()=>{location.href=location.pathname}}}
 {const b=document.getElementById("prtab");if(b)b.addEventListener("click",e=>{e.stopPropagation();imprimirTabela()})}
