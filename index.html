@@ -1731,34 +1731,48 @@ html.leve .nt-hat,html.leve .nt-foot *{animation:none!important}
 .prloja .prtab:hover{opacity:1}
 @media(max-width:420px){.prloja .prtab span{display:none}.prloja .prtab{padding:7px 9px!important}}
 #printTab{display:none}
+#printTab .phd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5px solid #1c1b19;padding-bottom:3mm;position:static!important;background:none!important}
+#printTab .ph1{font-size:22pt;font-weight:900;letter-spacing:-.4px;margin:0;color:#1c1b19}
+#printTab .ph1 span{background:linear-gradient(transparent 60%,#ffd23f 60%,#ffd23f 92%,transparent 92%)}
+#printTab .dt{text-align:right;font-size:9.5pt;color:#555;font-weight:600;line-height:1.35}
+#printTab .dt b{color:#1c1b19;font-size:11.5pt}
+#printTab .leg{margin:2.5mm 0 3mm;font-size:8.4pt;color:#444;display:flex;gap:5mm}
+#printTab .cols{column-count:2;column-gap:7mm}
+#printTab .psec{break-inside:avoid;margin-bottom:3.2mm;display:block}
+#printTab .ph2{font-size:10.5pt;font-weight:900;background:#1c1b19;color:#fff;padding:1.2mm 2.5mm;border-radius:1.5mm;margin:0 0 .8mm}
+#printTab table{width:100%;border-collapse:collapse;font-size:9pt}
+#printTab td{padding:.4mm 1mm!important;line-height:1.25!important;vertical-align:baseline;color:#1c1b19;border-bottom:0!important}
+#printTab table,#printTab tr{border:0!important;background:none!important}
+#printTab tr.f td{border-top:1px solid #cfc9bd;padding-top:1.2mm}
+#printTab tr:first-child td{border-top:0}
+#printTab td.n{font-weight:800;width:36%}
+#printTab td.m{color:#555;white-space:nowrap}
+#printTab td.v{font-weight:800;text-align:right;white-space:nowrap}
+#printTab td.t{width:13mm;text-align:right;white-space:nowrap;padding-left:0}
+#printTab .up{display:inline-block;font-size:6.6pt;font-weight:900;color:#c4261f;border:1px solid #e9958f;border-radius:1mm;padding:0 .8mm}
+#printTab .bol{display:inline-block;font-size:6.4pt;font-weight:800;color:#1f7a45;background:#e3f4e9;border-radius:1mm;padding:0 .8mm;vertical-align:1px}
+#printTab .pft{margin-top:3mm;border-top:1.5px solid #cfc9bd;padding-top:2.2mm;font-size:8pt;color:#555;display:flex;justify-content:space-between}
+#printTab{color:#1c1b19;font-family:Figtree,system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#fff}
 @media print{
  @page{size:A4;margin:9mm}
  body.imprimindo>*:not(#printTab){display:none!important}
  html.imprimindo,html.imprimindo body{background:#fff!important;padding:0!important;margin:0!important}
  body.imprimindo::before,body.imprimindo::after{display:none!important}
  body.imprimindo #printTab{display:block;color:#1c1b19;font-family:Figtree,system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- #printTab .phd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5px solid #1c1b19;padding-bottom:3mm;position:static!important;background:none!important}
- #printTab .ph1{font-size:22pt;font-weight:900;letter-spacing:-.4px;margin:0;color:#1c1b19}
- #printTab .ph1 span{background:linear-gradient(transparent 60%,#ffd23f 60%,#ffd23f 92%,transparent 92%)}
- #printTab .dt{text-align:right;font-size:9.5pt;color:#555;font-weight:600;line-height:1.35}
- #printTab .dt b{color:#1c1b19;font-size:11.5pt}
- #printTab .leg{margin:2.5mm 0 3mm;font-size:8.4pt;color:#444;display:flex;gap:5mm}
- #printTab .cols{column-count:2;column-gap:7mm}
- #printTab .psec{break-inside:avoid;margin-bottom:3.2mm;display:block}
- #printTab .ph2{font-size:10.5pt;font-weight:900;background:#1c1b19;color:#fff;padding:1.2mm 2.5mm;border-radius:1.5mm;margin:0 0 .8mm}
- #printTab table{width:100%;border-collapse:collapse;font-size:9pt}
- #printTab td{padding:.4mm 1mm!important;line-height:1.25!important;vertical-align:baseline;color:#1c1b19;border-bottom:0!important}
- #printTab table,#printTab tr{border:0!important;background:none!important}
- #printTab tr.f td{border-top:1px solid #cfc9bd;padding-top:1.2mm}
- #printTab tr:first-child td{border-top:0}
- #printTab td.n{font-weight:800;width:36%}
- #printTab td.m{color:#555;white-space:nowrap}
- #printTab td.v{font-weight:800;text-align:right;white-space:nowrap}
- #printTab td.t{width:13mm;text-align:right;white-space:nowrap;padding-left:0}
- #printTab .up{display:inline-block;font-size:6.6pt;font-weight:900;color:#c4261f;border:1px solid #e9958f;border-radius:1mm;padding:0 .8mm}
- #printTab .bol{display:inline-block;font-size:6.4pt;font-weight:800;color:#1f7a45;background:#e3f4e9;border-radius:1mm;padding:0 .8mm;vertical-align:1px}
- #printTab .pft{margin-top:3mm;border-top:1.5px solid #cfc9bd;padding-top:2.2mm;font-size:8pt;color:#555;display:flex;justify-content:space-between}
+ body.imprimindo #printTab{display:block}
+ #ptbar{display:none!important}
 }
+/* página só da tabela (aberta pelo app instalado no iPhone) */
+html.so-tabela,html.so-tabela body{background:#e9e6df!important;padding:0!important;margin:0!important}
+html.so-tabela body>*:not(#printTab):not(#ptbar){display:none!important}
+html.so-tabela #printTab{display:block;width:210mm;max-width:100%;margin:0 auto 90px;padding:9mm;box-shadow:0 4px 30px rgba(0,0,0,.12)}
+@media screen and (max-width:800px){html.so-tabela #printTab{padding:5mm;margin-bottom:110px}html.so-tabela #printTab .cols{column-count:1}html.so-tabela #printTab .ph1{font-size:18pt}}
+html.so-tabela body::before,html.so-tabela body::after{display:none!important}
+#ptbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:10px;justify-content:center;padding:12px 12px calc(env(safe-area-inset-bottom) + 12px);background:rgba(255,255,255,.94);border-top:1px solid #ddd;font-family:Figtree,system-ui,sans-serif}
+#ptbar button{font:800 15px Figtree,system-ui,sans-serif;border:0;border-radius:12px;padding:12px 18px;background:#ffc915;color:#1a1300}
+#ptbar button.sec{background:#eee;color:#222}
+#ptbar small{display:block;font-size:11px;color:#666;text-align:center}
+@media print{html.so-tabela,html.so-tabela body{background:#fff!important}html.so-tabela #printTab{box-shadow:none;padding:0;margin:0;width:auto;zoom:1}}
 </style>
 </head>
 <body class="barra">
@@ -3526,8 +3540,8 @@ document.addEventListener("keydown",e=>{if(e.key==="/"&&!/input|textarea|select/
 <script>function cpGo(c){document.querySelectorAll("#sorteio .cp").forEach(e=>e.classList.toggle("on",e.dataset.c===c));document.querySelectorAll(".cpbar button").forEach(b=>b.classList.toggle("on",b.dataset.c===c))}
 /* imprimir a tabela de preços da loja escolhida */
 const PRECO_R_NOVOS={note70:["4 GB + 128 GB"],p4lite:["4 GB + 128 GB"],c85:["8 GB + 256 GB"],c715g:["6 GB + 128 GB"],c100i:["4 GB + 128 GB"],c734g:["8 GB + 256 GB","4 GB + 128 GB"],c71:["4 GB + 128 GB"]};
-function imprimirTabela(){
- const multi=lojaP()==="multi",T=multi?PRECO:PRECO_R,data=multi?PRECO_DATA:PRECO_R_DATA;
+function montarTabela(loja){
+ const multi=loja==="multi",T=multi?PRECO:PRECO_R,data=multi?PRECO_DATA:PRECO_R_DATA;
  const esc=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
  const mem=t=>{const f=/fone/.test(t);let x=t.replace(/ \+ fone.*$/,"").replace(/ GB/g,"").replace(/ \+ /g,"+").replace(/ ou /g,"/")+" GB";return x+(f?" + fone":"")};
  const nomeL=i=>(LINHAS[i]||"").replace(/^realme · /,"");
@@ -3545,10 +3559,22 @@ function imprimirTabela(){
  el.innerHTML=`<div class="phd"><div class="ph1">Tabela de preços <span>${multi?"Multimarcas":"realme"}</span></div><div class="dt">Loja ${multi?"multimarcas":"realme"}<br><b>Atualizada em ${data}</b></div></div>
  <div class="leg">${multi?"":'<span><span class="up">▲ novo</span> preço mudou na última atualização</span>'}<span><span class="bol">boleto</span> aceita boleto</span></div>
  <div class="cols">${html}</div><div class="pft"><span>Preços sujeitos a alteração sem aviso. Confira no sistema antes de fechar a venda.</span><span><b>IOPI</b> · Guia do vendedor</span></div>`;
+}
+const appInstalado=()=>{try{return navigator.standalone===true||matchMedia("(display-mode: standalone)").matches}catch(e){return false}};
+function imprimirTabela(){
+ const loja=lojaP();
+ /* no app instalado do iPhone a impressão não abre: mostra a tabela numa página própria, com botão de imprimir */
+ if(appInstalado()){const w=window.open(location.pathname+"?tabela="+loja,"_blank");if(!w)location.href=location.pathname+"?tabela="+loja;return}
+ montarTabela(loja);
  document.body.classList.add("imprimindo");document.documentElement.classList.add("imprimindo");
  const fim=()=>{document.body.classList.remove("imprimindo");document.documentElement.classList.remove("imprimindo");removeEventListener("afterprint",fim)};addEventListener("afterprint",fim);
- setTimeout(()=>{window.print();setTimeout(()=>addEventListener("pointerdown",fim,{once:true}),400)},60);
+ window.print();
+ setTimeout(()=>addEventListener("pointerdown",fim,{once:true}),400);
 }
+{const q=new URLSearchParams(location.search).get("tabela");
+ if(q){document.documentElement.classList.add("so-tabela");montarTabela(q==="multi"?"multi":"realme");document.title="Tabela de preços "+(q==="multi"?"Multimarcas":"realme");
+  const bar=document.createElement("div");bar.id="ptbar";bar.innerHTML='<div><button type="button" id="ptgo">Imprimir ou salvar PDF</button><small>ou use Compartilhar → Imprimir</small></div><button type="button" class="sec" id="ptvolta">Voltar ao guia</button>';document.body.appendChild(bar);
+  document.getElementById("ptgo").onclick=()=>window.print();document.getElementById("ptvolta").onclick=()=>{location.href=location.pathname}}}
 {const b=document.getElementById("prtab");if(b)b.addEventListener("click",e=>{e.stopPropagation();imprimirTabela()})}
 </script>
 </body>
