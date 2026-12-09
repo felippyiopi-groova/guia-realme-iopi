@@ -3764,8 +3764,17 @@ function pcfSpecs(p){
  meus.forEach(m=>{const n=irm.filter(c=>c.some(x=>x[2]===m[2])).length;if(n)m[3]-=2.6});
  return meus.slice().sort((a,b)=>b[3]-a[3]).slice(0,4).sort((a,b)=>ordem.indexOf(a[0])-ordem.indexOf(b[0]))}
 const PCF_COR=[[/azul|blue/i,"#93bce8"],[/verde|green/i,"#86c29d"],[/roxo|lil[aá]s|purple|violet/i,"#9a87d8"],[/rosa|pink/i,"#e39fbb"],[/dourad|gold|champagne/i,"#d2ad55"],[/laranja|orange/i,"#ee9f60"],[/vermelh|red/i,"#d9716b"],[/prata|silver/i,"#a9acb6"],[/bege|beige|creme|cream|areia|sand/i,"#c9b48e"],[/marrom|brown|caf[eé]/i,"#8b6a4f"],[/branc|white/i,"#b9b9c1"],[/cinza|grey|gray|titan/i,"#7d7c86"],[/pret|black|preto/i,"#6d6a76"]];
+/* nomes das cores sempre em inglês, como na caixa: "Roxo Pulse" vira "Pulse Purple" */
+const PCF_EN={roxo:"Purple",cinza:"Grey",branco:"White",verde:"Green",dourado:"Gold",preto:"Black",prata:"Silver",laranja:"Orange",azul:"Blue",rosa:"Pink",vermelho:"Red",bege:"Beige",marrom:"Brown","titânio":"Titanium",amarelo:"Yellow",lilás:"Lilac"};
+const PCF_EN_W={obsidiana:"Obsidian","pérola":"Pearl",cetim:"Satin",mestre:"Master",reluzente:"Lightning"};
+const PCF_EN_FIXO={"prata power":"TransSilver","laranja power":"TransOrange","azul power":"TransBlue"};
+function pcfIngles(n){let t=n.replace(/\s*\(.*\)/,"").trim();const k=t.toLowerCase();if(PCF_EN_FIXO[k])return PCF_EN_FIXO[k];
+ const w=t.split(/\s+/),c=PCF_EN[w[0].toLowerCase()];
+ if(c){const resto=w.slice(1).map(x=>PCF_EN_W[x.toLowerCase()]||x).join(" ");t=resto?resto+" "+c:c}
+ else t=w.map(x=>PCF_EN_W[x.toLowerCase()]||x).join(" ");
+ return t.replace(/\b\w/g,m=>m.toUpperCase())}
 function pcfCores(p){let ns=((typeof COL!=="undefined"&&COL[p.id])||[]).map(c=>String(c[0]));if(!ns.length){const f=pcfFicha(p,"cor");if(f)ns=f.split(/\s+e\s+|,\s*/).map(x=>x.trim()).filter(Boolean)}
- return ns.slice(0,6).map((n,i)=>{const hit=PCF_COR.find(r=>r[0].test(n));const nm=n.replace(/\s*\(.*\)/,"").trim();return[nm.charAt(0).toUpperCase()+nm.slice(1),hit?hit[1]:((p.cor||[])[i]||"#7d7c86")]})}
+ return ns.slice(0,6).map((n,i)=>{const hit=PCF_COR.find(r=>r[0].test(n));const nm=pcfIngles(n);return[nm,hit?hit[1]:((p.cor||[])[i]||"#7d7c86")]})}
 const pcfMem=t=>{const m=t.match(/(\d+)\s*GB\s*\+\s*(\d+)\s*GB/);const x=m?`${m[2]}GB | ${m[1]}GB`:t.replace(/ GB/g,"GB");return x+(/fone/i.test(t)?" + fone":"")};
 const pcfTab=()=>lojaP()==="multi"?PRECO:PRECO_R;
 function pcfHTML(id,vi,inc,sel){
