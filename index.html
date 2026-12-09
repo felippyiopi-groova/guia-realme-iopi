@@ -553,7 +553,7 @@ section>h2:before{content:"";width:5px;height:24px;border-radius:3px;background:
 .rfp{display:flex;align-items:center;gap:14px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--tx);text-align:left;font:inherit;cursor:pointer}
 .rfp:hover{border-color:rgba(242,179,61,.55)}
 .rfp.big{border-color:rgba(242,179,61,.5);background:rgba(242,179,61,.08);cursor:default}
-.rfp b{font-size:34px;font-weight:800;color:var(--y);min-width:44px;text-align:center;line-height:1}
+.rfp b{font-size:34px;font-weight:800;color:var(--y);min-width:70px;text-align:center;line-height:1;flex:none}
 .rfp span{display:flex;flex-direction:column;gap:3px}.rfp strong{font-size:16px}.rfp small{font-size:13px;color:var(--mut)}
 .rfnote{font-size:13.5px;color:var(--mut);margin:10px 0 0}
 .rfsteps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:10px}
@@ -1825,6 +1825,17 @@ html.so-tabela,html.so-tabela body{overflow:auto!important;overflow-x:hidden!imp
 #printTab .ptwrap{display:inline-block;outline:.2mm dashed #999}
 #printTab .ptdica{font-size:9pt;color:#555;margin-bottom:3mm}
 @media print{#printTab .ptdica{display:none}}
+
+/* ===== regras gerais de alinhamento (valem para o site todo) ===== */
+/* 1. nada empurra a página para o lado no celular */
+html{overflow-x:clip}
+img,svg,video,canvas{max-width:100%}
+/* 2. em linhas flexíveis, o texto pode encolher e quebrar em vez de vazar */
+:where(section,.modal) :where(p,li,h1,h2,h3,h4,b,strong,small,span){overflow-wrap:break-word}
+/* 4. ícones e selos de largura fixa não esmagam nem empurram o texto ao lado */
+:where(.rfp,.sop2,.lhc,.chip,.badge) > :where(svg,i,b):first-child{flex-shrink:0}
+/* 5. selo de edição especial legível no tema claro */
+html.light .card .cb2 .edb,html.light .edb{color:#8a5a00;background:rgba(247,185,40,.22);border-color:rgba(200,140,10,.55)}
 </style>
 </head>
 <body class="barra">
