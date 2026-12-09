@@ -1724,6 +1724,41 @@ html.natal.light .nbtn{color:#3b7bc4!important}
 /* aparelho fraco: efeitos mais leves */
 html.leve .nt-lights b,html.leve .nt-lights b::after,html.leve .nt-lights b::before{animation:none!important;transition:none!important}
 html.leve .nt-hat,html.leve .nt-foot *{animation:none!important}
+
+/* botão e folha de impressão da tabela de preços */
+.prloja .prtab{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12.5px!important;padding:7px 12px!important;opacity:.85}
+.prloja .prtab svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.prloja .prtab:hover{opacity:1}
+@media(max-width:420px){.prloja .prtab span{display:none}.prloja .prtab{padding:7px 9px!important}}
+#printTab{display:none}
+@media print{
+ @page{size:A4;margin:9mm}
+ body.imprimindo>*:not(#printTab){display:none!important}
+ html.imprimindo,html.imprimindo body{background:#fff!important;padding:0!important;margin:0!important}
+ body.imprimindo::before,body.imprimindo::after{display:none!important}
+ body.imprimindo #printTab{display:block;color:#1c1b19;font-family:Figtree,system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #printTab .phd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5px solid #1c1b19;padding-bottom:3mm;position:static!important;background:none!important}
+ #printTab .ph1{font-size:22pt;font-weight:900;letter-spacing:-.4px;margin:0;color:#1c1b19}
+ #printTab .ph1 span{background:linear-gradient(transparent 60%,#ffd23f 60%,#ffd23f 92%,transparent 92%)}
+ #printTab .dt{text-align:right;font-size:9.5pt;color:#555;font-weight:600;line-height:1.35}
+ #printTab .dt b{color:#1c1b19;font-size:11.5pt}
+ #printTab .leg{margin:2.5mm 0 3mm;font-size:8.4pt;color:#444;display:flex;gap:5mm}
+ #printTab .cols{column-count:2;column-gap:7mm}
+ #printTab .psec{break-inside:avoid;margin-bottom:3.2mm;display:block}
+ #printTab .ph2{font-size:10.5pt;font-weight:900;background:#1c1b19;color:#fff;padding:1.2mm 2.5mm;border-radius:1.5mm;margin:0 0 .8mm}
+ #printTab table{width:100%;border-collapse:collapse;font-size:9pt}
+ #printTab td{padding:.4mm 1mm!important;line-height:1.25!important;vertical-align:baseline;color:#1c1b19;border-bottom:0!important}
+ #printTab table,#printTab tr{border:0!important;background:none!important}
+ #printTab tr.f td{border-top:1px solid #cfc9bd;padding-top:1.2mm}
+ #printTab tr:first-child td{border-top:0}
+ #printTab td.n{font-weight:800;width:36%}
+ #printTab td.m{color:#555;white-space:nowrap}
+ #printTab td.v{font-weight:800;text-align:right;white-space:nowrap}
+ #printTab td.t{width:13mm;text-align:right;white-space:nowrap;padding-left:0}
+ #printTab .up{display:inline-block;font-size:6.6pt;font-weight:900;color:#c4261f;border:1px solid #e9958f;border-radius:1mm;padding:0 .8mm}
+ #printTab .bol{display:inline-block;font-size:6.4pt;font-weight:800;color:#1f7a45;background:#e3f4e9;border-radius:1mm;padding:0 .8mm;vertical-align:1px}
+ #printTab .pft{margin-top:3mm;border-top:1.5px solid #cfc9bd;padding-top:2.2mm;font-size:8pt;color:#555;display:flex;justify-content:space-between}
+}
 </style>
 </head>
 <body class="barra">
@@ -1754,7 +1789,7 @@ html.leve .nt-hat,html.leve .nt-foot *{animation:none!important}
     <div class="ahero"><span class="ahk">Feito para quem vende</span><h1 class="aht">Guia do vendedor</h1><p class="ahs">Como oferecer cada aparelho, no que cada um é bom e o que responder quando o cliente pergunta da ficha técnica.</p></div>
     <h2>Escolha um aparelho</h2>
     <p class="lead">Toque no cartão para ver o roteiro de atendimento completo.</p>
-    <div class="lojasel prloja" role="group" aria-label="Sua loja"><span>Sua loja:</span><button data-loja="realme">realme</button><button data-loja="multi">Multimarcas</button></div>
+    <div class="lojasel prloja" role="group" aria-label="Sua loja"><span>Sua loja:</span><button data-loja="realme">realme</button><button data-loja="multi">Multimarcas</button><button class="prtab" id="prtab" type="button" title="Imprimir tabela de preços da loja escolhida" aria-label="Imprimir tabela de preços"><svg viewBox="0 0 24 24"><path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/></svg><span>Imprimir tabela</span></button></div>
     <div class="fwrap" id="fwrap">
      <div class="fbar" id="fbar">
       <div class="fdd" id="fdM"><button class="fdb" id="fMb" aria-haspopup="listbox" aria-expanded="false"><span class="fdl">Marca</span><b id="fMv">Todas</b><svg class="fch" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fpop" id="fMp" role="listbox" hidden></div></div>
@@ -3488,6 +3523,33 @@ document.addEventListener("keydown",e=>{if(e.key==="/"&&!/input|textarea|select/
 }
 </script>
 <script>(function(){var b=document.getElementById('prog'),n=document.querySelector('nav'),t=0;function u(){t=0;var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')';if(n)n.classList.toggle('sc',h.scrollTop>40)}addEventListener('scroll',function(){if(!t){t=1;requestAnimationFrame(u)}},{passive:true});u()})();</script>
-<script>function cpGo(c){document.querySelectorAll("#sorteio .cp").forEach(e=>e.classList.toggle("on",e.dataset.c===c));document.querySelectorAll(".cpbar button").forEach(b=>b.classList.toggle("on",b.dataset.c===c))}</script>
+<script>function cpGo(c){document.querySelectorAll("#sorteio .cp").forEach(e=>e.classList.toggle("on",e.dataset.c===c));document.querySelectorAll(".cpbar button").forEach(b=>b.classList.toggle("on",b.dataset.c===c))}
+/* imprimir a tabela de preços da loja escolhida */
+const PRECO_R_NOVOS={note70:["4 GB + 128 GB"],p4lite:["4 GB + 128 GB"],c85:["8 GB + 256 GB"],c715g:["6 GB + 128 GB"],c100i:["4 GB + 128 GB"],c734g:["8 GB + 256 GB","4 GB + 128 GB"],c71:["4 GB + 128 GB"]};
+function imprimirTabela(){
+ const multi=lojaP()==="multi",T=multi?PRECO:PRECO_R,data=multi?PRECO_DATA:PRECO_R_DATA;
+ const esc=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
+ const mem=t=>{const f=/fone/.test(t);let x=t.replace(/ \+ fone.*$/,"").replace(/ GB/g,"").replace(/ \+ /g,"+").replace(/ ou /g,"/")+" GB";return x+(f?" + fone":"")};
+ const nomeL=i=>(LINHAS[i]||"").replace(/^realme · /,"");
+ const grupos={};
+ P.forEach(p=>{if(!T[p.id]||(!multi&&MARCA(p)!=="realme"))return;const l=linhaOf(p);(grupos[l]=grupos[l]||[]).push(p)});
+ const min=p=>Math.min(...T[p.id].map(v=>v[1]));
+ let html="";Object.keys(grupos).map(Number).sort((a,b)=>a-b).forEach(l=>{
+  let rows="";grupos[l].sort((a,b)=>min(a)-min(b)).forEach(p=>{
+   let bol=false;try{bol=BOL(p)}catch(e){}
+   const nome=p.nome.replace(/^realme /,"").replace(/ \(roxo\)/,"");
+   T[p.id].slice().sort((a,b)=>a[1]-b[1]).forEach((v,i)=>{const novo=!multi&&(PRECO_R_NOVOS[p.id]||[]).includes(v[0]);
+    rows+=`<tr class="${i?"c":"f"}"><td class="n">${i?"":esc(nome)+(bol?' <span class="bol">boleto</span>':"")}</td><td class="m">${esc(mem(v[0]))}</td><td class="v">${brl(v[1])}</td><td class="t">${novo?'<span class="up">▲ novo</span>':""}</td></tr>`})});
+  html+=`<div class="psec"><div class="ph2">${esc(nomeL(l))}</div><table>${rows}</table></div>`});
+ let el=document.getElementById("printTab");if(!el){el=document.createElement("div");el.id="printTab";document.body.appendChild(el)}
+ el.innerHTML=`<div class="phd"><div class="ph1">Tabela de preços <span>${multi?"Multimarcas":"realme"}</span></div><div class="dt">Loja ${multi?"multimarcas":"realme"}<br><b>Atualizada em ${data}</b></div></div>
+ <div class="leg">${multi?"":'<span><span class="up">▲ novo</span> preço mudou na última atualização</span>'}<span><span class="bol">boleto</span> aceita boleto</span></div>
+ <div class="cols">${html}</div><div class="pft"><span>Preços sujeitos a alteração sem aviso. Confira no sistema antes de fechar a venda.</span><span><b>IOPI</b> · Guia do vendedor</span></div>`;
+ document.body.classList.add("imprimindo");document.documentElement.classList.add("imprimindo");
+ const fim=()=>{document.body.classList.remove("imprimindo");document.documentElement.classList.remove("imprimindo");removeEventListener("afterprint",fim)};addEventListener("afterprint",fim);
+ setTimeout(()=>{window.print();setTimeout(()=>addEventListener("pointerdown",fim,{once:true}),400)},60);
+}
+{const b=document.getElementById("prtab");if(b)b.addEventListener("click",e=>{e.stopPropagation();imprimirTabela()})}
+</script>
 </body>
 </html>
