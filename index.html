@@ -1726,7 +1726,8 @@ html.natal .nbtn{color:#cfe6ff!important}
 html.natal.light .nbtn{color:#3b7bc4!important}
 @media(max-width:380px){body.barra .gacts{gap:6px}body.barra .gacts .rbtn,body.barra .gacts .tbtn{width:38px!important;height:38px!important}}
 /* aparelho fraco: efeitos mais leves */
-html.leve .nt-lights b,html.leve .nt-lights b::after,html.leve .nt-lights b::before{animation:none!important;transition:none!important}
+html.leve .nt-lights b::after{animation:ntLeve 2.2s ease-in-out infinite!important;animation-delay:calc(var(--i)*-.11s)!important;box-shadow:0 0 5px 1px var(--c)!important}
+@keyframes ntLeve{0%,100%{opacity:.3}50%{opacity:1}}
 html.leve .nt-hat,html.leve .nt-foot *{animation:none!important}
 
 /* botão e folha de impressão da tabela de preços */
@@ -1836,6 +1837,28 @@ img,svg,video,canvas{max-width:100%}
 :where(.rfp,.sop2,.lhc,.chip,.badge) > :where(svg,i,b):first-child{flex-shrink:0}
 /* 5. selo de edição especial legível no tema claro */
 html.light .card .cb2 .edb,html.light .edb{color:#8a5a00;background:rgba(247,185,40,.22);border-color:rgba(200,140,10,.55)}
+
+/* ===== cartão de Natal do rodapé (v3) ===== */
+html.natal footer .nt-foot{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:6px;min-height:150px;padding:34px 18px 26px;margin:0 0 18px;border-radius:22px;overflow:hidden;isolation:isolate;
+ background:radial-gradient(60% 80% at 22% 0%,rgba(255,212,94,.22),transparent 60%),radial-gradient(70% 90% at 100% 100%,rgba(214,40,57,.35),transparent 60%),linear-gradient(160deg,#0f3b26 0%,#0b2a1c 45%,#3a0f17 100%);
+ border:1px solid rgba(255,212,94,.28);box-shadow:0 10px 30px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.08);color:#2fb36a}
+html.natal footer .nt-foot::before{content:"";position:absolute;left:-5%;right:-5%;bottom:-38px;height:70px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#fff,#e8eef5 60%,#cfd9e4);opacity:.92;z-index:-1}
+html.natal footer .nt-foot::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;background-image:radial-gradient(1.6px 1.6px at 12% 22%,#fff,transparent),radial-gradient(1.2px 1.2px at 34% 12%,#fff,transparent),radial-gradient(1.8px 1.8px at 58% 28%,#fff,transparent),radial-gradient(1.2px 1.2px at 76% 14%,#fff,transparent),radial-gradient(1.5px 1.5px at 90% 34%,#fff,transparent),radial-gradient(1.2px 1.2px at 46% 46%,#fff,transparent),radial-gradient(1.4px 1.4px at 8% 52%,#fff,transparent)}
+html.natal footer .nt-foot .nt-tree{filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));margin-bottom:4px}
+html.natal footer .nt-foot .t0{width:44px;height:62px}html.natal footer .nt-foot .t1{width:60px;height:84px}html.natal footer .nt-foot .t2{width:44px;height:62px}
+html.natal footer .nt-foot .nt-tree circle{animation:ntBola 1.6s ease-in-out infinite}
+html.natal footer .nt-foot .t1 circle:nth-of-type(1){animation:ntStar 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+html.natal footer .nt-foot span{margin:0 0 6px 18px;display:flex;flex-direction:column;align-items:flex-start;color:#fff;font-weight:800;line-height:1.05;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+html.natal footer .nt-foot span em{font-style:normal;font-size:13px;font-weight:700;color:#ffe7a8;letter-spacing:.02em}
+html.natal footer .nt-foot .ntn{font-size:54px;font-weight:900;letter-spacing:-2px;color:#ffd45e;line-height:.95;margin:2px 0;text-shadow:0 0 18px rgba(255,212,94,.45),0 3px 0 rgba(0,0,0,.25)}
+html.natal footer .nt-foot .ntt{font-size:26px;color:#ffd45e}
+html.natal footer .nt-foot small{display:block;margin-top:8px;font-size:12px;font-weight:600;color:rgba(255,255,255,.78);text-shadow:none}
+html.natal.light footer .nt-foot{background:radial-gradient(60% 80% at 22% 0%,rgba(255,212,94,.28),transparent 60%),radial-gradient(70% 90% at 100% 100%,rgba(214,40,57,.3),transparent 60%),linear-gradient(160deg,#145a39 0%,#0f4a2f 45%,#6d1a25 100%)}
+@media(max-width:420px){html.natal footer .nt-foot{padding:26px 12px 30px}html.natal footer .nt-foot .ntn{font-size:44px}html.natal footer .nt-foot span{margin:0 0 14px 12px}html.natal footer .nt-foot small{font-size:11px;white-space:nowrap}html.natal footer .nt-foot .t0,html.natal footer .nt-foot .t2{width:32px;height:45px}html.natal footer .nt-foot .t1{width:46px;height:64px}}
+/* Fale com o IOPI junto do "Desenvolvido pelo IOPI" */
+footer .fimiopi{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+footer .fimiopi .contact{margin:0 auto 4px}
+footer .fimiopi .dev{margin-top:10px}
 </style>
 </head>
 <body class="barra">
@@ -2034,16 +2057,17 @@ html.light .card .cb2 .edb,html.light .edb{color:#8a5a00;background:rgba(247,185
   </section>
 </main>
 
-<div class="wrap"><details class="contact" id="contato">
+
+
+<footer><div class="wrap"><div class="nt-foot" aria-hidden="true"><svg class="nt-tree t0" viewBox="0 0 40 56"><path d="M20 2l8 12h-4l9 12h-5l10 14H2l10-14H7l9-12h-4z" fill="currentColor"/><rect x="17" y="40" width="6" height="8" rx="1" fill="#8a5a2b"/><circle cx="20" cy="3" r="3" fill="#ffd45e"/><circle cx="14" cy="24" r="1.8" fill="#ff4a50"/><circle cx="26" cy="31" r="1.8" fill="#ffd45e"/><circle cx="18" cy="35" r="1.8" fill="#4da3ff"/></svg><svg class="nt-tree t1" viewBox="0 0 40 56"><path d="M20 2l8 12h-4l9 12h-5l10 14H2l10-14H7l9-12h-4z" fill="currentColor"/><rect x="17" y="40" width="6" height="8" rx="1" fill="#8a5a2b"/><circle cx="20" cy="3" r="3" fill="#ffd45e"/><circle cx="14" cy="24" r="1.8" fill="#ff4a50"/><circle cx="26" cy="31" r="1.8" fill="#ffd45e"/><circle cx="18" cy="35" r="1.8" fill="#4da3ff"/></svg><svg class="nt-tree t2" viewBox="0 0 40 56"><path d="M20 2l8 12h-4l9 12h-5l10 14H2l10-14H7l9-12h-4z" fill="currentColor"/><rect x="17" y="40" width="6" height="8" rx="1" fill="#8a5a2b"/><circle cx="20" cy="3" r="3" fill="#ffd45e"/><circle cx="14" cy="24" r="1.8" fill="#ff4a50"/><circle cx="26" cy="31" r="1.8" fill="#ffd45e"/><circle cx="18" cy="35" r="1.8" fill="#4da3ff"/></svg><span>Boas festas da equipe IOPI</span></div><div class="uso" id="uso"><button class="usoh" id="usoBt" aria-expanded="false" aria-controls="usoB"><h3 id="usoT">📊 Uso do Guia</h3><small id="usoSt">Toque para ver os acessos</small><span class="usoc" aria-hidden="true"></span></button><div id="usoB" hidden><div class="usok sk"><div></div><div></div><div></div><div></div></div></div></div><p class="instf"><button class="lnk" onclick="instalarApp()">Instalar o Guia como app no celular</button><span class="nt-tg"> · <button class="lnk" id="nttg">Desligar efeitos de Natal</button></span></p>
+  <div class="fimiopi"><details class="contact" id="contato">
   <summary><svg viewBox="0 0 100 100" width="30" height="30"><use href="#iopiIcon"/></svg><span><b>Fale com o IOPI</b><small>Toque para ver o contato</small></span><i class="chev">›</i></summary>
   <div class="links">
     <a href="https://wa.me/5511990274288" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.5z"/></svg><span><b>(11) 99027-4288</b><small>WhatsApp</small></span></a>
     <a href="https://instagram.com/011.iopi" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="#fff"/></svg><span><b>@011.iopi</b><small>Instagram</small></span></a>
   </div>
-</details></div>
-
-<footer><div class="wrap"><div class="nt-foot" aria-hidden="true"><svg class="nt-tree t0" viewBox="0 0 40 56"><path d="M20 2l8 12h-4l9 12h-5l10 14H2l10-14H7l9-12h-4z" fill="currentColor"/><rect x="17" y="40" width="6" height="8" rx="1" fill="#8a5a2b"/><circle cx="20" cy="3" r="3" fill="#ffd45e"/><circle cx="14" cy="24" r="1.8" fill="#ff4a50"/><circle cx="26" cy="31" r="1.8" fill="#ffd45e"/><circle cx="18" cy="35" r="1.8" fill="#4da3ff"/></svg><svg class="nt-tree t1" viewBox="0 0 40 56"><path d="M20 2l8 12h-4l9 12h-5l10 14H2l10-14H7l9-12h-4z" fill="currentColor"/><rect x="17" y="40" width="6" height="8" rx="1" fill="#8a5a2b"/><circle cx="20" cy="3" r="3" fill="#ffd45e"/><circle cx="14" cy="24" r="1.8" fill="#ff4a50"/><circle cx="26" cy="31" r="1.8" fill="#ffd45e"/><circle cx="18" cy="35" r="1.8" fill="#4da3ff"/></svg><svg class="nt-tree t2" viewBox="0 0 40 56"><path d="M20 2l8 12h-4l9 12h-5l10 14H2l10-14H7l9-12h-4z" fill="currentColor"/><rect x="17" y="40" width="6" height="8" rx="1" fill="#8a5a2b"/><circle cx="20" cy="3" r="3" fill="#ffd45e"/><circle cx="14" cy="24" r="1.8" fill="#ff4a50"/><circle cx="26" cy="31" r="1.8" fill="#ffd45e"/><circle cx="18" cy="35" r="1.8" fill="#4da3ff"/></svg><span>Boas festas da equipe IOPI</span></div><div class="uso" id="uso"><button class="usoh" id="usoBt" aria-expanded="false" aria-controls="usoB"><h3 id="usoT">📊 Uso do Guia</h3><small id="usoSt">Toque para ver os acessos</small><span class="usoc" aria-hidden="true"></span></button><div id="usoB" hidden><div class="usok sk"><div></div><div></div><div></div><div></div></div></div></div><p class="instf"><button class="lnk" onclick="instalarApp()">Instalar o Guia como app no celular</button><span class="nt-tg"> · <button class="lnk" id="nttg">Desligar efeitos de Natal</button></span></p>
-  <div class="dev"><svg viewBox="0 0 100 100" width="22" height="22"><use href="#iopiIcon"/></svg>Desenvolvido pelo IOPI</div>
+</details>
+  <div class="dev"><svg viewBox="0 0 100 100" width="22" height="22"><use href="#iopiIcon"/></svg>Desenvolvido pelo IOPI</div></div>
 </div></footer>
 
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
@@ -3205,7 +3229,7 @@ async function certAbrir(){const c=await certDesenhar();const url=c.toDataURL("i
   const quieto=matchMedia("(prefers-reduced-motion: reduce)");
   /* aparelho fraco? poucos núcleos, pouca memória ou economia de dados: começa leve */
   try{const nv=navigator,cores=nv.hardwareConcurrency||8,mem=nv.deviceMemory||8,eco=nv.connection&&nv.connection.saveData;
-    if(cores<=2||mem<=2||eco||sessionStorage.getItem("iopiLeve")==="1")h.classList.add("leve")}catch(e){}
+    if(cores<=2||mem<=2||eco||sessionStorage.getItem("iopiLeve2")==="1")h.classList.add("leve")}catch(e){}
   function ligar(){if(cv||quieto.matches)return;cv=document.createElement("canvas");cv.className="nt-snow";cv.setAttribute("aria-hidden","true");document.body.appendChild(cv);const x=cv.getContext("2d");
     const mob=innerWidth<700,leve=h.classList.contains("leve");let W,H,dpr=leve?1:Math.min(devicePixelRatio||1,2);
     const rs=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr};rs();addEventListener("resize",rs);
@@ -3233,8 +3257,8 @@ async function certAbrir(){const c=await certDesenhar();const url=c.toDataURL("i
     let last=0,prev=0,amost=[];const passo=leve?45:30;
     const tick=t=>{raf=requestAnimationFrame(tick);
       /* mede a fluidez nos primeiros segundos: se o aparelho engasga, troca para o modo leve */
-      if(!leve&&amost.length<90){if(prev)amost.push(t-prev);prev=t;if(amost.length===90){const o=amost.slice(20).sort((a,b)=>a-b),med=o[o.length>>1];
-        if(med>26){h.classList.add("leve");try{sessionStorage.setItem("iopiLeve","1")}catch(e){}desligar();setTimeout(sync,50);return}}}
+      if(!leve&&t>4000&&!document.hidden&&amost.length<120){if(prev)amost.push(t-prev);prev=t;if(amost.length===120){const o=amost.slice(10).sort((a,b)=>a-b),med=o[o.length>>1];
+        if(med>40){h.classList.add("leve");try{sessionStorage.setItem("iopiLeve2","1")}catch(e){}desligar();setTimeout(sync,50);return}}}
       const dt=Math.min(80,t-last);if(dt<passo)return;last=t;
       const L=h.classList.contains("light");if(L!==modoLuz){modoLuz=L;pinta(L)}
       x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);
@@ -3334,7 +3358,7 @@ async function certAbrir(){const c=await certDesenhar();const url=c.toDataURL("i
 (()=>{const h=document.documentElement;if(!h.classList.contains("natal")&&!localStorage.getItem("iopiNatal"))return;
   const d=new Date(),natal=new Date(d.getFullYear(),11,25),fal=Math.ceil((natal-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
   const txt=fal>1?`Faltam ${fal} dias para o Natal`:fal===1?"Amanhã é Natal!":fal===0?"Feliz Natal!":"Boas festas e feliz Ano-Novo!";
-  const foot=$(".nt-foot span");if(foot)foot.innerHTML=`${txt}<small>Boas festas da equipe IOPI</small>`;
+  const foot=$(".nt-foot span");if(foot)foot.innerHTML=fal>1?`<em>Faltam</em><b class="ntn">${fal}</b><em>dias para o Natal</em><small>Boas festas da equipe IOPI</small>`:`<b class="ntt">${txt}</b><small>Boas festas da equipe IOPI</small>`;
   const mh=$("#tabs .mhead");if(mh&&!$(".nt-count")){const c=document.createElement("div");c.className="nt-count";c.textContent="🎄 "+txt;mh.after(c)}
   /* tocar numa lâmpada: ela dá um clarão */
   $(".nt-lights")?.addEventListener("pointerdown",e=>{const r=e.currentTarget.getBoundingClientRect();let best=null,bd=1e9;e.currentTarget.querySelectorAll("b").forEach(b=>{const q=b.getBoundingClientRect(),dd=Math.abs(q.left+q.width/2-e.clientX);if(dd<bd){bd=dd;best=b}});if(best&&bd<24){best.classList.remove("pop");void best.offsetWidth;best.classList.add("pop");if(navigator.vibrate)navigator.vibrate(6)}});
