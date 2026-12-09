@@ -17,7 +17,7 @@ addEventListener("error",function(e){if(e&&e.message)mostra(e.message+" (linha "
 <link rel="artifact-thumbnail" href="thumb.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Russo+One&family=Nunito:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;700&family=Russo+One&family=Nunito:wght@900&display=swap" rel="stylesheet">
 <title>Guia do vendedor | IOPI</title>
 <meta name="description" content="O guia de quem vende na loja: aparelhos e preços, qual indicar, glossário, quiz com recorde e a história da marca.">
 <meta property="og:type" content="website">
@@ -1774,6 +1774,53 @@ html.so-tabela,html.so-tabela body{overflow:auto!important;overflow-x:hidden!imp
 #ptbar button.sec{background:#eee;color:#222}
 #ptbar small{display:block;font-size:11px;color:#666;text-align:center}
 @media print{html.so-tabela,html.so-tabela body{background:#fff!important}html.so-tabela #printTab{box-shadow:none;padding:0;margin:0;width:auto;zoom:1}}
+
+/* precificador (etiqueta 12 × 8 cm) */
+.pcfb{display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px;font-family:inherit;font-weight:700;font-size:12px;line-height:1;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);cursor:pointer}
+.pcfb svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.pcfb:hover{color:var(--ink);border-color:var(--mut)}
+#pcfx{position:fixed;inset:0;z-index:330;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+#pcfx.on{display:flex}
+#pcfx .pp{background:var(--card,#fff);color:var(--ink);width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom) + 18px)}
+@media(min-width:761px){#pcfx{align-items:center}#pcfx .pp{border-radius:22px}}
+#pcfx h4{font-size:18px;margin:0 0 2px}#pcfx .sub{font-size:13px;color:var(--mut);margin-bottom:12px}
+#pcfx .plb{font-size:12px;font-weight:800;color:var(--mut);margin:12px 0 6px;letter-spacing:.3px}
+#pcfx .ops{display:flex;flex-wrap:wrap;gap:6px}
+#pcfx .ops button{font-family:inherit;font-weight:700;font-size:13px;line-height:1.1;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-align:left}
+#pcfx .ops button small{display:block;font-weight:600;font-size:11.5px;color:var(--mut);margin-top:2px}
+#pcfx .ops button.on{background:#ffc915;border-color:#ffc915;color:#1a1300}#pcfx .ops button.on small{color:#4d3d00}
+#pcfx .pv{margin-top:14px;background:#e9e6df;border-radius:14px;padding:10px;overflow:hidden}
+#pcfx .pv .sc{transform-origin:0 0}
+#pcfx .acts{display:flex;gap:8px;margin-top:14px}
+#pcfx .acts button{flex:1;font-family:inherit;font-weight:800;font-size:15px;line-height:1;padding:14px;border-radius:14px;border:0;cursor:pointer}
+#pcfx .acts .go{background:#ffc915;color:#1a1300}#pcfx .acts .no{background:var(--line);color:var(--ink)}
+.ptag{font-family:Poppins,sans-serif;color:#2e2e30;background:#fff;position:relative;overflow:hidden;width:12cm;height:8cm;flex:none}
+.ptag *{box-sizing:border-box;margin:0;padding:0}
+.ptag .vl{position:absolute;top:0;bottom:0;width:.06cm;background:#2e2e30}.ptag .vl.l{left:.25cm}.ptag .vl.r{right:.25cm}
+.ptag .nome{position:absolute;left:1.22cm;top:.62cm;font-size:29pt;font-weight:500;line-height:1;letter-spacing:-.01em;white-space:nowrap;color:#2e2e30}
+.ptag ul{position:absolute;left:1.2cm;top:1.62cm;list-style:none}
+.ptag li{display:flex;align-items:center;gap:.2cm;height:.71cm;font-size:9.4pt;font-weight:400;white-space:nowrap;color:#2e2e30}
+.ptag li i{flex:none;width:.48cm;height:.48cm;border-radius:.09cm;background:#3b3b3e;display:grid;place-items:center}
+.ptag li svg{width:80%;height:80%;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ptag .selo{position:absolute;left:10.1cm;top:0;width:0;font-weight:700;text-align:center;color:#2e2e30}
+.ptag .selo>div{position:absolute;left:0;transform:translate(-50%,-50%);white-space:nowrap;line-height:1}
+.ptag .ano{top:1.7cm;font-size:20.5pt;letter-spacing:-.04em}.ptag .gar{top:2.2cm;font-size:8.6pt}.ptag .mais{top:2.96cm;font-size:9pt;font-weight:500}
+.ptag .fab{top:3.9cm;font-size:11.8pt}.ptag .bra{top:4.42cm;font-size:17pt}
+.ptag .circ{position:absolute;left:0;transform:translate(-50%,-50%);border:.075cm solid #f0cf1f;border-left-color:transparent;border-right-color:transparent;border-radius:50%}
+.ptag .cores{position:absolute;left:.82cm;top:5.55cm;transform:translateY(-50%);display:flex;align-items:flex-end}
+.ptag .cores .rf{position:relative;font-size:10.6pt;font-weight:400;line-height:1;padding-bottom:.16cm;white-space:nowrap}
+.ptag .cores .rf::after{content:"";position:absolute;left:.12cm;right:-.4cm;bottom:.04cm;height:.035cm;background:#2e2e30}
+.ptag .cores .p{font-size:var(--cf,11.6pt);font-weight:400;color:#fff;height:.68cm;line-height:.68cm;padding:0 .3cm;border-radius:.34cm;white-space:nowrap;position:relative;margin-bottom:.12cm}
+.ptag .cores .p+.p{margin-left:-.32cm;padding-left:.45cm}
+.ptag .ptpr{position:absolute;left:0;right:0;top:6.42cm;display:flex;justify-content:center;gap:.28cm;font-weight:700;line-height:1.12;white-space:nowrap;padding-left:.2cm;color:#2e2e30}
+.ptag .ptpr .c1{font-size:8.7pt;text-align:right}.ptag .ptpr .c2{font-size:8.8pt}.ptag .ptpr .c2 b,.ptag .ptpr .v b{display:block;font-size:12.4pt;line-height:1.05;font-weight:700}
+.ptag .ptpr .c3{display:flex;align-items:flex-end;gap:.1cm}.ptag .ptpr .v{font-size:8.8pt}
+.ptag .ptpr em{font-style:normal;font-weight:400;font-size:6.6pt;line-height:1.1;margin-bottom:.06cm}
+.ptag b,.ptag em{color:#2e2e30!important}
+.ptag li,.ptag .nome,.ptag .selo div,.ptag .rf{font-family:Poppins,sans-serif}
+#printTab .ptwrap{display:inline-block;outline:.2mm dashed #999}
+#printTab .ptdica{font-size:9pt;color:#555;margin-bottom:3mm}
+@media print{#printTab .ptdica{display:none}}
 </style>
 </head>
 <body class="barra">
@@ -2351,7 +2398,7 @@ function lbRender(){const {p,i}=LB,v=VARS(p),c=v[i];
 function lbGo(d){const n=VARS(LB.p).length;LB.i=(LB.i+d+n)%n;lbRender()}
 function lbClose(){const el=$("#lb");if(el)el.classList.remove("on");if(!$("#modal").classList.contains("on"))document.body.style.overflow=""}
 document.addEventListener("keydown",e=>{const el=$("#lb");if(!el||!el.classList.contains("on"))return;if(e.key==="Escape"){lbClose();e.stopImmediatePropagation()}else if(e.key==="ArrowRight")lbGo(1);else if(e.key==="ArrowLeft")lbGo(-1)},true);
-function card(p){return `<div class="card" data-id="${p.id}"><div class="cb"><span class="badge">${p.tag}</span></div>${ED[p.id]?`<div class="cb2"><span class="edb">★ Edição especial</span></div>`:""}<div class="art" data-zoom="${p.id}" title="Toque para ampliar">${phone(p,165)}<span class="zoomi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></span></div>${swatches(p)}<h3>${p.nome}</h3><div class="tl">${p.tl}</div><div class="pr" data-pr="${p.id}">${prCard(p.id)}</div><div class="chips"><span class="chip y">${VERS[p.id]?VERS[p.id][1]:"256 GB"}</span><span class="chip">${p.s.bat.toLocaleString("pt-BR")} mAh</span><span class="chip">${p.s.hz} Hz</span><span class="chip">${p.s.g5?"5G":"4G"}</span></div></div>`}
+function card(p){return `<div class="card" data-id="${p.id}"><div class="cb"><span class="badge">${p.tag}</span></div>${ED[p.id]?`<div class="cb2"><span class="edb">★ Edição especial</span></div>`:""}<div class="art" data-zoom="${p.id}" title="Toque para ampliar">${phone(p,165)}<span class="zoomi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></span></div>${swatches(p)}<h3>${p.nome}</h3><div class="tl">${p.tl}</div><div class="pr" data-pr="${p.id}">${prCard(p.id)}</div>${MARCA(p)==="realme"?`<button type="button" class="pcfb" data-pcf="${p.id}" aria-label="Imprimir precificador do ${p.nome}"><svg viewBox="0 0 24 24"><path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9-9-9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Precificador</button>`:""}<div class="chips"><span class="chip y">${VERS[p.id]?VERS[p.id][1]:"256 GB"}</span><span class="chip">${p.s.bat.toLocaleString("pt-BR")} mAh</span><span class="chip">${p.s.hz} Hz</span><span class="chip">${p.s.g5?"5G":"4G"}</span></div></div>`}
 const LINHAS=["realme · Linha Note","realme · Linha C","realme · Linha numérica","realme · Linha P","realme · Linha GT","Xiaomi (Redmi e POCO)","Motorola","Infinix","HONOR"];
 const MARCAS=["realme","Xiaomi","Motorola","Infinix","HONOR"];const MARCA=p=>p.marca||"realme";
 const linhaOf=p=>p.marca?4+MARCAS.indexOf(p.marca):/^note/.test(p.id)?0:/^c/.test(p.id)?1:/^p\d/.test(p.id)?3:/^gt/.test(p.id)?4:2;
@@ -3323,7 +3370,7 @@ $("#grid").addEventListener("keydown",e=>{const h=e.target.closest(".lhc");if(h&
 
 
 /* celular: o menu abre sozinho ao entrar no site, para mostrar as opções */
-if(matchMedia("(max-width:760px)").matches&&!/[?&]tabela=/.test(location.search))setTimeout(()=>{const b=document.getElementById("mbtn");if(b&&!document.body.classList.contains("menu-on")&&!document.querySelector(".modal.on,.modal.show"))b.click()},650);
+if(matchMedia("(max-width:760px)").matches&&!/[?&](tabela|precif)=/.test(location.search))setTimeout(()=>{const b=document.getElementById("mbtn");if(b&&!document.body.classList.contains("menu-on")&&!document.querySelector(".modal.on,.modal.show"))b.click()},650);
 
 
 /* barra única no estilo do site da Real Friday: logo | busca | ações */
@@ -3577,6 +3624,91 @@ function imprimirTabela(){
   const bar=document.createElement("div");bar.id="ptbar";bar.innerHTML='<div><button type="button" id="ptgo">Imprimir ou salvar PDF</button><small>ou use Compartilhar → Imprimir</small></div><button type="button" class="sec" id="ptvolta">Voltar ao guia</button>';document.body.appendChild(bar);
   document.getElementById("ptgo").onclick=()=>window.print();document.getElementById("ptvolta").onclick=()=>{location.href=location.pathname}}}
 {const b=document.getElementById("prtab");if(b)b.addEventListener("click",e=>{e.stopPropagation();imprimirTabela()})}
+
+/* ===== precificador 12 × 8 cm ===== */
+const PCF_ICO={chip:'<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="8.5" y="8.5" width="7" height="7" rx="1"/><path d="M8 2v3M12 2v3M16 2v3M8 19v3M12 19v3M16 19v3M2 8h3M2 12h3M2 16h3M19 8h3M19 12h3M19 16h3"/>',
+ agua:'<path d="M9 4s-4 4.4-4 7.4a4 4 0 0 0 8 0C13 8.4 9 4 9 4z"/><path d="M16.5 12.5s-2.5 2.7-2.5 4.5a2.5 2.5 0 0 0 5 0c0-1.8-2.5-4.5-2.5-4.5z"/>',
+ tela:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15l3-3M14 9l3-3"/>',
+ bat:'<rect x="6" y="3.5" width="12" height="18" rx="2"/><path d="M10 2h4"/><path d="M12.8 7.5 10 12.5h4l-2.8 5"/>',
+ carga:'<path d="M13 2 5 13.5h6l-1 8.5 8-11.5h-6z"/>',
+ cam:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="3.6"/><path d="M8.5 6l1.5-2h4l1.5 2"/>',
+ rede:'<path d="M5 18V14M9.5 18v-7M14 18V8M18.5 18V4"/>'};
+const pcfFicha=(p,k)=>{const f=(p.ficha||[]).find(x=>x[0].toLowerCase().startsWith(k));return f?f[1]:""};
+function pcfCands(p){
+ const c=[],s=p.s||{};
+ const chip=pcfFicha(p,"chip").replace(/\s*\(.*?\)/g,"").trim();if(chip)c.push(["chip","chip","Chipset "+chip,5]);
+ const res=(pcfFicha(p,"resist")+" "+(p.fortes||[]).join(" "));const ips=[...res.matchAll(/IP(\d\d)/g)].map(m=>+m[1]);
+ if(ips.length){const mx=Math.max(...ips);const pro=/IP69 Pro/i.test(res)&&mx===69;c.push(["ip","agua",`IP${mx}${pro?" Pro":""} Water Resistance`,mx>=68?4.5:3.2])}
+ const tf=pcfFicha(p,"tela");const pol=(tf.match(/(\d+[,.]\d+)\s*["”″]/)||[])[1];const amo=/amoled|oled/i.test(tf)?"AMOLED ":"";
+ if(pol)c.push(["tela","tela",`Tela ${amo}de ${pol.replace(".",",")}" e ${s.hz||60}Hz`,4]);
+ if(s.bat)c.push(["bat","bat",`Bateria ${s.bat>=6000?"enorme ":""}de ${s.bat}mAh`,5]);
+ if(s.w)c.push(["carga","carga",s.w>=30?`Carregamento rápido de ${s.w}W`:`Carregamento de ${s.w}W`,s.w>=60?4.2:s.w>=30?3:1]);
+ if(s.mp)c.push(["cam","cam",`Câmera principal de ${s.mp}MP`,s.mp>=100?4.4:s.mp>=48?3:1]);
+ if(s.g5)c.push(["5g","rede","Conexão 5G ultrarrápida",3.1]);
+ const ex=pcfFicha(p,"extra")+" "+(p.fortes||[]).join(" ");
+ if(/NFC/.test(ex))c.push(["nfc","rede","NFC para pagar por aproximação",2.4]);
+ if(/ArmorShell/i.test(ex))c.push(["armor","agua","Proteção ArmorShell",2.8]);
+ if(s.esp&&s.esp<8)c.push(["fino","tela",`Design fino de ${String(s.esp).replace(".",",")}mm`,2.6]);
+ return c}
+const pcfFam=p=>{const m=p.nome.replace(/^realme\s+/i,"").match(/^(Note\s*|GT\s*|[CP])?\s*\d+/i);return m?m[0].replace(/\s+/g,"").toLowerCase():p.id};
+function pcfSpecs(p){
+ const meus=pcfCands(p),irm=P.filter(q=>q!==p&&MARCA(q)==="realme"&&pcfFam(q)===pcfFam(p)).map(pcfCands);
+ const ordem=["chip","ip","armor","tela","fino","bat","carga","cam","5g","nfc"];
+ meus.forEach(m=>{const n=irm.filter(c=>c.some(x=>x[2]===m[2])).length;if(n)m[3]-=2.6});
+ return meus.slice().sort((a,b)=>b[3]-a[3]).slice(0,4).sort((a,b)=>ordem.indexOf(a[0])-ordem.indexOf(b[0]))}
+const PCF_COR=[[/azul|blue/i,"#93bce8"],[/verde|green/i,"#86c29d"],[/roxo|lil[aá]s|purple|violet/i,"#9a87d8"],[/rosa|pink/i,"#e39fbb"],[/dourad|gold|champagne/i,"#d2ad55"],[/laranja|orange/i,"#ee9f60"],[/vermelh|red/i,"#d9716b"],[/prata|silver/i,"#a9acb6"],[/branc|white/i,"#b9b9c1"],[/cinza|grey|gray|titan/i,"#7d7c86"],[/pret|black|preto/i,"#6d6a76"]];
+function pcfCores(p){let ns=((typeof COL!=="undefined"&&COL[p.id])||[]).map(c=>String(c[0]));if(!ns.length){const f=pcfFicha(p,"cor");if(f)ns=f.split(/\s+e\s+|,\s*/).map(x=>x.trim()).filter(Boolean)}
+ return ns.slice(0,3).map((n,i)=>{const hit=PCF_COR.find(r=>r[0].test(n));const nm=n.replace(/\s*\(.*\)/,"").trim();return[nm.charAt(0).toUpperCase()+nm.slice(1),hit?hit[1]:((p.cor||[])[i]||"#7d7c86")]})}
+const pcfMem=t=>{const m=t.match(/(\d+)\s*GB\s*\+\s*(\d+)\s*GB/);const x=m?`${m[2]}GB | ${m[1]}GB`:t.replace(/ GB/g,"GB");return x+(/fone/i.test(t)?" + fone":"")};
+const pcfTab=()=>lojaP()==="multi"?PRECO:PRECO_R;
+function pcfHTML(id,vi,inc){
+ const p=P.find(x=>x.id===id),v=pcfTab()[id][vi],preco=v[1],custa=Math.floor(preco+inc)+0.99;
+ const nm=p.nome.replace(/\s*\(.*\)/,"");
+ const li=pcfSpecs(p).map(x=>`<li><i><svg viewBox="0 0 24 24">${PCF_ICO[x[1]]}</svg></i>${x[2]}</li>`).join("");
+ const cores=pcfCores(p);const tam=cores.reduce((a,c)=>a+c[0].length,0);const cf=Math.max(7,Math.min(11.6,11.6*(6.7-cores.length*.62)/((tam||1)*.205))).toFixed(1)+"pt";
+ const pills=cores.map((c,i)=>`<span class="p" style="background:${c[1]};z-index:${9-i}">${c[0]}</span>`).join("");
+ const circ=(y,d)=>`<span class="circ" style="top:${y}cm;width:${d}cm;height:${d}cm"></span>`;
+ const b=x=>brl(x).replace(/\s/g,"").replace(/^R\$/,"R$");
+ return `<div class="ptag"><div class="vl l"></div><div class="vl r"></div><div class="nome" style="font-size:${Math.min(29,29*7.1/(nm.length*.62)).toFixed(1)}pt">${nm}</div><ul>${li}</ul>
+ <div class="selo">${circ(1.86,1.5)}${circ(4.16,1.62)}<div class="ano">1ANO</div><div class="gar">de Garantia</div><div class="mais">+</div><div class="fab">Fábrica no</div><div class="bra">Brasil</div></div>
+ ${pills?`<div class="cores" style="--cf:${cf}"><span class="rf">Referência de Cores</span>${pills}</div>`:""}
+ <div class="ptpr"><div class="c1">Custava ${b(custa)}<br>${pcfMem(v[0])}</div><div class="c2">12x de<b>${b(preco/12)}</b></div><div class="c3"><div class="v">Valor Total:<b>${b(preco)}</b></div><em>No cartão<br>de Crédito</em></div></div></div>`}
+/* mede a etiqueta fora da tela e diminui nome e cores até caberem */
+function pcfFit(html){const d=document.createElement("div");d.style.cssText="position:absolute;left:-9999px;top:0;visibility:hidden";d.innerHTML=html;document.body.appendChild(d);
+ const t=d.querySelector(".ptag"),tr=t.getBoundingClientRect(),n=t.querySelector(".nome"),an=t.querySelector(".ano"),c=t.querySelector(".cores");
+ let f=parseFloat(n.style.fontSize)||29;while(f>14&&n.getBoundingClientRect().right>an.getBoundingClientRect().left-6){f-=.5;n.style.fontSize=f+"pt"}
+ if(c){let k=parseFloat(c.style.getPropertyValue("--cf"))||11.6;while(k>5.5&&c.getBoundingClientRect().right>tr.right-tr.width*.035){k-=.3;c.style.setProperty("--cf",k.toFixed(1)+"pt")}}
+ const out=d.innerHTML;d.remove();return out}
+function montarPrecif(id,vi,inc){let el=document.getElementById("printTab");if(!el){el=document.createElement("div");el.id="printTab";document.body.appendChild(el)}
+ el.innerHTML=`<p class="ptdica">Imprima em tamanho real (100%) e corte na linha tracejada.</p><div class="ptwrap">${pcfFit(pcfHTML(id,vi,inc))}</div>`}
+const PCF={id:null,vi:0,inc:200};
+function pcfRender(){const x=document.getElementById("pcfx");if(!x)return;const p=P.find(q=>q.id===PCF.id),T=pcfTab()[PCF.id]||[];
+ x.querySelector("h4").textContent="Precificador · "+p.nome.replace(/\s*\(.*\)/,"");
+ x.querySelector(".vers").innerHTML=T.map((v,i)=>`<button type="button" data-vi="${i}" class="${i===PCF.vi?"on":""}">${pcfMem(v[0])}<small>${brl(v[1])}</small></button>`).join("");
+ x.querySelector(".incs").innerHTML=[100,200,300,400].map(n=>`<button type="button" data-inc="${n}" class="${n===PCF.inc?"on":""}">+R$ ${n}<small>custava ${brl(Math.floor(T[PCF.vi][1]+n)+0.99)}</small></button>`).join("");
+ const pv=x.querySelector(".pv");pv.innerHTML=`<div class="sc">${pcfFit(pcfHTML(PCF.id,PCF.vi,PCF.inc))}</div>`;
+ requestAnimationFrame(()=>{const sc=pv.querySelector(".sc"),t=sc.firstElementChild;const k=(pv.clientWidth-20)/t.offsetWidth;sc.style.transform=`scale(${k})`;pv.style.height=(t.offsetHeight*k+20)+"px"})}
+function abrirPrecif(id){const T=pcfTab()[id];if(!T||!T.length){alert("Este aparelho não tem preço na tabela da loja escolhida.");return}
+ PCF.id=id;PCF.vi=0;let x=document.getElementById("pcfx");
+ if(!x){x=document.createElement("div");x.id="pcfx";x.innerHTML=`<div class="pp" role="dialog" aria-modal="true"><h4></h4><div class="sub">Etiqueta de 12 × 8 cm. Escolha a versão e quanto o "Custava" fica acima do preço.</div>
+  <div class="plb">VERSÃO</div><div class="ops vers"></div><div class="plb">"CUSTAVA" ACIMA DO PREÇO ATUAL</div><div class="ops incs"></div><div class="pv"></div>
+  <div class="acts"><button type="button" class="no">Fechar</button><button type="button" class="go">Imprimir</button></div></div>`;document.body.appendChild(x);
+  x.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===x||(b&&b.classList.contains("no"))){x.classList.remove("on");document.body.style.overflow="";return}
+   if(!b)return;if(b.dataset.vi!=null){PCF.vi=+b.dataset.vi;pcfRender()}else if(b.dataset.inc){PCF.inc=+b.dataset.inc;pcfRender()}else if(b.classList.contains("go"))imprimirPrecif()})}
+ x.classList.add("on");document.body.style.overflow="hidden";pcfRender()}
+function imprimirPrecif(){const {id,vi,inc}=PCF;
+ if(appInstalado()){const u=`${location.pathname}?precif=${encodeURIComponent(id)}&v=${vi}&a=${inc}&loja=${lojaP()}`;const w=window.open(u,"_blank");if(!w)location.href=u;return}
+ montarPrecif(id,vi,inc);document.body.classList.add("imprimindo");document.documentElement.classList.add("imprimindo");
+ const fim=()=>{document.body.classList.remove("imprimindo");document.documentElement.classList.remove("imprimindo");removeEventListener("afterprint",fim)};addEventListener("afterprint",fim);
+ window.print();setTimeout(()=>addEventListener("pointerdown",fim,{once:true}),400)}
+document.addEventListener("click",e=>{const b=e.target.closest(".pcfb");if(!b)return;e.preventDefault();e.stopPropagation();abrirPrecif(b.dataset.pcf)},true);
+{const q=new URLSearchParams(location.search),id=q.get("precif");
+ if(id&&P.find(x=>x.id===id)){try{if(q.get("loja"))LOJA=q.get("loja")}catch(e){}
+  document.documentElement.classList.add("so-tabela");document.body.classList.remove("menu-on");document.body.style.overflow="";
+  const T=(q.get("loja")==="multi"?PRECO:PRECO_R)[id];const vi=Math.min(+q.get("v")||0,(T||[1]).length-1);
+  montarPrecif(id,vi,+q.get("a")||200);document.title="Precificador";
+  const bar=document.createElement("div");bar.id="ptbar";bar.innerHTML='<div><button type="button" id="ptgo">Imprimir ou salvar PDF</button><small>ou use Compartilhar → Imprimir</small></div><button type="button" class="sec" id="ptvolta">Voltar ao guia</button>';document.body.appendChild(bar);
+  document.getElementById("ptgo").onclick=()=>window.print();document.getElementById("ptvolta").onclick=()=>{location.href=location.pathname}}}
 </script>
 </body>
 </html>
