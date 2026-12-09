@@ -1912,6 +1912,25 @@ html.so-tabela #printTab.fila{width:297mm}
 /* espaço de corte e informação discreta embaixo de cada etiqueta */
 #printTab .ptcell{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1.2mm}
 #printTab .ptinfo{font-family:Poppins,Figtree,sans-serif;font-size:6.5pt;color:#9a9a9a;letter-spacing:.02em;line-height:1;white-space:nowrap}
+
+/* uso do guia compacto */
+.uso2{padding:0 0 4px}
+.u2k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.u2k>div{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.u2k b{font-size:20px;font-weight:800;color:var(--y);font-variant-numeric:tabular-nums;line-height:1}
+.u2k span{font-size:11.5px;color:var(--mut)}
+.u2d{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;height:56px;align-items:end;margin:20px 0 26px;max-width:420px}
+.u2d i{position:relative;height:var(--h);border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,var(--y),rgba(242,179,61,.35))}
+.u2d i.hj{background:linear-gradient(180deg,#ffd45e,var(--y))}
+.u2d em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:10px;color:var(--mut);margin-bottom:1px}
+.u2d s{position:absolute;top:100%;left:50%;transform:translateX(-50%);text-decoration:none;font-style:normal;font-size:9.5px;color:var(--mut);margin-top:2px;text-transform:uppercase}
+.u2a{display:flex;flex-wrap:wrap;gap:6px}
+.u2a span{font-size:12.5px;padding:5px 10px;border-radius:99px;background:var(--s2);border:1px solid var(--line)}
+.u2a span:first-child{border-color:rgba(242,179,61,.6);background:rgba(242,179,61,.14)}
+.u2a b{color:var(--y);margin-left:3px}
+.u2e{border:0!important;background:none!important;color:var(--mut);padding:0!important}
+.u2n{margin:10px 0 0;font-size:11px;color:var(--mut)}
+html.light .u2d i{background:linear-gradient(180deg,#d99a1c,#f0d08a)}
 </style>
 </head>
 <body class="barra">
@@ -2112,7 +2131,7 @@ html.so-tabela #printTab.fila{width:297mm}
 
 
 
-<footer><div class="wrap"><div class="nt-foot" aria-hidden="true"><svg class="nt-tree t0" viewBox="0 0 40 56"><path d="M20 2l8 12h-4l9 12h-5l10 14H2l10-14H7l9-12h-4z" fill="currentColor"/><rect x="17" y="40" width="6" height="8" rx="1" fill="#8a5a2b"/><circle cx="20" cy="3" r="3" fill="#ffd45e"/><circle cx="14" cy="24" r="1.8" fill="#ff4a50"/><circle cx="26" cy="31" r="1.8" fill="#ffd45e"/><circle cx="18" cy="35" r="1.8" fill="#4da3ff"/></svg><svg class="nt-tree t1" viewBox="0 0 40 56"><path d="M20 2l8 12h-4l9 12h-5l10 14H2l10-14H7l9-12h-4z" fill="currentColor"/><rect x="17" y="40" width="6" height="8" rx="1" fill="#8a5a2b"/><circle cx="20" cy="3" r="3" fill="#ffd45e"/><circle cx="14" cy="24" r="1.8" fill="#ff4a50"/><circle cx="26" cy="31" r="1.8" fill="#ffd45e"/><circle cx="18" cy="35" r="1.8" fill="#4da3ff"/></svg><svg class="nt-tree t2" viewBox="0 0 40 56"><path d="M20 2l8 12h-4l9 12h-5l10 14H2l10-14H7l9-12h-4z" fill="currentColor"/><rect x="17" y="40" width="6" height="8" rx="1" fill="#8a5a2b"/><circle cx="20" cy="3" r="3" fill="#ffd45e"/><circle cx="14" cy="24" r="1.8" fill="#ff4a50"/><circle cx="26" cy="31" r="1.8" fill="#ffd45e"/><circle cx="18" cy="35" r="1.8" fill="#4da3ff"/></svg><span>Boas festas da equipe IOPI</span></div><div class="uso" id="uso"><button class="usoh" id="usoBt" aria-expanded="false" aria-controls="usoB"><h3 id="usoT">📊 Uso do Guia</h3><small id="usoSt">Toque para ver os acessos</small><span class="usoc" aria-hidden="true"></span></button><div id="usoB" hidden><div class="usok sk"><div></div><div></div><div></div><div></div></div></div></div><p class="instf"><button class="lnk" onclick="instalarApp()">Instalar o Guia como app no celular</button><span class="nt-tg"> · <button class="lnk" id="nttg">Desligar efeitos de Natal</button></span></p>
+<footer><div class="wrap"><div class="nt-foot" aria-hidden="true"><svg class="nt-tree t0" viewBox="0 0 40 56"><path d="M20 2l8 12h-4l9 12h-5l10 14H2l10-14H7l9-12h-4z" fill="currentColor"/><rect x="17" y="40" width="6" height="8" rx="1" fill="#8a5a2b"/><circle cx="20" cy="3" r="3" fill="#ffd45e"/><circle cx="14" cy="24" r="1.8" fill="#ff4a50"/><circle cx="26" cy="31" r="1.8" fill="#ffd45e"/><circle cx="18" cy="35" r="1.8" fill="#4da3ff"/></svg><svg class="nt-tree t1" viewBox="0 0 40 56"><path d="M20 2l8 12h-4l9 12h-5l10 14H2l10-14H7l9-12h-4z" fill="currentColor"/><rect x="17" y="40" width="6" height="8" rx="1" fill="#8a5a2b"/><circle cx="20" cy="3" r="3" fill="#ffd45e"/><circle cx="14" cy="24" r="1.8" fill="#ff4a50"/><circle cx="26" cy="31" r="1.8" fill="#ffd45e"/><circle cx="18" cy="35" r="1.8" fill="#4da3ff"/></svg><svg class="nt-tree t2" viewBox="0 0 40 56"><path d="M20 2l8 12h-4l9 12h-5l10 14H2l10-14H7l9-12h-4z" fill="currentColor"/><rect x="17" y="40" width="6" height="8" rx="1" fill="#8a5a2b"/><circle cx="20" cy="3" r="3" fill="#ffd45e"/><circle cx="14" cy="24" r="1.8" fill="#ff4a50"/><circle cx="26" cy="31" r="1.8" fill="#ffd45e"/><circle cx="18" cy="35" r="1.8" fill="#4da3ff"/></svg><span>Boas festas da equipe IOPI</span></div><div class="uso" id="uso"><button class="usoh" id="usoBt" aria-expanded="false" aria-controls="usoB"><h3 id="usoT">📊 Uso do Guia</h3><small id="usoSt">Toque para ver quantas pessoas usam</small><span class="usoc" aria-hidden="true"></span></button><div id="usoB" hidden><div class="usok sk"><div></div><div></div><div></div><div></div></div></div></div><p class="instf"><button class="lnk" onclick="instalarApp()">Instalar o Guia como app no celular</button><span class="nt-tg"> · <button class="lnk" id="nttg">Desligar efeitos de Natal</button></span></p>
   <div class="fimiopi"><details class="contact" id="contato">
   <summary><svg viewBox="0 0 100 100" width="30" height="30"><use href="#iopiIcon"/></svg><span><b>Fale com o IOPI</b><small>Toque para ver o contato</small></span><i class="chev">›</i></summary>
   <div class="links">
@@ -2945,9 +2964,9 @@ const rankBase=()=>RANK_ON?RANK_ON:rankLocal();
 function ranking(){const L=rankBase();return RK_FILTRO==="loja"?L.filter(r=>(r.loja||"").toLowerCase()===(QLOJA||"").toLowerCase()):L}
 const lojasConhecidas=()=>[...new Set([...(LOJAS_ON||[]),...(RANK_ON||[]).map(r=>r.loja),...rankLocal().map(r=>r.loja)].filter(Boolean))].slice(0,60);
 async function rpc(fn,body){const r=await fetch(RANK_API.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":RANK_API.key,"Authorization":"Bearer "+RANK_API.key,"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);const t=await r.text();return t?JSON.parse(t):null}
-async function rankSend(nivel,nota,p,ac){if(!RANK_API)return;try{const r=await rpc("iopi_quiz_submit",{p_id:devId(),p_modo:MULTI()?"multi":"realme",p_nome:QNAME,p_loja:QLOJA,p_nivel:nivel,p_nota:nota,p_pontos:p,p_acertos:ac||0});RANK_ERR=false;RANK_CODERR=r&&r!=="ok"?r:false}catch(e){RANK_ERR=true;const f=ls("iopiFila")||[];f.push([nivel,nota,p,ac||0]);ls("iopiFila",f.slice(-10))}}
+async function rankSend(nivel,nota,p,ac){if(!RANK_API)return;try{const r=await rpc("iopi_quiz_submit",{p_id:devId(),p_modo:MULTI()?"multi":"realme",p_nome:QNAME,p_loja:QLOJA,p_nivel:nivel,p_nota:nota,p_pontos:p,p_acertos:ac||0});RANK_ERR=false;RANK_CODERR=r&&r!=="ok"?r:false}catch(e){RANK_ERR=true;const f=(ls("iopiFila")||[]).filter(Array.isArray);f.push([nivel,nota,p,ac||0]);ls("iopiFila",f.slice(-10))}}
 async function loadRank(){if(!RANK_API){paintRank();return}
-  const fila=ls("iopiFila")||[];if(fila.length&&navigator.onLine){ls("iopiFila",[]);for(const[n,v,p,a]of fila)await rankSend(n,v,p||0,a||0)}
+  const fila=(ls("iopiFila")||[]).filter(Array.isArray);if(fila.length&&navigator.onLine){ls("iopiFila",[]);for(const[n,v,p,a]of fila)await rankSend(n,v,p||0,a||0)}
   if(CAMPEAO===undefined){try{const a=await rpc("iopi_quiz_top",{p_modo:MULTI()?"multi":"realme",p_mes:"anterior"});CAMPEAO=a&&a[0]?a[0]:null}catch(_){}}
   try{const d=await rpc("iopi_quiz_top",{p_modo:MULTI()?"multi":"realme",p_mes:RK_TEMPO==="mes"?"atual":null});RANK_ON=(d||[]).filter(r=>+r.pontos>0).map(r=>{const me={1:{best:+r.n1},2:{best:+r.n2},3:{best:+r.n3}};return{me:r.nome===QNAME&&r.loja===QLOJA,nome:r.nome,loja:r.loja,lv:{1:+r.p1,2:+r.p2,3:+r.p3},p:+r.pontos,t:tierOf(me)}});RANK_ERR=false}catch(e){RANK_ERR=true}
   paintRank()}
@@ -3381,29 +3400,25 @@ async function certAbrir(){const c=await certDesenhar();const url=c.toDataURL("i
 })();
 
 
-/* uso do guia: conta visitas e abas, mostra no rodapé */
-(()=>{if(!RANK_API)return;const hit=(t,k)=>rpc("iopi_stat_hit",{p_tipo:t,p_chave:k,p_dev:t==="visita"?devId():null}).catch(()=>{});
-  try{if(!sessionStorage.getItem("iopiVis")){sessionStorage.setItem("iopiVis","1");hit("visita","site")}}catch(e){hit("visita","site")}
-  let ult="";const aba=k=>{if(!k||k===ult)return;ult=k;hit("aba",k)};
+/* uso do guia: conta PESSOAS (cada aparelho conta 1 vez por dia), não acessos */
+(()=>{if(!RANK_API)return;const hit=(t,k)=>rpc("iopi_stat_hit",{p_tipo:t,p_chave:k,p_dev:devId()}).catch(()=>{});
+  const hoje=new Date().toLocaleDateString("sv");const ja=k=>{try{const o=JSON.parse(localStorage.getItem("iopiUsoDia")||"{}");if(o.d!==hoje){o.d=hoje;o.k=[]}if(o.k.includes(k))return true;o.k.push(k);localStorage.setItem("iopiUsoDia",JSON.stringify(o));return false}catch(e){return false}};
+  if(!ja("site"))hit("visita","site");
+  const aba=k=>{if(k&&!ja(k))hit("aba",k)};
   const ini=document.querySelector("#tabs button.on[data-t]");aba(ini&&ini.dataset.t);
   $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(b)setTimeout(()=>aba(b.dataset.t),50)});
   const NOME={};document.querySelectorAll("#tabs button[data-t]").forEach(b=>{const t=b.querySelector(".tl");NOME[b.dataset.t]=(t?t.textContent:b.textContent).trim()});
-  const ICO={aparelhos:"📱",comparar:"⚖️",indicar:"🧭",glossario:"📖",quiz:"⭐",historia:"📜",sorteio:"🎁"};
   const n=v=>Number(v||0).toLocaleString("pt-BR");
-  function pinta(d){const ab=Object.entries(d.abas||{}).sort((a,b)=>b[1]-a[1]);const tot=ab.reduce((a,x)=>a+x[1],0)||1;const mx=Math.max(1,...(d.dias||[]).map(x=>x.n));
-    const desde=d.desde?new Date(d.desde+"T12:00").toLocaleDateString("pt-BR",{day:"numeric",month:"short"}):"hoje";
-    $("#usoSt").innerHTML=`<i class="live"></i>Ao vivo · contando desde ${desde}`;
-    $("#usoB").innerHTML=`<div class="usok">
-      <div><b data-n="${d.total}">0</b><span>acessos no total</span></div>
-      <div><b data-n="${d.hoje}">0</b><span>acessos hoje</span></div>
-      <div><b data-n="${d.pessoas}">0</b><span>aparelhos diferentes</span></div>
-      <div><b data-n="${d.ativos7}">0</b><span>usaram nos últimos 7 dias</span></div></div>
-      <div class="usod"><small>Acessos por dia · últimos 14 dias</small><div class="usobars">${(d.dias||[]).map((x,i)=>`<i style="--h:${Math.max(4,x.n/mx*100)}%;--i:${i}" title="${new Date(x.d+"T12:00").toLocaleDateString("pt-BR")}: ${x.n}"${i===d.dias.length-1?' class="hj"':""}><em>${x.n||""}</em></i>`).join("")}</div></div>
-      <div class="usoa"><small>Abas mais abertas</small>${ab.length?ab.map(([k,v],i)=>`<div class="usor${i===0?" usotop":""}" style="--p:${(v/ab[0][1]*100).toFixed(1)}%;--i:${i}"><span class="usol">${ICO[k]||""} ${NOME[k]||k}${i===0?' <em>mais acessada</em>':""}</span><span class="usov">${n(v)} · ${Math.round(v/tot*100)}%</span><i></i></div>`).join(""):'<p class="usoe">Ainda sem dados de abas. Elas aparecem conforme a equipe usa.</p>'}</div>`;
-    anima()}
-  function anima(){const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;document.querySelectorAll("#usoB b[data-n]").forEach(el=>{const v=+el.dataset.n;if(rm){el.textContent=n(v);return}const t0=performance.now(),D=1200;const f=t=>{const k=Math.min(1,(t-t0)/D);el.textContent=n(Math.round(v*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});$("#uso").classList.add("in")}
-  let ok=false;const carrega=()=>{if(ok)return;ok=true;rpc("iopi_stat_resumo",{}).then(pinta).catch(()=>{$("#usoSt").textContent="Sem conexão agora";$("#usoB").innerHTML='<p class="usoe">Os números aparecem quando o celular estiver online.</p>';ok=false})};
-  const bt=$("#usoBt"),bx=$("#usoB");bt.onclick=()=>{const abre=bx.hidden;bx.hidden=!abre;bt.setAttribute("aria-expanded",abre);$("#uso").classList.toggle("aberto",abre);if(abre){if(!ok)$("#usoSt").textContent="Carregando…";carrega();if(ok&&$("#usoB .usok:not(.sk)")){$("#uso").classList.remove("in");void bx.offsetWidth;anima()}}else{$("#uso").classList.remove("in");if(ok)$("#usoSt").textContent="Toque para ver os acessos"}};
+  function pinta(d){const ab=Object.entries(d.abas||{}).sort((a,b)=>b[1]-a[1]).slice(0,4);const mx=Math.max(1,...(d.dias||[]).map(x=>x.n));
+    $("#usoSt").innerHTML=`<i class="live"></i>${n(d.hoje)} pessoa${d.hoje==1?"":"s"} hoje · ${n(d.semana)} na semana`;
+    $("#usoB").innerHTML=`<div class="uso2">
+      <div class="u2k"><div><b>${n(d.hoje)}</b><span>hoje</span></div><div><b>${n(d.semana)}</b><span>7 dias</span></div><div><b>${n(d.total)}</b><span>no total</span></div></div>
+      <div class="u2d" title="Pessoas por dia">${(d.dias||[]).map((x,i,arr)=>`<i style="--h:${Math.max(6,x.n/mx*100)}%"${i===arr.length-1?' class="hj"':""} title="${new Date(x.d+"T12:00").toLocaleDateString("pt-BR",{weekday:"short",day:"numeric"})}: ${x.n}"><em>${x.n}</em><s>${new Date(x.d+"T12:00").toLocaleDateString("pt-BR",{weekday:"narrow"})}</s></i>`).join("")}</div>
+      <div class="u2a">${ab.length?ab.map(([k,v])=>`<span>${NOME[k]||k} <b>${n(v)}</b></span>`).join(""):'<span class="u2e">As abas mais usadas aparecem conforme a equipe usa.</span>'}</div>
+      <p class="u2n">Cada celular conta uma vez por dia. Abas: pessoas nos últimos 30 dias.</p></div>`;
+    $("#uso").classList.add("in")}
+  let ok=false;const carrega=()=>{if(ok)return;ok=true;rpc("iopi_stat_pessoas",{}).then(pinta).catch(()=>{$("#usoSt").textContent="Sem conexão agora";$("#usoB").innerHTML='<p class="usoe">Os números aparecem quando o celular estiver online.</p>';ok=false})};
+  const bt=$("#usoBt"),bx=$("#usoB");bt.onclick=()=>{const abre=bx.hidden;bx.hidden=!abre;bt.setAttribute("aria-expanded",abre);$("#uso").classList.toggle("aberto",abre);if(abre){if(!ok)$("#usoSt").textContent="Carregando…";carrega()}};
 })();
 
 
@@ -3814,8 +3829,8 @@ document.addEventListener("click",e=>{const b=e.target.closest(".pcfb");if(!b)re
 
 /* ===== folha de impressão: junta etiquetas, 4 por folha A4 deitada ===== */
 const POR_FOLHA=4;
-let FILA=(()=>{try{return JSON.parse(localStorage.getItem("iopiFila")||"[]")}catch(e){return[]}})();
-const filaSalva=()=>{try{localStorage.setItem("iopiFila",JSON.stringify(FILA))}catch(e){}filaUI()};
+let FILA=(()=>{try{const v=JSON.parse(localStorage.getItem("iopiFila")||"[]");const meus=Array.isArray(v)?v.filter(x=>x&&!Array.isArray(x)&&x.id):[];if(meus.length){localStorage.setItem("iopiFila",JSON.stringify(v.filter(Array.isArray)));const f=JSON.parse(localStorage.getItem("iopiFolha")||"[]");localStorage.setItem("iopiFolha",JSON.stringify(f.concat(meus)))}return JSON.parse(localStorage.getItem("iopiFolha")||"[]")}catch(e){return[]}})();
+const filaSalva=()=>{try{localStorage.setItem("iopiFolha",JSON.stringify(FILA))}catch(e){}filaUI()};
 function filaAdd(){FILA.push({id:PCF.id,vi:PCF.vi,inc:PCF.inc,c:PCF.cores,l:lojaP()});filaSalva();
  const x=document.getElementById("pcfx");if(x){x.classList.remove("on");document.body.style.overflow=""}
  const pl=document.getElementById("filaB");if(pl){pl.classList.remove("pulse");void pl.offsetWidth;pl.classList.add("pulse")}}
