@@ -3785,7 +3785,10 @@ function pcfIngles(n){let t=n.replace(/\s*\(.*\)/,"").trim();const k=t.toLowerCa
  if(c){const resto=w.slice(1).map(x=>PCF_EN_W[x.toLowerCase()]||x).join(" ");t=resto?resto+" "+c:c}
  else t=w.map(x=>PCF_EN_W[x.toLowerCase()]||x).join(" ");
  return t.replace(/\b\w/g,m=>m.toUpperCase())}
-function pcfCores(p){let ns=((typeof COL!=="undefined"&&COL[p.id])||[]).map(c=>String(c[0]));if(!ns.length){const f=pcfFicha(p,"cor");if(f)ns=f.split(/\s+e\s+|,\s*/).map(x=>x.trim()).filter(Boolean)}
+/* nomes e cores oficiais, como no precificador da loja (vale mais que a tradução automática) */
+const PCF_OFI={c71:[["Forest Owl","#3f8aa6"],["White Swan","#e4e4ea"]],c715g:[["Periot Green","#7cc9b6"],["Carbon Black","#4a4a50"]],p4lite:[["Pulse Purple","#9a87d8"],["Titan Grey","#6d6a76"]],c85:[["Kingfisher Blue","#93bce8"],["Swan Black","#6d6a76"]]};
+const pcfClara=h=>{const m=h.replace("#","");const v=m.length===3?m.split("").map(x=>parseInt(x+x,16)):[0,2,4].map(i=>parseInt(m.substr(i,2),16));return(.299*v[0]+.587*v[1]+.114*v[2])>175};
+function pcfCores(p){if(PCF_OFI[p.id])return PCF_OFI[p.id].map(c=>[c[0],c[1]]);let ns=((typeof COL!=="undefined"&&COL[p.id])||[]).map(c=>String(c[0]));if(!ns.length){const f=pcfFicha(p,"cor");if(f)ns=f.split(/\s+e\s+|,\s*/).map(x=>x.trim()).filter(Boolean)}
  return ns.slice(0,6).map((n,i)=>{const hit=PCF_COR.find(r=>r[0].test(n));const nm=pcfIngles(n);return[nm,hit?hit[1]:((p.cor||[])[i]||"#7d7c86")]})}
 const pcfMem=t=>{const m=t.match(/(\d+)\s*GB\s*\+\s*(\d+)\s*GB/);const x=m?`${m[2]}GB | ${m[1]}GB`:t.replace(/ GB/g,"GB");return x+(/fone/i.test(t)?" + fone":"")};
 const pcfTab=()=>lojaP()==="multi"?PRECO:PRECO_R;
@@ -3794,7 +3797,7 @@ function pcfHTML(id,vi,inc,sel){
  const nm=p.nome.replace(/\s*\(.*\)/,"");
  const li=pcfSpecs(p).map(x=>`<li><i><svg viewBox="0 0 24 24">${PCF_ICO[x[1]]}</svg></i>${x[2]}</li>`).join("");
  const cores=pcfCores(p).filter((c,i)=>!sel||sel.includes(i));const tam=cores.reduce((a,c)=>a+c[0].length,0);const cf=Math.max(7,Math.min(11.6,11.6*(6.7-cores.length*.62)/((tam||1)*.205))).toFixed(1)+"pt";
- const pills=cores.map((c,i)=>`<span class="p" style="background:${c[1]};z-index:${9-i}">${c[0]}</span>`).join("");
+ const pills=cores.map((c,i)=>`<span class="p" style="background:${c[1]};z-index:${9-i};color:${pcfClara(c[1])?"#55555a":"#fff"}">${c[0]}</span>`).join("");
  const circ=(y,d)=>`<span class="circ" style="top:${y}cm;width:${d}cm;height:${d}cm"></span>`;
  const b=x=>brl(x).replace(/\s/g,"").replace(/^R\$/,"R$");
  return `<div class="ptag"><div class="vl l"></div><div class="vl r"></div><div class="nome" style="font-size:${Math.min(29,29*7.1/(nm.length*.62)).toFixed(1)}pt">${nm}</div><ul>${li}</ul>
