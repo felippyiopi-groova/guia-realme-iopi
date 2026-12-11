@@ -3027,7 +3027,6 @@ async function loadRank(){if(!RANK_API){paintRank();return}
   try{const d=await rpc("iopi_quiz_top",{p_modo:MULTI()?"multi":"realme",p_mes:RK_TEMPO==="mes"?"atual":null});RANK_ON=(d||[]).filter(r=>+r.pontos>0).map(r=>{const me={1:{best:+r.n1},2:{best:+r.n2},3:{best:+r.n3}};return{me:r.nome===QNAME&&r.loja===QLOJA,nome:r.nome,loja:r.loja,lv:{1:+r.p1,2:+r.p2,3:+r.p3},p:+r.pontos,t:tierOf(me)}});RANK_ERR=false}catch(e){RANK_ERR=true}
   paintRank()}
 function paintRank(){const el=$("#qrank");if(el)el.innerHTML=rankHTML();const d=$("#qdesafio");if(d)d.innerHTML=desafioHTML();document.querySelectorAll("[data-recrede]").forEach(e=>e.innerHTML=recRede(+e.dataset.recrede))}
-function verRankRealme(){const b=document.querySelector('.lojasel button[data-loja="realme"]');if(b)b.click();RANK_ON=null;paintRank();loadRank()}
 function rankFiltro(f){RK_FILTRO=f;paintRank()}
 function rankTempo(t){if(RK_TEMPO===t)return;RK_TEMPO=t;RANK_ON=null;paintRank();loadRank()}
 function tempHTML(){const n=new Date(),fim=new Date(n.getFullYear(),n.getMonth()+1,1),d=Math.ceil((fim-n)/864e5);return RK_TEMPO==="mes"?`Temporada de ${MESES[n.getMonth()]} · ${d<=1?"termina hoje":`termina em ${d} dias`}`:"Desde o começo do ranking"}
@@ -3042,9 +3041,9 @@ function desafioHTML(){const L=rankBase();if(!L.length)return "";const i=L.findI
   const melhorLv=[1,2,3].sort((x,y)=>(me.lv[x]||0)-(me.lv[y]||0))[0];
   return `<div class="qdes"><span class="qdi">🎯</span><div><b>Você está em ${i+1}º. Faltam ${fp(gap)} pts para passar ${esc(a.nome)}</b><p>Seu nível mais fraco em pontos é o ${melhorLv}. Melhorar ele é o caminho mais rápido.${i>1?` O líder é ${esc(L[0].nome)}, com ${fp(L[0].p)} pts.`:""}</p></div></div>`}
 function rankHTML(){const L=ranking().slice(0,30),T=RK();
-  const status=RANK_ERR?"Sem conexão. Mostrando o último ranking salvo.":RANK_ON?`Ao vivo · ${MULTI()?"lojas multimarcas":"lojas realme"}`:"Carregando…";
+  const status=RANK_ERR?"Sem conexão. Mostrando o último ranking salvo.":RANK_ON?"Ao vivo · lojas realme e multimarcas":"Carregando…";
   const corpo=!RANK_ON&&!RANK_ERR?`<ol>${[1,2,3].map(()=>`<li class="sk"><span class="pos"></span><span class="nm"><i></i><i></i></span><b></b></li>`).join("")}</ol>`
-   :!L.length?`<div class="qempty"><b>${RK_TEMPO==="mes"?"Ninguém pontuou neste mês ainda":"Ninguém no ranking ainda"}</b><p>${RK_FILTRO==="loja"?"Seja o primeiro da sua loja.":"Jogue um nível e saia na frente."}</p>${MULTI()?`<p>Você está no modo <b>Loja multimarcas</b>. O ranking das lojas realme é separado.</p><button class="qbtn" type="button" onclick="verRankRealme()">Ver ranking das lojas realme</button>`:""}</div>`
+   :!L.length?`<div class="qempty"><b>${RK_TEMPO==="mes"?"Ninguém pontuou neste mês ainda":"Ninguém no ranking ainda"}</b><p>${RK_FILTRO==="loja"?"Seja o primeiro da sua loja.":"Jogue um nível e saia na frente."}</p></div>`
    :`<ol>${L.map((r,i)=>`<li class="${r.me?"me":""}" style="--i:${i}"><span class="pos">${i<3?["1º","2º","3º"][i]:i+1+"º"}</span><span class="nm">${esc(r.nome)}<small><span class="tg t${r.t}">${T[r.t]}</span>${r.loja?` · ${esc(r.loja)}`:""}</small></span><b>${fp(r.p)}<small>pts</small></b></li>`).join("")}</ol>`;
   return `<div class="qrk"><div class="qrkh"><h4>Ranking dos vendedores</h4><small class="${RANK_ON&&!RANK_ERR?"live":""}">${status}</small></div>
   <p class="qtemp">${tempHTML()}</p>${campHTML()}
