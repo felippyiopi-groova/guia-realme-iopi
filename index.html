@@ -568,7 +568,7 @@ section>h2:before{content:"";width:5px;height:24px;border-radius:3px;background:
 .rfnum b{font-size:28px;font-weight:800;color:var(--y);line-height:1}.rfnum span{font-size:13.5px;color:var(--mut);line-height:1.4}
 .rfstore{margin-top:14px;border-left:3px solid var(--y)!important}
 .rflinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.rflinks .btn{text-decoration:none;display:inline-flex;align-items:center}
+.rflinks .btn{text-decoration:none;display:inline-flex;align-items:center}.rflinks.rftop{margin:14px 0 14px}.rfcopy{gap:7px;cursor:pointer;font:inherit}.rfcopy svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.rfcopy.ok{border-color:#3ecf8e!important;color:#3ecf8e!important}@media(max-width:520px){.rflinks.rftop .btn{flex:1 1 auto;justify-content:center}}
 #sorteio .two{margin-top:14px}
 
 /* aba Real Friday com destaque de campanha */
@@ -2091,6 +2091,7 @@ html.light .u2d i{background:linear-gradient(180deg,#d99a1c,#f0d08a)}
         </div>
       </div>
     </div>
+    <div class="rflinks rftop"><a class="btn" href="https://sorteio.realfriday.polgo.com.br/" target="_blank" rel="noopener">Abrir o site do sorteio</a><button class="btn ghost rfcopy" type="button" onclick="rfCopiar(this)" aria-label="Copiar o link do site do sorteio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copiar link</span></button><a class="btn ghost" href="https://sorteio.realfriday.polgo.com.br/regulamento" target="_blank" rel="noopener">Ler o regulamento</a></div>
     <div class="rfnow" id="rfnow"></div>
     <h3 class="rft"><span>Prêmios</span><span class="y">e Brindes</span></h3>
     <div class="rfcards">
@@ -2124,7 +2125,6 @@ html.light .u2d i{background:linear-gradient(180deg,#d99a1c,#f0d08a)}
       <div class="box"><h4>Não esqueça na venda</h4><ul><li>CPF do cliente na nota fiscal.</li><li>Avise que ele precisa cadastrar a nota e ligar o celular até 26/12.</li><li>Ofereça o brinde, se ainda tiver no estoque.</li><li>Quem pode: maior de 18 anos, com CPF e morando no Brasil.</li></ul></div>
     </div>
     <div class="box"><h4>Quando sai o resultado</h4><ul><li>Sorteio pela Loteria Federal de 27/12/2026, com apuração em 01/01/2027.</li><li>Ganhadores publicados no site em até 72 horas, e a lista fica no ar por 40 dias.</li><li>A realme procura o ganhador em até 20 dias e entrega em até 30 dias depois do contato, sem custo. A retirada é presencial, com documento com foto. O ganhador tem até 180 dias para pedir o prêmio.</li><li>Funcionários da realme e das empresas que organizam a campanha não podem participar.</li></ul></div>
-    <div class="rflinks"><a class="btn" href="https://sorteio.realfriday.polgo.com.br/" target="_blank" rel="noopener">Abrir o site do sorteio</a><a class="btn ghost" href="https://sorteio.realfriday.polgo.com.br/regulamento" target="_blank" rel="noopener">Ler o regulamento</a></div>
     <p class="rfnote">Certificado de autorização SPA/ME nº 04.053955/2026. Dúvidas do cliente: realme.evento.sac@gmail.com.</p>
   </div>
     <div class="cp" data-c="cr">
@@ -3758,7 +3758,10 @@ document.addEventListener("keydown",e=>{if(e.key==="/"&&!/input|textarea|select/
 }
 </script>
 <script>(function(){var b=document.getElementById('prog'),n=document.querySelector('nav'),t=0;function u(){t=0;var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')';if(n)n.classList.toggle('sc',h.scrollTop>40)}addEventListener('scroll',function(){if(!t){t=1;requestAnimationFrame(u)}},{passive:true});u()})();</script>
-<script>function cpGo(c){document.querySelectorAll("#sorteio .cp").forEach(e=>e.classList.toggle("on",e.dataset.c===c));document.querySelectorAll(".cpbar button").forEach(b=>b.classList.toggle("on",b.dataset.c===c))}
+<script>function rfCopiar(b){const u="https://sorteio.realfriday.polgo.com.br/",t=b.querySelector("span"),ok=()=>{b.classList.add("ok");t.textContent="Link copiado!";clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove("ok");t.textContent="Copiar link"},2000)};
+ const velho=()=>{const a=document.createElement("textarea");a.value=u;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(a);a.select();a.setSelectionRange(0,u.length);let r=false;try{r=document.execCommand("copy")}catch(e){}a.remove();if(r)ok();else{t.textContent="Segure para copiar";prompt("Copie o link:",u)}};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(u).then(ok,velho);else velho()}
+function cpGo(c){document.querySelectorAll("#sorteio .cp").forEach(e=>e.classList.toggle("on",e.dataset.c===c));document.querySelectorAll(".cpbar button").forEach(b=>b.classList.toggle("on",b.dataset.c===c))}
 /* imprimir a tabela de preços da loja escolhida */
 const PRECO_R_NOVOS={note70:["4 GB + 128 GB"],p4lite:["4 GB + 128 GB"],c85:["8 GB + 256 GB"],c715g:["6 GB + 128 GB"],c100i:["4 GB + 128 GB"],c734g:["8 GB + 256 GB","4 GB + 128 GB"],c71:["4 GB + 128 GB"]};
 function montarTabela(loja){
