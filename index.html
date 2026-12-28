@@ -1739,7 +1739,7 @@ html:not(.natal) .nbtn svg path:not(.nb-off){opacity:.4}
 html:not(.natal) .nbtn .nb-off{stroke-width:2.4!important}
 html:not(.natal) .nbtn{color:var(--mut)!important}
 html.natal .nbtn{color:#cfe6ff!important}
-html.natal.light .nbtn{color:#3b7bc4!important}
+html.natal.light .nbtn{color:#3b7bc4!important}html.natal.anonovo .nbtn{color:#f3c45a!important}html.natal.anonovo.light .nbtn{color:#b07d12!important}html.natal.anonovo .nbtn .nb-sp{animation:ntSp 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes ntSp{0%,100%{opacity:.4;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}html.leve .nbtn .nb-sp{animation:none}
 @media(max-width:380px){body.barra .gacts{gap:6px}body.barra .gacts .rbtn,body.barra .gacts .tbtn{width:38px!important;height:38px!important}}
 /* aparelho fraco: efeitos mais leves */
 html.leve .nt-lights b::after{box-shadow:0 0 4px 1px var(--c)!important}
@@ -3389,7 +3389,7 @@ async function certAbrir(){const c=await certDesenhar();const url=c.toDataURL("i
 
 
 /* efeitos de festas: neve no Natal (1/12 a 25/12), confete no Ano-Novo (26/12 a 1/1) */
-(()=>{const d=new Date(),m=d.getMonth(),dd=d.getDate();const epoca=m===11||(m===0&&dd<=1);const ANO=document.documentElement.classList.contains("anonovo"),NOME=ANO?"Ano-Novo":"Natal";const tg=$("#nttg"),nb=$("#nbtn");if(!epoca){const x=$(".nt-tg");if(x)x.remove();if(nb)nb.remove();return}if(nb)nb.hidden=false;if(nb&&ANO){const sv=nb.querySelector("svg");if(sv)sv.innerHTML='<path d="M12 2.5v4.2M12 17.3v4.2M2.5 12h4.2M17.3 12h4.2M5.3 5.3l3 3M15.7 15.7l3 3M5.3 18.7l3-3M15.7 8.3l3-3"/><circle cx="12" cy="12" r="1.7"/>'}
+(()=>{const d=new Date(),m=d.getMonth(),dd=d.getDate();const epoca=m===11||(m===0&&dd<=1);const ANO=document.documentElement.classList.contains("anonovo"),NOME=ANO?"Ano-Novo":"Natal";const tg=$("#nttg"),nb=$("#nbtn");if(!epoca){const x=$(".nt-tg");if(x)x.remove();if(nb)nb.remove();return}if(nb)nb.hidden=false;if(nb&&ANO){/* ícone de Ano-Novo: duas taças brindando, mantém o risco de "desligado" */const sv=nb.querySelector("svg");if(sv){const off=sv.querySelector(".nb-off");sv.innerHTML='<g transform="rotate(12 6 20.5)"><path d="M3.3 5.2h5.4l-.7 5.6a2 2 0 0 1-4 0z"/><path d="M6 12.8v6.9M3.7 20.2h4.6"/></g><g transform="rotate(-12 18 20.5)"><path d="M15.3 5.2h5.4l-.7 5.6a2 2 0 0 1-4 0z"/><path d="M18 12.8v6.9M15.7 20.2h4.6"/></g><path class="nb-sp" d="M12 1.3v2.4M10.8 2.5h2.4"/>';if(off)sv.appendChild(off)}}
   const h=document.documentElement;let cv=null,raf=0,fl=[];
   const quieto=matchMedia("(prefers-reduced-motion: reduce)");
   /* aparelho fraco? poucos núcleos, pouca memória ou economia de dados: começa leve */
