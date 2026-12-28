@@ -3420,6 +3420,15 @@ async function certAbrir(){const c=await certDesenhar();const url=c.toDataURL("i
     const nF=leve?6:mob?16:30,nP=leve?6:mob?18:34,nE=leve?4:mob?11:20;
     let fl=[...Array.from({length:nF},()=>novoF()),...Array.from({length:nP},()=>novoP())];
     let es=Array.from({length:nE},()=>{const e=novoE();e.vida=rnd(0,e.dur);return e});
+    /* Ano-Novo: fogos de artifício aleatórios na tela. Quantidade conforme o aparelho: computador > celular > celular simples (modo leve) */
+    const FWC=["#ffd45e","#ff6fa3","#6fd8ff","#c9a2ff","#fff1c2","#7dffb0"],brilho={};
+    const glow=cor=>{const c=document.createElement("canvas");c.width=c.height=32;const g=c.getContext("2d"),r=g.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,"#fff");r.addColorStop(.25,cor);r.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=r;g.fillRect(0,0,32,32);return c};
+    if(ANO)FWC.forEach(c=>brilho[c]=glow(c));
+    const FWCFG=leve?{max:1,n:16,ini:[7000,11000],fog:false,ras:false}:mob?{max:1,n:24,ini:[3500,6500],fog:true,ras:false}:{max:3,n:46,ini:[1800,4200],fog:true,ras:true};
+    let fogs=[],faisca=[],flash=[],proxFw=1500;
+    const estoura=(fx,fy)=>{const cor=FWC[Math.random()*FWC.length|0],cor2=Math.random()<.35?FWC[Math.random()*FWC.length|0]:cor,n=FWCFG.n,vel=rnd(2.2,3.2)*(mob?.8:1);
+      for(let i=0;i<n;i++){const a=i/n*6.283+rnd(-.08,.08),v=vel*rnd(.75,1.05);faisca.push({x:fx,y:fy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,vida:0,dur:rnd(1100,1700),c:i%2?cor:cor2,s:rnd(11,16)})};flash.push({x:fx,y:fy,vida:0,c:cor})};
+    const lanca=()=>{const tx=rnd(W*.12,W*.88),ty=rnd(H*.14,H*.42);if(FWCFG.fog)fogs.push({x:tx+rnd(-30,30),y:H+10,tx,ty,vida:0,dur:rnd(650,900)});else estoura(tx,ty)};
     let sy=scrollY,dsy=0,vento=0,vt=0;addEventListener("scroll",()=>{dsy+=scrollY-sy;sy=scrollY},{passive:true});
     let last=0,prev=0,amost=[];const passo=leve?45:30;
     const tick=t=>{raf=requestAnimationFrame(tick);
@@ -3437,6 +3446,14 @@ async function certAbrir(){const c=await certDesenhar();const url=c.toDataURL("i
       for(const e of es){e.vida+=dt;if(e.vida>e.dur){Object.assign(e,novoE());continue}
         const p=e.vida/e.dur,b=Math.sin(p*Math.PI),pisca=.75+.25*Math.sin(e.vida/140);const k=b*pisca;if(k<.02)continue;
         const sz=e.s*(.55+.45*b),c=Math.cos(e.rot)*dpr,s=Math.sin(e.rot)*dpr;x.setTransform(c,s,-s,c,(e.x)*dpr,(e.y-par*0)*dpr);x.globalAlpha=k*(L?.85:.9);x.drawImage(e.cheia?spr.e:spr.o,-sz/2,-sz/2,sz,sz)}
+      if(ANO){proxFw-=dt;if(proxFw<=0){if(fogs.length+flash.length+(faisca.length?1:0)<FWCFG.max)lanca();proxFw=rnd(FWCFG.ini[0],FWCFG.ini[1])}
+        if(fogs.length||faisca.length||flash.length){x.setTransform(dpr,0,0,dpr,0,0);x.globalCompositeOperation=L?"source-over":"lighter";/* no tema claro "lighter" some no fundo branco */
+          for(let i=fogs.length-1;i>=0;i--){const f=fogs[i];f.vida+=dt;const p=Math.min(1,f.vida/f.dur),e=1-(1-p)*(1-p);const fx=f.x+(f.tx-f.x)*e,fy=H+10+(f.ty-H-10)*e;
+            x.globalAlpha=.9;x.drawImage(brilho["#fff1c2"],fx-4,fy-4,8,8);x.globalAlpha=.35;x.drawImage(brilho["#ffd45e"],fx-3,fy+6,6,6);if(p>=1){fogs.splice(i,1);estoura(fx,fy)}}
+          for(let i=flash.length-1;i>=0;i--){const f=flash[i];f.vida+=dt;if(f.vida>260){flash.splice(i,1);continue}const r=1-f.vida/260;x.globalAlpha=r*(L?.5:.8);const z=34+50*(1-r);x.drawImage(brilho[f.c],f.x-z/2,f.y-z/2,z,z)}
+          const k=dt/16.7;for(let i=faisca.length-1;i>=0;i--){const q=faisca[i];q.vida+=dt;if(q.vida>q.dur){faisca.splice(i,1);continue}
+            q.vx*=Math.pow(.975,k);q.vy=q.vy*Math.pow(.975,k)+.035*k;q.x+=q.vx*k;q.y+=q.vy*k;const r=1-q.vida/q.dur;x.globalAlpha=r*r*(L?.75:1);const z=q.s*(.6+.4*r);x.drawImage(brilho[q.c],q.x-z/2,q.y-z/2,z,z);/* rastro só no computador */if(!FWCFG.ras)continue;x.globalAlpha*=.45;const z2=z*.6;x.drawImage(brilho[q.c],q.x-q.vx*4-z2/2,q.y-q.vy*4-z2/2,z2,z2)}
+          x.globalCompositeOperation="source-over"}}
       x.globalAlpha=1};
     raf=requestAnimationFrame(tick)}
   function desligar(){cancelAnimationFrame(raf);if(cv){cv.remove();cv=null}}
