@@ -589,6 +589,27 @@ section>h2:before{content:"";width:5px;height:24px;border-radius:3px;background:
 .cpbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .cpbar button{background:var(--s1);color:var(--tx);border:1px solid var(--line);padding:10px 16px;border-radius:99px;font:600 14px inherit;font-family:inherit;cursor:pointer}
 .cpbar button.on{background:var(--y);color:var(--yink);border-color:var(--y)}
+.cpbar .cpenc i{font-style:normal;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:99px;background:var(--line);font-size:12px;font-weight:700}
+.cpbar .cpenc.on i{background:rgba(0,0,0,.15)}
+.cp.fim>*:not(.cpfim){filter:grayscale(1);opacity:.72}
+.cp.fim .rflinks{filter:grayscale(1);opacity:.9}
+.cpfim,.cpcard{border:1px solid var(--line);border-radius:18px;background:var(--s1);padding:16px 18px;margin-bottom:16px;color:var(--tx)}
+.cpfim-t{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
+.cpfim-t b{font-size:18px}
+.cpfim-t button{margin-left:auto;background:none;border:1px solid var(--line);color:var(--tx);border-radius:99px;padding:7px 14px;font:600 13px/1 inherit;font-family:inherit;cursor:pointer}
+.cptag{display:inline-block;background:#6b6f76;color:#fff;font-size:11px;font-weight:700;letter-spacing:.3px;padding:4px 10px;border-radius:99px;text-transform:uppercase}
+.cpfim dl,.cpcard dl{display:grid;gap:8px;margin:0}
+.cpfim dl div,.cpcard dl div{display:grid;grid-template-columns:150px 1fr;gap:10px;font-size:14px;line-height:1.4}
+.cpfim dt,.cpcard dt{color:var(--mut);font-weight:600}
+.cpfim dd,.cpcard dd{margin:0}
+.cplista{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}.cpcard dl div{grid-template-columns:120px 1fr}
+.cpcard{display:block;text-align:left;width:100%;font-family:inherit;cursor:pointer;margin:0;filter:grayscale(1);transition:border-color .2s}
+.cpcard:hover{border-color:var(--mut)}
+.cpcard b{display:block;font-size:18px;margin:10px 0 12px}
+.cpcard small{display:block;margin-top:12px;color:var(--mut);font-weight:600;font-size:13px}
+.cpvazio{background:var(--s1);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;color:var(--mut);margin:0 0 14px;font-size:14px}
+@media(max-width:560px){.cpfim dl div,.cpcard dl div{grid-template-columns:1fr;gap:2px}.cpfim-t button{margin-left:0}}
+html.semcamp #tabs button[data-t=sorteio] .tl:after,html.semcamp #tabs button[data-t=sorteio] .ts:after,html.semcamp #tabs button[data-t=sorteio]:after{display:none!important}
 .cp{display:none}.cp.on{display:block;animation:cpin .25s ease}
 @keyframes cpin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .cpban{border-radius:20px;padding:22px 20px;margin-bottom:6px;border:1px solid var(--line);background:linear-gradient(140deg,#2a0f14,#141518 70%)}
@@ -2111,7 +2132,9 @@ html.light .u2d i{background:linear-gradient(180deg,#d99a1c,#f0d08a)}
       <button data-c="cr" onclick="cpGo('cr')">Desafio 12:12</button>
       <button data-c="ct" onclick="cpGo('ct')">Cartinha pro RealNoel</button>
       <button data-c="vd" onclick="cpGo('vd')">Como vender no Natal</button>
+      <button data-c="enc" class="cpenc" onclick="cpGo('enc')" hidden>Encerradas <i></i></button>
     </div>
+    <div class="cp" data-c="enc"><div class="cplista"></div></div>
     <div class="cp on" data-c="rf">
     <div class="rfkv">
       <div class="rfkv-bg" style="background-image:var(--rfcab)"></div>
@@ -3828,7 +3851,29 @@ document.addEventListener("keydown",e=>{if(e.key==="/"&&!/input|textarea|select/
 <script>function rfCopiar(b){const u="https://sorteio.realfriday.polgo.com.br/",t=b.querySelector("span"),ok=()=>{b.classList.add("ok");t.textContent="Link copiado!";clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove("ok");t.textContent="Copiar link"},2000)};
  const velho=()=>{const a=document.createElement("textarea");a.value=u;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(a);a.select();a.setSelectionRange(0,u.length);let r=false;try{r=document.execCommand("copy")}catch(e){}a.remove();if(r)ok();else{t.textContent="Segure para copiar";prompt("Copie o link:",u)}};
  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(u).then(ok,velho);else velho()}
-function cpGo(c){document.querySelectorAll("#sorteio .cp").forEach(e=>e.classList.toggle("on",e.dataset.c===c));document.querySelectorAll(".cpbar button").forEach(b=>b.classList.toggle("on",b.dataset.c===c))}
+/* campanhas: quando passa a data final, a campanha fica cinza e vai para a aba "Encerradas" (as datas ficam aqui) */
+const CAMPS=[
+ {c:"rf",nome:"Real Friday (sorteio)",per:"Compras de 11/11 a 26/12/2026",fim:[2026,12,26],datas:[["Sorteio","Loteria Federal de 27/12/2026"],["Apuração","01/01/2027"],["Ganhadores","no site do sorteio em até 72 h após a apuração"]],apur:[2027,1,1]},
+ {c:"cr",nome:"Desafio 12:12",per:"01/12 a 24/12/2026",fim:[2026,12,24],datas:[["Apuração","na hora, no cronômetro, com vídeo validado pela franqueadora"],["Entrega dos prêmios","até 10/01/2027"]]},
+ {c:"ct",nome:"Cartinha pro RealNoel",per:"Cartinhas de 01/12 a 20/12/2026",fim:[2026,12,20],datas:[["Escolha da melhor cartinha","feita pela franqueadora (data não informada)"]]},
+ {c:"vd",nome:"Como vender no Natal",per:"01/12 a 24/12/2026",fim:[2026,12,24],datas:[["Tipo","guia de vendas da campanha de Natal, sem apuração"]]}];
+const CP_FIM=new Set();
+function cpGo(c){const fim=CP_FIM.has(c);document.querySelectorAll("#sorteio .cp").forEach(e=>e.classList.toggle("on",e.dataset.c===c));document.querySelectorAll(".cpbar button").forEach(b=>b.classList.toggle("on",b.dataset.c===c||(fim&&b.dataset.c==="enc")))}
+(()=>{const n=new Date(),hoje=new Date(n.getFullYear(),n.getMonth(),n.getDate()),D=a=>new Date(a[0],a[1]-1,a[2]);
+  const sec=document.getElementById("sorteio");if(!sec)return;
+  CAMPS.forEach(k=>{if(hoje>D(k.fim))CP_FIM.add(k.c)});
+  if(!CP_FIM.size)return;
+  const st=k=>k.apur?(hoje>=D(k.apur)?"Apurada":"Aguardando apuração"):"Encerrada";
+  const dl=k=>`<dl>${[["Período",k.per],...k.datas].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`;
+  CAMPS.filter(k=>CP_FIM.has(k.c)).forEach(k=>{const b=sec.querySelector(`.cpbar button[data-c="${k.c}"]`);if(b)b.hidden=true;
+    const p=sec.querySelector(`.cp[data-c="${k.c}"]`);if(!p)return;p.classList.add("fim");
+    p.insertAdjacentHTML("afterbegin",`<div class="cpfim"><div class="cpfim-t"><span class="cptag">${st(k)}</span><b>${k.nome}</b><button type="button" onclick="cpGo('enc')">Ver todas as encerradas</button></div>${dl(k)}</div>`)});
+  const lista=sec.querySelector(".cplista");lista.innerHTML=CAMPS.filter(k=>CP_FIM.has(k.c)).map(k=>`<button type="button" class="cpcard" onclick="cpGo('${k.c}')"><span class="cptag">${st(k)}</span><b>${k.nome}</b>${dl(k)}<small>Ver regras e materiais</small></button>`).join("");
+  const be=sec.querySelector('.cpbar button[data-c="enc"]');be.hidden=false;be.querySelector("i").textContent=CP_FIM.size;
+  const ativas=CAMPS.filter(k=>!CP_FIM.has(k.c));
+  if(!ativas.length){document.documentElement.classList.add("semcamp");
+    const h=sec.querySelector(".cphead p");if(h)h.innerHTML="<b>Nenhuma campanha ativa no momento.</b> As campanhas de Natal 2026 terminaram. Veja abaixo as datas de apuração e de entrega dos prêmios.";
+    cpGo("enc")}else cpGo(ativas[0].c)})();
 /* imprimir a tabela de preços da loja escolhida */
 const PRECO_R_NOVOS={note70:["4 GB + 128 GB"],p4lite:["4 GB + 128 GB"],c85:["8 GB + 256 GB"],c715g:["6 GB + 128 GB"],c100i:["4 GB + 128 GB"],c734g:["8 GB + 256 GB","4 GB + 128 GB"],c71:["4 GB + 128 GB"]};
 function montarTabela(loja){
