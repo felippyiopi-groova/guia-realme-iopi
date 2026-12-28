@@ -1773,6 +1773,19 @@ html.natal footer .nt-foot{cursor:pointer;-webkit-user-select:none;user-select:n
 @media(max-width:900px){html.natal footer .nt-foot .nt-casa{width:66px;height:60px}html.natal footer .nt-foot .nt-rena{width:68px;height:58px}html.natal footer .nt-foot .nt-casa.c2{width:50px;height:45px}html.natal footer .nt-foot .nt-rena.r2{width:54px;height:46px}}@media(max-width:720px){html.natal footer .nt-foot .nt-casa.c2,html.natal footer .nt-foot .nt-rena.r2{display:none}html.natal footer .nt-foot .nt-casa{width:40px;height:36px}html.natal footer .nt-foot .nt-rena{width:42px;height:36px}html.natal footer .nt-foot .nt-casas{left:2%;bottom:4px}html.natal footer .nt-foot .nt-renas{right:2%;bottom:4px}html.natal footer .nt-foot .nt-ho{font-size:15px}}
 @media(prefers-reduced-motion:reduce){html.natal footer .nt-foot .nt-aur i,html.natal footer .nt-foot .nt-casa *,html.natal footer .nt-foot .nt-rena *{animation:none!important}}
 html.leve .nt-hat,html.leve .nt-foot *{animation:none!important}
+/* Ano-Novo: festão dourado no lugar do pisca-pisca */
+html.natal.anonovo .nt-lights .ntw path{stroke:#d9a93c!important;stroke-width:2.2!important;stroke-dasharray:3 1.6;filter:none}
+html.natal.anonovo .nt-lights b{width:12px;height:16px;margin-left:-6px}
+html.natal.anonovo .nt-lights b::before{left:5.6px;top:0;width:.9px;height:4px;border-radius:0;background:rgba(217,169,60,.85)}
+html.natal.anonovo .nt-lights b.es::after{left:0;top:3.5px;width:12px;height:12px;border-radius:0;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);background:linear-gradient(135deg,#fffbe6 0%,var(--c) 45%,#a8771c 100%);box-shadow:none!important}
+html.natal.anonovo .nt-lights b.bo::after{left:2px;top:4px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0 14%,var(--c) 38%,#7d8799 78%,#454c5c);box-shadow:0 0 5px rgba(255,236,170,.55)!important}
+html.natal.anonovo .nt-lights b.bp::after{left:3px;width:6px;height:6px}
+html.natal.anonovo .nt-lights .nt-placa{position:absolute;transform:translateX(-50%);margin-top:2px;padding:3px 9px 2px;border-radius:7px;font:800 12px/1.15 inherit;font-family:inherit;letter-spacing:.06em;font-style:normal;color:#3a2600;background:linear-gradient(180deg,#ffe9a6,#e0a93a 60%,#b9821f);box-shadow:0 3px 8px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.6);transform-origin:50% -4px;animation:ntPlaca 4.5s ease-in-out infinite;pointer-events:none;white-space:nowrap}
+html.natal.anonovo .nt-lights .nt-placa::before{content:"";position:absolute;left:50%;top:-5px;width:1px;height:6px;background:#d9a93c}
+@keyframes ntPlaca{0%,100%{transform:translateX(-50%) rotate(-3deg)}50%{transform:translateX(-50%) rotate(3deg)}}
+html.leve.natal.anonovo .nt-lights .nt-placa{animation:none;transform:translateX(-50%)}
+@media(prefers-reduced-motion:reduce){html.natal.anonovo .nt-lights .nt-placa{animation:none;transform:translateX(-50%)}}
+
 /* ===== Ano-Novo (26/12 a 1/1): troca árvores, casinhas e renas por taças e fogos ===== */
 html.natal.anonovo footer .nt-foot .nt-tree,html.natal.anonovo footer .nt-foot .nt-casas,html.natal.anonovo footer .nt-foot .nt-renas,html.natal.anonovo .nt-hat,html.natal.anonovo .nt-sleigh{display:none!important}
 html.natal.anonovo nav .gsearch::before{display:none!important}
@@ -3436,14 +3449,15 @@ async function certAbrir(){const c=await certDesenhar();const url=c.toDataURL("i
 
 
 /* pisca-pisca de verdade: fio com curvas e lâmpadas com onda, respiração e alternado */
-(()=>{const box=$(".nt-lights");if(!box)return;const C=["#ff3b47","#ffd23f","#27c46b","#3d9bff","#ff8a1f"];
+(()=>{const box=$(".nt-lights");if(!box)return;const ANO=document.documentElement.classList.contains("anonovo");/* no Ano-Novo o pisca vira um festão dourado com estrelas, bolinhas espelhadas e a placa do ano */const C=ANO?["#ffd45e","#dfe5ef","#f6c068","#fff0c0"]:["#ff3b47","#ffd23f","#27c46b","#3d9bff","#ff8a1f"];const FORMA=["es","bo","es","bo bp"];
   function montar(){const W=box.clientWidth||innerWidth;if(!W)return;const vao=W<700?84:110,pass=W<700?21:22,sag=9;
     let d="M0 2";for(let x=0;x<W;x+=vao){d+=` Q${x+vao/2} ${2+sag*2} ${x+vao} 2`}
     let h=`<svg class="ntw" width="${W}" height="24" viewBox="0 0 ${W} 24" preserveAspectRatio="none"><path d="${d}"/></svg>`;
     let i=0;for(let x=pass/2;x<W;x+=pass,i++){const t=(x%vao)/vao,y=2+sag*2*2*t*(1-t),ang=Math.atan2(2*sag*2*(1-2*t),vao)*57.3;
-      h+=`<b style="left:${x.toFixed(1)}px;top:${(y-1).toFixed(1)}px;--c:${C[i%C.length]};--i:${i};transform:rotate(${(ang*.6).toFixed(1)}deg)"></b>`}
+      h+=`<b${ANO?` class="${FORMA[i%4]}"`:""} style="left:${x.toFixed(1)}px;top:${(y-1).toFixed(1)}px;--c:${C[i%C.length]};--i:${i};transform:rotate(${(ang*.6).toFixed(1)}deg)"></b>`}
+    if(ANO){const Y=new Date().getMonth()===11?new Date().getFullYear()+1:new Date().getFullYear();const cx=W/2,t=(cx%vao)/vao,cy=2+sag*2*2*t*(1-t);h+=`<i class="nt-placa" style="left:${cx.toFixed(1)}px;top:${(cy-1).toFixed(1)}px">${Y}</i>`}
     box.innerHTML=h;box.style.setProperty("--h",((i-1)/2).toFixed(1))}
-  montar();let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(montar,200)});
+  montar();setTimeout(montar,700);addEventListener("load",()=>setTimeout(montar,50));let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(montar,200)});
   const modos=["onda","cintila","corre","alterna","respira","enche","vaivem","flash","cores","duplo","trio","espelho","fixo"];let m=0;box.dataset.m=modos[0];
   setInterval(()=>{if(document.hidden)return;m=(m+1)%modos.length;box.dataset.m=modos[m]},7000);
 })();
